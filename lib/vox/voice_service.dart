@@ -101,6 +101,11 @@ class VoxClipState {
   final int total;
   final String? message;
 
+  /// For a clip nobody here asked for ([VoxClipStatus.remote]): its packets
+  /// are still coming in (a push, or someone else's answer). False once they
+  /// stop: what's here stays, and the rest comes on a tap.
+  final bool arriving;
+
   /// For a finished download: which radio profile it came over, when the
   /// radio said (Wadamesh with MediaMesh on).
   final VoxReceivedVia? via;
@@ -119,6 +124,7 @@ class VoxClipState {
     this.received = 0,
     this.total = 0,
     this.message,
+    this.arriving = false,
     this.via,
     this.viaRepeater,
     this.viaPaths,
@@ -187,6 +193,12 @@ class _IncomingClip {
 
   /// Fewest hops any of its channel packets came over (99: none seen).
   int minHops = 99;
+
+  /// When its last new packet came in, whatever the status (for showing an
+  /// unasked clip as arriving only while it is), and the one-shot redraw for
+  /// when that stops.
+  DateTime? lastFreshAt;
+  Timer? quietRedraw;
 
   /// The zero-hop raw request has been tried since the last reset.
   bool triedZeroHop = false;
@@ -1448,7 +1460,36 @@ class VoxVoiceService extends ChangeNotifier {
       received: clip.packets.length,
       total: env.totalPackets,
       message: clip.message,
+      arriving: _remoteArriving(clip),
       viaPaths: _pathsFor(sid),
+    );
+  }
+
+  /// How long an unasked clip may go without a new packet and still count as
+  /// arriving: the wait [_armPassiveFinish] uses before deciding the packets
+  /// stopped, and at least 8 s.
+  Duration _remoteQuiet(_IncomingClip clip) {
+    final gap = clip.relayed ? _packetGap(flood: true) : _zeroHopGap();
+    final w = voxStallWait(gap);
+    return w < const Duration(seconds: 8) ? const Duration(seconds: 8) : w;
+  }
+
+  bool _remoteArriving(_IncomingClip clip) {
+    final last = clip.lastFreshAt;
+    return clip.status == VoxClipStatus.remote &&
+        last != null &&
+        DateTime.now().difference(last) < _remoteQuiet(clip);
+  }
+
+  /// An unasked clip's packet came in: redraw once it has gone quiet, so its
+  /// bubble stops saying "Receiving" and offers the rest. Display only.
+  void _noteRemoteFresh(_IncomingClip clip) {
+    clip.lastFreshAt = DateTime.now();
+    if (clip.status != VoxClipStatus.remote) return;
+    clip.quietRedraw?.cancel();
+    clip.quietRedraw = Timer(
+      _remoteQuiet(clip) + const Duration(milliseconds: 200),
+      notifyListeners,
     );
   }
 
@@ -3311,6 +3352,7 @@ class VoxVoiceService extends ChangeNotifier {
     // listener's answer) says nothing about our request. It must not restart
     // the wait: a trickle of them held off asking again for over 2 minutes.
     if (!fresh) return;
+    _noteRemoteFresh(clip);
     if (clip.repairing) clip.askedGot++;
     final sid = clip.envelope.sessionId;
     if (clip.envelope.isMedia) _dataAudioFor(sid, data);
@@ -5226,6 +5268,7 @@ class VoxVoiceService extends ChangeNotifier {
     }
     for (final c in _incoming.values) {
       c.watchdog?.cancel();
+      c.quietRedraw?.cancel();
     }
     _player?.dispose();
     _modem?.clear();

@@ -241,8 +241,12 @@ class _VoxVoiceMessageContentState extends State<VoxVoiceMessageContent> {
         '${env.durationSeconds}s · '
             '${env.mode.isMimi ? 'Mimi' : 'Codec2 ${env.mode.label}'}',
       // Pushed (or sent for someone else) and arriving unasked.
-      VoxClipStatus.remote when !widget.isOutgoing && st.received > 0 =>
+      VoxClipStatus.remote when !widget.isOutgoing && st.arriving =>
         'Receiving ${st.received}/${st.total}$gapsNote',
+      // Some came unasked and no more is on the way: offer the rest.
+      VoxClipStatus.remote when !widget.isOutgoing && st.received > 0 =>
+        '${env.durationSeconds}s · ${st.received}/${st.total} here · '
+            'tap for the rest$gapsNote',
       VoxClipStatus.remote =>
         widget.isOutgoing
             ? '${env.durationSeconds}s · waiting for listeners'
