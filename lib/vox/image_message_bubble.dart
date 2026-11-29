@@ -243,8 +243,12 @@ class _VoxImageMessageContentState extends State<VoxImageMessageContent> {
       VoxClipStatus.complete when _failed => 'Photo could not be decoded',
       VoxClipStatus.complete => 'Photo · $kb KB · tap to enlarge',
       // Pushed (or sent for someone else) and arriving unasked.
-      VoxClipStatus.remote when !widget.isOutgoing && st.received > 0 =>
+      VoxClipStatus.remote when !widget.isOutgoing && st.arriving =>
         'Receiving ${st.received}/${st.total}',
+      // Some came unasked (its thumbnail, or a push that stopped) and no more
+      // is on the way: say so, rather than a count that never moves.
+      VoxClipStatus.remote when !widget.isOutgoing && st.received > 0 =>
+        'Photo · $kb KB · ${st.received}/${st.total} here · tap for the rest',
       VoxClipStatus.remote =>
         widget.isOutgoing
             ? 'Photo · $kb KB · waiting for viewers'

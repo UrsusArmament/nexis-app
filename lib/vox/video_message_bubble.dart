@@ -220,8 +220,12 @@ class _VoxVideoMessageContentState extends State<VoxVideoMessageContent> {
       VoxClipStatus.complete when video == null => 'Video · decoding…',
       VoxClipStatus.complete =>
         'Video · ${env.durationSeconds}s · $kb KB$soundBit',
-      VoxClipStatus.remote when !widget.isOutgoing && st.received > 0 =>
+      VoxClipStatus.remote when !widget.isOutgoing && st.arriving =>
         'Receiving ${st.received}/${st.total}',
+      // Some came unasked and no more is on the way: offer the rest.
+      VoxClipStatus.remote when !widget.isOutgoing && st.received > 0 =>
+        'Video · ${env.durationSeconds}s · ${st.received}/${st.total} here · '
+            'tap for the rest',
       VoxClipStatus.remote =>
         widget.isOutgoing
             ? 'Video · ${env.durationSeconds}s · $kb KB · waiting for viewers'
