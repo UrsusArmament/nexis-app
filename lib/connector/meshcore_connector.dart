@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:flutter_blue_plus_platform_interface/flutter_blue_plus_platform_interface.dart';
 
+import '../utils/usb_port_labels.dart';
 import '../utils/advert_signature.dart';
 import '../models/channel.dart';
 import '../models/channel_message.dart';
@@ -1213,6 +1214,19 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   int? get firmwareVerCode => _firmwareVerCode;
+
+  /// NEXIS: the radio's stored Bluetooth PIN (0 until one has been set), or
+  /// null before its device info arrives.
+  int? get blePin => _blePin;
+  int? _blePin;
+
+  /// NEXIS: stores a new Bluetooth PIN; the radio uses it after a restart.
+  /// Throws if the radio refuses it or does not answer.
+  Future<void> setBlePin(int pin) async {
+    await _sendFrameAndWaitForCommandAck(buildSetDevicePinFrame(pin));
+    _blePin = pin;
+    notifyListeners();
+  }
   Map<String, String>? get currentCustomVars => _currentCustomVars;
   int? get batteryMillivolts => _batteryMillivolts;
   int? get storageUsedKb => _storageUsedKb;
@@ -7721,6 +7735,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _clientRepeat = null;
     _rememberedNonRepeatRadioState = null;
     _firmwareVerCode = null;
+    _blePin = null;
     _allowedRepeatFreqRanges = null;
     _autoAddMaxHops = null;
     _contactsStorageFull = false;
@@ -11346,6 +11361,9 @@ class MeshCoreConnector extends ChangeNotifier {
       _hasReceivedDeviceInfo = true;
     }
     _firmwareVerCode = frame[1];
+    if (frame.length >= 8) {
+      _blePin = ByteData.sublistView(frame, 4, 8).getUint32(0, Endian.little);
+    }
 
     // Build date (bytes 8..19), manufacturer/model name (20..59) and firmware
     // version (60..79)
@@ -14472,6 +14490,9 @@ class MeshCoreConnector extends ChangeNotifier {
       bleDisplayName: isBle ? _deviceDisplayName : null,
       tcpHost: tcpHost,
       tcpPort: tcpPort,
+      usbPort: _activeTransport == MeshCoreTransportType.usb
+          ? _usbManager.activePortKey
+          : null,
       savedAt: DateTime.now(),
     );
     _lastRadio = radio;
@@ -14544,8 +14565,9 @@ class MeshCoreConnector extends ChangeNotifier {
     if (!_disposed) notifyListeners();
   }
 
-  /// Connects to the remembered radio over BLE or TCP. Returns whether a
-  /// connection was made; USB and web need the user to pick a port. Throws
+  /// Connects to the remembered radio over BLE, TCP or (NEXIS) the same
+  /// serial port. Returns whether a connection was made; web needs the user to
+  /// pick a port. Throws
   /// [BluetoothOffException] for a Bluetooth radio while Bluetooth is off.
   Future<bool> reconnectToLastRadio() async {
     final radio = _lastRadio;
@@ -14558,6 +14580,13 @@ class MeshCoreConnector extends ChangeNotifier {
         );
       } else if (radio.canReconnectTcp) {
         await connectTcp(host: radio.tcpHost!, port: radio.tcpPort!);
+      } else if (radio.canReconnectUsb) {
+        // Only if that port is there: don't open a port that has gone.
+        final ports = await listUsbPorts();
+        if (!ports.map(normalizeUsbPortName).contains(radio.usbPort)) {
+          return false;
+        }
+        await connectUsb(portName: radio.usbPort!);
       } else {
         return false;
       }

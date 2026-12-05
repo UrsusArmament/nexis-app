@@ -96,7 +96,9 @@ class _ConnectSheet extends StatelessWidget {
         !PlatformInfo.isWeb &&
         lastRadio != null &&
         name.isNotEmpty &&
-        (lastRadio.canReconnectBle || lastRadio.canReconnectTcp);
+        (lastRadio.canReconnectBle ||
+            lastRadio.canReconnectTcp ||
+            lastRadio.canReconnectUsb);
     final titleStyle = textTheme.titleMedium;
 
     return Column(
@@ -113,7 +115,11 @@ class _ConnectSheet extends StatelessWidget {
                     child: CircularProgressIndicator(strokeWidth: 3),
                   )
                 : Icon(
-                    lastRadio.canReconnectTcp ? Icons.lan : Icons.bluetooth,
+                    lastRadio.canReconnectTcp
+                        ? Icons.lan
+                        : lastRadio.canReconnectUsb
+                        ? Icons.usb
+                        : Icons.bluetooth,
                     size: 28,
                   ),
             title: Text(l10n.connectSheet_reconnect(name), style: titleStyle),

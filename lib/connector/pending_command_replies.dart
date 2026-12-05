@@ -76,6 +76,7 @@ int? replyCodeForCommand(Uint8List data) {
     case cmdSendControlData:
     case cmdSetAutoAddConfig:
     case cmdSetPathHashMode:
+    case cmdSetDevicePin:
     case cmdSendChannelData:
     case cmdSendRawData: // VOX voice packets / fetch requests
     case cmdSetDefaultFloodScope:

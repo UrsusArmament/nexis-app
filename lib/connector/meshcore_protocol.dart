@@ -193,6 +193,7 @@ const int cmdShareContact = 16;
 const int cmdExportContact = 17;
 const int cmdImportContact = 18;
 const int cmdReboot = 19;
+const int cmdSetDevicePin = 37; // NEXIS: the radio's Bluetooth PIN
 const int cmdGetBattAndStorage = 20;
 const int cmdDeviceQuery = 22;
 const int cmdExportPrivateKey = 23;
@@ -720,6 +721,13 @@ Uint8List buildSetCustomVarFrame(String value) {
 
 // Build CMD_REBOOT frame
 // Format: [cmd]["reboot"]
+/// NEXIS: [cmd][pin u32 LE]; the firmware takes 0 or 100000-999999 and uses
+/// it after a restart.
+Uint8List buildSetDevicePinFrame(int pin) => Uint8List.fromList([
+  cmdSetDevicePin,
+  for (var shift = 0; shift < 32; shift += 8) (pin >> shift) & 0xFF,
+]);
+
 Uint8List buildRebootFrame() {
   return Uint8List.fromList([cmdReboot, ...utf8.encode('reboot')]);
 }

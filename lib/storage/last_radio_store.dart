@@ -20,6 +20,9 @@ class LastRadio {
   final String? bleDisplayName;
   final String? tcpHost;
   final int? tcpPort;
+
+  /// NEXIS: the serial port the radio was last on.
+  final String? usbPort;
   final DateTime savedAt;
 
   const LastRadio({
@@ -30,6 +33,7 @@ class LastRadio {
     this.bleDisplayName,
     this.tcpHost,
     this.tcpPort,
+    this.usbPort,
     required this.savedAt,
   });
 
@@ -41,6 +45,9 @@ class LastRadio {
       (tcpHost?.isNotEmpty ?? false) &&
       tcpPort != null;
 
+  bool get canReconnectUsb =>
+      transport == transportUsb && (usbPort?.isNotEmpty ?? false);
+
   Map<String, dynamic> toJson() => {
     'publicKeyHex': publicKeyHex,
     'name': name,
@@ -49,6 +56,7 @@ class LastRadio {
     if (bleDisplayName != null) 'bleDisplayName': bleDisplayName,
     if (tcpHost != null) 'tcpHost': tcpHost,
     if (tcpPort != null) 'tcpPort': tcpPort,
+    if (usbPort != null) 'usbPort': usbPort,
     'savedAt': savedAt.millisecondsSinceEpoch,
   };
 
@@ -75,6 +83,7 @@ class LastRadio {
       bleDisplayName: optString('bleDisplayName'),
       tcpHost: optString('tcpHost'),
       tcpPort: port is num ? port.toInt() : null,
+      usbPort: optString('usbPort'),
       savedAt: savedAt is num
           ? DateTime.fromMillisecondsSinceEpoch(savedAt.toInt())
           : DateTime.fromMillisecondsSinceEpoch(0),

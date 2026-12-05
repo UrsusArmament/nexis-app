@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:meshcore_open/widgets/elements_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import '../nexis/ble_pin.dart';
 import '../services/companion_firmware_inspector.dart';
 import 'companion_update_screen.dart';
 
@@ -825,6 +826,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
           titleColor: MeshPalette.warn,
           iconColor: MeshPalette.warn,
           onTap: connected ? () => _confirmReboot(context, connector) : null,
+        ),
+        const Divider(height: 1, indent: 16),
+        // NEXIS
+        MeshNavTile(
+          icon: Icons.password,
+          title: 'Bluetooth PIN',
+          subtitle: !connected
+              ? offline
+              : nexisPinUnchanged(connector.blePin)
+              ? 'Still the original PIN. Change it.'
+              : 'Change the radio\'s PIN',
+          onTap: connected ? () => showNexisPinDialog(context) : null,
         ),
         const Divider(height: 1, indent: 16),
         MeshNavTile(
