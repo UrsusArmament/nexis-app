@@ -315,6 +315,8 @@ jobs:
           echo "VERSION=${upstream}-tak" >> "$GITHUB_ENV"
           echo "NUMERIC_VERSION=$upstream" >> "$GITHUB_ENV"
           echo "BUILD=$build" >> "$GITHUB_ENV"
+          ls build/windows/x64/runner/Release/*.dll
+          test -f build/windows/x64/runner/Release/sqlite3.dll || { echo "::error::sqlite3.dll missing: the app would not open"; exit 1; }
       - name: Package (zip and installer)
         shell: pwsh
         run: |
