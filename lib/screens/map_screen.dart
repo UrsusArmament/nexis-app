@@ -1,3 +1,4 @@
+import '../nexis/appearance.dart';
 import '../nexis/maps/layer_buttons.dart';
 import '../nexis/maps/map_area.dart';
 import '../nexis/maps/nexis_maps.dart';
@@ -82,8 +83,12 @@ class MapScreen extends StatefulWidget {
   /// for a Bloodhound target), so the map opens showing both.
   final LatLng? focusAlso;
 
+  /// NEXIS: open with the path trace builder (from Settings).
+  final bool startPathTrace;
+
   const MapScreen({
     super.key,
+    this.startPathTrace = false,
     this.highlightPosition,
     this.highlightLabel,
     this.highlightMarkerKey,
@@ -234,6 +239,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
   String _searchQuery = '';
+  bool _searchOpen = false; // NEXIS: a magnifier until tapped
   List<_GuessedLocation> _cachedGuessedLocations = [];
   int? _guessedLocationsCacheKey;
   static const Duration _guessMaxAge = Duration(days: 7);
@@ -396,6 +402,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     setState(() {
       _selectedKey = contact.publicKeyHex;
       _selectedGuessPos = guessedPosition;
+      _searchOpen = false;
       _searchQuery = '';
       _searchController.clear();
       _searchFocus.unfocus();
@@ -516,7 +523,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
-        context.read<MeshCoreConnector>().getChannels();
+        final connector = context.read<MeshCoreConnector>();
+        connector.getChannels();
+        final lat = connector.selfLatitude, lon = connector.selfLongitude;
+        if (widget.startPathTrace && lat != null && lon != null) {
+          _openPathTrace(connector, LatLng(lat, lon));
+        }
         if (widget.highlightPosition != null) {
           _mapController.move(widget.highlightPosition!, widget.highlightZoom);
         }
@@ -706,7 +718,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                 ),
               // Auto-zoom to new watched reports (shown while any channel is
               // watched).
-              WatchAutoZoomButton(
+              if (nexisAutoZoomButton)
+                WatchAutoZoomButton(
                 mapController: _mapController,
                 color: _overlayPrimaryTextColor,
               ),
@@ -769,9 +782,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         final pathHistoryVersion = context.select<PathHistoryService, int>(
           (service) => service.version,
         );
-        final mapSource = context.select<UiViewStateService, MapSourceOption>(
+        final savedSource = context.select<UiViewStateService, MapSourceOption>(
           (service) => service.mapSource,
         );
+        final mapSource = nexisNetworkMapSwitch
+            ? savedSource
+            : MapSourceOption.local;
         final showLocal = mapSource != MapSourceOption.online;
         final showOnline = _showsOnline(mapSource);
         final settingsService = context.read<AppSettingsService>();
@@ -1043,7 +1059,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                   // capture the screen's context — not the itemBuilder's menu
                   // context, which is deactivated by then.
                   itemBuilder: (menuContext) => [
-                    if (!_isBuildingPathTrace &&
+                    if (nexisDiagnosticsInHeader &&
+                        !_isBuildingPathTrace &&
                         connector.selfLatitude != null &&
                         connector.selfLongitude != null)
                       PopupMenuItem(
@@ -1059,7 +1076,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                           ),
                         ),
                       ),
-                    if (!_isBuildingPathTrace)
+                    if (nexisDiagnosticsInHeader && !_isBuildingPathTrace)
                       PopupMenuItem(
                         enabled: !readOnly,
                         child: MeshMenuItemRow(
@@ -1168,6 +1185,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                           setState(() {
                             _selectedKey = null;
                             _selectedGuessPos = null;
+                            _searchOpen = false;
                             _searchQuery = '';
                             _searchController.clear();
                             _searchFocus.unfocus();
@@ -1439,8 +1457,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      const LiveTrafficButton(),
-                      const SizedBox(height: 12),
+                      if (nexisLiveTrafficButton) ...[
+                        const LiveTrafficButton(),
+                        const SizedBox(height: 12),
+                      ],
                       FloatingActionButton(
                         onPressed: () =>
                             _showFilterSheet(context, settingsService),
@@ -2484,59 +2504,30 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Material(
-                  color: _overlayPanelColor,
-                  shape: StadiumBorder(
-                    side: BorderSide(color: _overlayBorderColor),
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: TextField(
-                    controller: _searchController,
-                    focusNode: _searchFocus,
-                    decoration: InputDecoration(
-                      hintText: context.l10n.map_searchHint,
-                      hintStyle: TextStyle(color: _overlaySecondaryTextColor),
-                      prefixIcon: Icon(
-                        Icons.search,
-                        size: 20,
-                        color: _overlayPrimaryTextColor,
-                      ),
-                      suffixIcon: hasQuery
-                          ? IconButton(
-                              color: _overlayPrimaryTextColor,
-                              icon: const Icon(Icons.close, size: 18),
-                              tooltip: context.l10n.common_clearSearch,
-                              onPressed: () {
-                                setState(() {
-                                  _searchQuery = '';
-                                  _searchController.clear();
-                                });
-                              },
-                            )
-                          : null,
-                      filled: false,
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 4,
-                        vertical: 12,
-                      ),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: NexisLayerButtons(
+                    view: () => (
+                      _mapController.camera.center,
+                      _mapController.camera.zoom,
                     ),
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: _overlayPrimaryTextColor,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    cursorColor: MeshMapTheme.of(context).accent,
-                    onChanged: (value) {
-                      setState(() => _searchQuery = value);
-                    },
                   ),
+                ),
+              ),
+              Material(
+                color: _overlayPanelColor,
+                shape: CircleBorder(
+                  side: BorderSide(color: _overlayBorderColor),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: IconButton(
+                  color: _overlayPrimaryTextColor,
+                  icon: const Icon(Icons.search),
+                  tooltip: context.l10n.map_searchHint,
+                  onPressed: () => setState(() => _searchOpen = !_searchOpen),
                 ),
               ),
               const SizedBox(width: 8),
@@ -2585,15 +2576,70 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
               ),
             ],
           ),
-          const SizedBox(height: 6),
-          _buildMapSourceSwitch(context, mapSource),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: NexisLayerButtons(
-              view: () =>
-                  (_mapController.camera.center, _mapController.camera.zoom),
+          if (_searchOpen) ...[
+            const SizedBox(height: 6),
+            Row(
+              children: [
+              Expanded(
+                child: Material(
+                  color: _overlayPanelColor,
+                  shape: StadiumBorder(
+                    side: BorderSide(color: _overlayBorderColor),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: TextField(
+                    controller: _searchController,
+                    focusNode: _searchFocus,
+                    autofocus: true,
+                    decoration: InputDecoration(
+                      hintText: context.l10n.map_searchHint,
+                      hintStyle: TextStyle(color: _overlaySecondaryTextColor),
+                      prefixIcon: Icon(
+                        Icons.search,
+                        size: 20,
+                        color: _overlayPrimaryTextColor,
+                      ),
+                      suffixIcon: IconButton(
+                        color: _overlayPrimaryTextColor,
+                        icon: const Icon(Icons.close, size: 18),
+                        tooltip: context.l10n.common_clearSearch,
+                        onPressed: () {
+                          setState(() {
+                            _searchOpen = false;
+                            _searchQuery = '';
+                            _searchController.clear();
+                          });
+                        },
+                      ),
+                      filled: false,
+                      border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      isDense: true,
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 12,
+                      ),
+                    ),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: _overlayPrimaryTextColor,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    cursorColor: MeshMapTheme.of(context).accent,
+                    onChanged: (value) {
+                      setState(() => _searchQuery = value);
+                    },
+                  ),
+                ),
+              ),
+              ],
             ),
-          ),
+          ],
+          if (nexisNetworkMapSwitch) ...[
+            const SizedBox(height: 6),
+            _buildMapSourceSwitch(context, mapSource),
+          ],
           if (hasQuery)
             _buildSearchResults(context, allContacts, guessedLocations)
           else if (_statsExpanded)
@@ -2834,6 +2880,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       _mapController.move(guess.position, max(_zoom, 13));
     } else {
       setState(() {
+        _searchOpen = false;
         _searchQuery = '';
         _searchController.clear();
         _searchFocus.unfocus();

@@ -17,11 +17,16 @@ const int appReleaseBuild = int.fromEnvironment('APP_BUILD');
 const String appReleaseDate = String.fromEnvironment('APP_BUILD_DATE');
 const String appReleaseCommit = String.fromEnvironment('APP_COMMIT');
 
-/// "build 1234 · 22 Oct 2026 · a1b2c3d" for Settings > About, or
+/// NEXIS: the release number, 1.0.N for CI build run N (numbered from 1000),
+/// matching the Windows window title. Empty in a local build.
+String nexisRelease() => appReleaseBuild > 1000
+    ? '1.0.${appReleaseBuild - 1000}'
+    : '';
+
+/// "22 Oct 2026 · a1b2c3d" for Settings > About, or
 /// "local build" when the app wasn't built by CI.
 String appReleaseInfo() {
   final parts = <String>[
-    if (appReleaseBuild > 0) 'build $appReleaseBuild',
     if (appReleaseDate.isNotEmpty) appReleaseDate,
     if (appReleaseCommit.isNotEmpty) appReleaseCommit,
   ];

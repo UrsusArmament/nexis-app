@@ -60,10 +60,10 @@ class _NexisDownloadScreenState extends State<NexisDownloadScreen> {
       estimate = 'Too large. Pick a smaller area or less detail.';
     } else {
       estimate =
-          '$total tiles, about ${nexisSize((total ?? 0) * nexisBytesPerTile)}';
+          '$total tiles, about ${nexisSize(total * nexisBytesPerTile)}';
     }
     final canSave =
-        _layers.isNotEmpty && !tooBig && (total ?? 0) > 0 && _area.length >= 3;
+        _layers.isNotEmpty && !tooBig && total > 0 && _area.length >= 3;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Download area')),

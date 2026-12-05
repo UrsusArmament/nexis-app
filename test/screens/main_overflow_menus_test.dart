@@ -381,7 +381,6 @@ void main() {
           _l10n.contacts_zeroHopAdvert,
           _l10n.contacts_floodAdvert,
           _l10n.contacts_copyAdvertToClipboard,
-          _l10n.manualTrace_menuItem,
           '---',
           connectionLabel,
           _l10n.settings_title,
@@ -400,7 +399,6 @@ void main() {
           _menuItemByLabel(_l10n.contacts_copyAdvertToClipboard).enabled,
           connected,
         );
-        expect(_menuItemByLabel(_l10n.manualTrace_menuItem).enabled, connected);
         expect(_menuItemByLabel(connectionLabel).enabled, isTrue);
         expect(_menuItemByLabel(_l10n.settings_title).enabled, isTrue);
 
@@ -459,18 +457,13 @@ void main() {
         await tester.tap(find.byIcon(Icons.more_vert));
         await _pumpSettleFrames(tester);
 
-        final hasSelfLocation =
-            env.connector.selfLatitude != null &&
-            env.connector.selfLongitude != null;
+        // NEXIS: the trace tools are in Settings.
         expect(_openMenuEntries(tester), [
-          if (hasSelfLocation) _l10n.contacts_pathTrace,
-          _l10n.manualTrace_menuItem,
           _l10n.map_lineOfSight,
           '---',
           connectionLabel,
           _l10n.settings_title,
         ]);
-        expect(_menuItemByLabel(_l10n.manualTrace_menuItem).enabled, connected);
         expect(_menuItemByLabel(_l10n.map_lineOfSight).enabled, isTrue);
         expect(_menuItemByLabel(connectionLabel).enabled, isTrue);
         expect(_menuItemByLabel(_l10n.settings_title).enabled, isTrue);

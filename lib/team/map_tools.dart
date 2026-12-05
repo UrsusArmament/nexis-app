@@ -1,5 +1,6 @@
 // MeshCore Open TAK - the map's Tools grid, modelled on ATAK's tool menu.
 
+import '../nexis/appearance.dart';
 import '../nexis/tak_feature.dart';
 import 'dart:async';
 
@@ -68,7 +69,9 @@ Future<void> showMapTools(
 }) {
   final team = context.read<TeamService>();
   final tools = <_Tool>[
-    _Tool(Icons.forum_outlined, 'Chat', (_) => onChat()),
+    if (nexisDuplicateTools) ...[
+      _Tool(Icons.forum_outlined, 'Chat', (_) => onChat()),
+    ],
     _Tool(
       Icons.campaign_outlined,
       'Alert',
@@ -76,10 +79,12 @@ Future<void> showMapTools(
       color: Colors.red,
       needsTeam: true,
     ),
-    _Tool(Icons.edit_note, 'Report', (c) {
-      final (lat, lon, _) = _here(team, mapCenter);
-      showGeneralReportForm(c, lat: lat, lon: lon);
-    }, needsTeam: true),
+    if (nexisDuplicateTools) ...[
+      _Tool(Icons.edit_note, 'Report', (c) {
+        final (lat, lon, _) = _here(team, mapCenter);
+        showGeneralReportForm(c, lat: lat, lon: lon);
+      }, needsTeam: true),
+    ],
     _Tool(
       Icons.local_hospital_outlined,
       'CASEVAC',
@@ -90,14 +95,22 @@ Future<void> showMapTools(
       color: casevacRed,
       needsTeam: true,
     ),
-    _Tool(Icons.add_location_alt_outlined, 'Drop Pin', (c) {
-      final (lat, lon, _) = _here(team, mapCenter);
-      showTeamPinEditor(c, lat: lat, lon: lon);
-    }, needsTeam: true),
-    _Tool(Icons.assignment_outlined, 'SALUTE', (c) {
-      final (lat, lon, _) = _here(team, mapCenter);
-      showSaluteForm(c, lat: lat, lon: lon);
-    }, needsTeam: true),
+    _Tool(
+      Icons.emoji_people_outlined,
+      'Status',
+      (c) => _showStatusPicker(c, team),
+      needsTeam: true,
+    ),
+    if (nexisDuplicateTools) ...[
+      _Tool(Icons.add_location_alt_outlined, 'Drop Pin', (c) {
+        final (lat, lon, _) = _here(team, mapCenter);
+        showTeamPinEditor(c, lat: lat, lon: lon);
+      }, needsTeam: true),
+      _Tool(Icons.assignment_outlined, 'SALUTE', (c) {
+        final (lat, lon, _) = _here(team, mapCenter);
+        showSaluteForm(c, lat: lat, lon: lon);
+      }, needsTeam: true),
+    ],
     _Tool(Icons.draw_outlined, 'Draw', (c) async {
       final k = await showDrawToolPicker(c);
       if (k != null) onDraw(k, false);
@@ -115,33 +128,31 @@ Future<void> showMapTools(
     _Tool(Icons.straighten, 'Range & Bearing', (_) => onMeasure()),
     _Tool(Icons.my_location, 'Go To', (c) => _showGoTo(c, team, onGoTo)),
     _Tool(Icons.timeline, 'Track History', (c) => _showTrackHistory(c)),
-    _Tool(
-      Icons.download_for_offline_outlined,
-      'Offline Maps',
-      (c) => Navigator.of(c).push(
-        MaterialPageRoute<void>(builder: (_) => MapPacksScreen(area: mapArea)),
+    if (nexisDuplicateTools) ...[
+      _Tool(
+        Icons.download_for_offline_outlined,
+        'Offline Maps',
+        (c) => Navigator.of(c).push(
+          MaterialPageRoute<void>(builder: (_) => MapPacksScreen(area: mapArea)),
+        ),
       ),
-    ),
+    ],
     _Tool(
       Icons.track_changes,
       'Bloodhound',
       (c) => _showHoundPicker(c, team, mapCenter),
       color: const Color(0xFFFF6D00),
     ),
-    _Tool(Icons.groups_outlined, 'Team', (c) => _openTactical(c, 0)),
-    _Tool(Icons.place_outlined, 'Pins', (c) => _openTactical(c, 2)),
-    _Tool(Icons.assignment_turned_in_outlined, 'Reports', (c) {
-      _openTactical(c, 3);
-    }),
-    _Tool(Icons.visibility_outlined, 'Watch', (c) => _openTactical(c, 1)),
+    if (nexisDuplicateTools) ...[
+      _Tool(Icons.groups_outlined, 'Team', (c) => _openTactical(c, 0)),
+      _Tool(Icons.place_outlined, 'Pins', (c) => _openTactical(c, 2)),
+      _Tool(Icons.assignment_turned_in_outlined, 'Reports', (c) {
+        _openTactical(c, 3);
+      }),
+      _Tool(Icons.visibility_outlined, 'Watch', (c) => _openTactical(c, 1)),
+    ],
     if (TakFeature.on.value)
       _Tool(Icons.hub_outlined, 'TAK Server', (c) => _openTactical(c, 4)),
-    _Tool(
-      Icons.emoji_people_outlined,
-      'Status',
-      (c) => _showStatusPicker(c, team),
-      needsTeam: true,
-    ),
     if (TakFeature.on.value)
       _Tool(
         Icons.inventory_2_outlined,

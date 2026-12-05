@@ -1,3 +1,4 @@
+import 'nexis/appearance.dart';
 import 'dart:async';
 import 'nexis/start_screen.dart';
 import 'nexis/tak_feature.dart';
@@ -836,6 +837,8 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
                 ? ThemeMode.dark
                 : customTheme != null
                 ? (customTheme.isDark ? ThemeMode.dark : ThemeMode.light)
+                : nexisAlwaysDark
+                ? ThemeMode.dark
                 : _themeModeFromSetting(settingsService.settings.themeMode),
             builder: (context, child) {
               // Update notification service with resolved locale

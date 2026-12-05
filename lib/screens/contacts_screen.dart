@@ -1,3 +1,4 @@
+import '../nexis/appearance.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -457,6 +458,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
                   ),
                   onTap: () => _contactExport(Uint8List.fromList([])),
                 ),
+                if (nexisDiagnosticsInHeader)
                 PopupMenuItem(
                   enabled: !readOnly,
                   child: MeshMenuItemRow(

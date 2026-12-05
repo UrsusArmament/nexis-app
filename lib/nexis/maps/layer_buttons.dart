@@ -48,7 +48,7 @@ class _NexisLayerButtonsState extends State<NexisLayerButtons> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Card(
-              margin: const EdgeInsets.only(top: 6),
+              margin: EdgeInsets.zero,
               child: Padding(
                 padding: const EdgeInsets.all(4),
                 child: Wrap(
@@ -59,6 +59,7 @@ class _NexisLayerButtonsState extends State<NexisLayerButtons> {
                       ChoiceChip(
                         label: Text(l.label),
                         showCheckmark: false,
+                        visualDensity: VisualDensity.compact,
                         selected: maps.layer == l,
                         onSelected: (_) => maps.select(l),
                       ),

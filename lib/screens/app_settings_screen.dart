@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../nexis/appearance.dart';
 import '../nexis/tak_feature.dart';
 import '../team/tak/atak_plugin_bridge.dart';
 import '../team/tak/tak_service.dart';
@@ -230,18 +231,21 @@ class AppSettingsScreen extends StatelessWidget {
               const SizedBox(height: 10),
               SegmentedButton<String>(
                 segments: [
-                  ButtonSegment(
-                    value: 'system',
-                    label: MeshSegmentLabel(
-                      context.l10n.appSettings_themeSystem,
+                  // NEXIS: always dark, so Dark is the only stock choice.
+                  if (!nexisAlwaysDark) ...[
+                    ButtonSegment(
+                      value: 'system',
+                      label: MeshSegmentLabel(
+                        context.l10n.appSettings_themeSystem,
+                      ),
                     ),
-                  ),
-                  ButtonSegment(
-                    value: 'light',
-                    label: MeshSegmentLabel(
-                      context.l10n.appSettings_themeLight,
+                    ButtonSegment(
+                      value: 'light',
+                      label: MeshSegmentLabel(
+                        context.l10n.appSettings_themeLight,
+                      ),
                     ),
-                  ),
+                  ],
                   ButtonSegment(
                     value: 'dark',
                     label: MeshSegmentLabel(context.l10n.appSettings_themeDark),
@@ -252,7 +256,11 @@ class AppSettingsScreen extends StatelessWidget {
                 // to the stock theme.
                 emptySelectionAllowed: true,
                 selected: settingsService.activeCustomTheme == null
-                    ? {settingsService.settings.themeMode}
+                    ? {
+                        nexisAlwaysDark
+                            ? 'dark'
+                            : settingsService.settings.themeMode,
+                      }
                     : const <String>{},
                 onSelectionChanged: (selection) {
                   if (selection.isEmpty) return;

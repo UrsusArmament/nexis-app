@@ -39,15 +39,14 @@ import 'watch_feed.dart';
 import 'watch_sounds.dart';
 
 class TeamScreen extends StatelessWidget {
-  /// 0 Team, 1 Watch, 2 Pins, 3 Reports, 4 Setup. (The Map tab between Team
-  /// and Watch is a shortcut to the map, not a page of its own.)
+  /// 0 Team, 1 Watch, 2 Pins, 3 Reports, 4 Setup.
   final int? initialTab;
 
   /// A watched report to scroll to and highlight on the Watch tab
   /// ([WatchItem.key]), e.g. the pin tapped on the map.
   final String? watchFocusKey;
 
-  /// Opened from the map: its Map tab goes back there.
+  /// Opened from the map, so finishing team setup goes back to it.
   final bool fromMap;
   const TeamScreen({
     super.key,
@@ -56,11 +55,9 @@ class TeamScreen extends StatelessWidget {
     this.fromMap = false,
   });
 
-  /// Where each tab sits in the tab bar: the Map shortcut is tab 1.
-  static int _barIndex(int tab) => tab == 0 ? 0 : tab + 1;
-
-  /// The Map tab: back to the map this was opened from, or (opened from
-  /// Contacts or Channels) that home screen switched to the map, as the
+  /// To the map once a team is set up: back to the map this was opened from,
+  /// or (opened from Contacts
+  /// or Channels) that home screen switched to the map, as the
   /// bottom bar's Map does.
   void _openMap(BuildContext context) {
     final nav = Navigator.of(context);
@@ -84,9 +81,9 @@ class TeamScreen extends StatelessWidget {
         .where((m) => m.freshness == TeamFreshness.live)
         .length;
     return DefaultTabController(
-      length: 6,
-      initialIndex: _barIndex(initialTab ?? (team.enabled ? 0 : 4)),
-      // A context under the tab controller, for the Map tab's onTap.
+      length: 5,
+      // NEXIS: no Map tab here; Back leaves this screen.
+      initialIndex: initialTab ?? (team.enabled ? 0 : 4),
       child: Builder(
         builder: (context) => Scaffold(
           appBar: AppBar(
@@ -120,16 +117,8 @@ class TeamScreen extends StatelessWidget {
             bottom: TabBar(
               isScrollable: true,
               tabAlignment: TabAlignment.start,
-              // Map is a shortcut: it opens the map instead of a page here.
-              onTap: (i) {
-                if (i != 1) return;
-                final tabs = DefaultTabController.of(context);
-                tabs.index = tabs.previousIndex;
-                _openMap(context);
-              },
               tabs: [
                 const Tab(icon: Icon(Icons.groups_outlined), text: 'Team'),
-                const Tab(icon: Icon(Icons.map_outlined), text: 'Map'),
                 Tab(
                   icon: Badge(
                     isLabelVisible: watch.unseenCount > 0,
@@ -152,7 +141,6 @@ class TeamScreen extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             children: [
               const _RosterTab(),
-              const SizedBox.shrink(), // Map: opens the map (TabBar.onTap)
               WatchTab(focusKey: watchFocusKey),
               const _PinsTab(),
               const _ReportsTab(),
@@ -222,7 +210,7 @@ class _Onboarding extends StatelessWidget {
           label: const Text('Set up team'),
           onPressed: () => DefaultTabController.of(
             context,
-          ).animateTo(TeamScreen._barIndex(4)),
+          ).animateTo(4),
         ),
       ],
     );

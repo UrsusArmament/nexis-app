@@ -71,6 +71,7 @@ import '../widgets/received_image_message.dart';
 import '../widgets/routing_sheet.dart';
 import '../widgets/media_mesh_nearby_icon.dart';
 import '../widgets/room_login_dialog.dart';
+import '../nexis/appearance.dart';
 import '../widgets/radio_stats_entry.dart';
 import '../widgets/signal_grade_indicator.dart';
 import '../widgets/sync_progress_overlay.dart';
@@ -589,7 +590,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
             : [
                 const SignalGradeIndicator(compact: true),
                 const MediaMeshNearbyIcon(),
-                const RadioStatsIconButton(),
+                if (nexisDiagnosticsInHeader) const RadioStatsIconButton(),
                 if (_searchInBar(context))
                   IconButton(
                     tooltip: context.l10n.chatSearch_tooltip,

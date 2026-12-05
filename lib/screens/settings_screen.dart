@@ -1,3 +1,5 @@
+import 'manual_path_trace_screen.dart';
+import 'map_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:meshcore_open/widgets/elements_ui.dart';
@@ -60,12 +62,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final packageInfo = await PackageInfo.fromPlatform();
     if (!mounted) return;
     setState(() {
-      _appVersion = '${packageInfo.version} BETA';
+      final release = nexisRelease();
+      _appVersion =
+          '${release.isEmpty ? packageInfo.version : release} BETA';
     });
   }
 
   /// App version plus the release it was built as (see build_info.dart), e.g.
-  /// "9.5.0-tak BETA · build 1234 · 22 Oct 2026 · a1b2c3d". The OTP patch id
+  /// "1.0.8 BETA · 22 Oct 2026 · a1b2c3d". The OTP patch id
   /// is on the OTP Pad screen.
   String get _appVersionWithBuild =>
       _appVersion.isEmpty ? '' : '$_appVersion  ·  ${appReleaseInfo()}';
@@ -714,6 +718,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
           onTap: connector.isConnected && connector.supportsCompanionRadioStats
               ? () => pushCompanionRadioStatsScreen(context)
               : null,
+        ),
+        const Divider(height: 1, indent: 16),
+        MeshNavTile(
+          icon: Icons.radar,
+          title: l10n.contacts_pathTrace,
+          subtitle: !connected
+              ? offline
+              : connector.selfLatitude == null ||
+                    connector.selfLongitude == null
+              ? 'Needs a position from your radio.'
+              : 'Trace the route to a node on the map.',
+          onTap:
+              connected &&
+                  connector.selfLatitude != null &&
+                  connector.selfLongitude != null
+              ? () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const MapScreen(startPathTrace: true),
+                  ),
+                )
+              : null,
+        ),
+        const Divider(height: 1, indent: 16),
+        MeshNavTile(
+          icon: Icons.radar,
+          title: l10n.manualTrace_menuItem,
+          subtitle: connected ? 'Trace a route you type in.' : offline,
+          onTap: connected ? () => ManualPathTraceScreen.open(context) : null,
         ),
         const Divider(height: 1, indent: 16),
         MeshNavTile(

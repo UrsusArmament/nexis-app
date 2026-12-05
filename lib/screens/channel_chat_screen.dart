@@ -85,6 +85,7 @@ import '../widgets/image_send_codec_binding.dart';
 import '../widgets/image_send_preview_sheet.dart';
 import '../widgets/message_status_icon.dart';
 import '../widgets/media_mesh_nearby_icon.dart';
+import '../nexis/appearance.dart';
 import '../widgets/radio_stats_entry.dart';
 import '../widgets/signal_grade_indicator.dart';
 import '../widgets/sync_progress_overlay.dart';
@@ -1188,7 +1189,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                   : [
                       const SignalGradeIndicator(compact: true),
                       const MediaMeshNearbyIcon(),
-                      const RadioStatsIconButton(),
+                      if (nexisDiagnosticsInHeader) const RadioStatsIconButton(),
                       // On a narrow phone search moves into the ⋮ menu, so
                       // the fork's extra buttons still fit the bar.
                       if (_searchInBar(context))

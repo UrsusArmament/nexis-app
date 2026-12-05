@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../l10n/l10n.dart';
 import 'connect_sheet.dart';
 import 'media_mesh_nearby_icon.dart';
+import '../nexis/appearance.dart';
 import 'radio_stats_entry.dart';
 import 'snr_indicator.dart';
 
@@ -121,7 +122,8 @@ class AppBarTitle extends StatelessWidget {
                   if (showBattery) BatteryIndicator(connector: connector),
                   if (showSnr) SNRIndicator(connector: connector),
                   const MediaMeshNearbyIcon(compact: true),
-                  if (connector.supportsCompanionRadioStats)
+                  if (nexisDiagnosticsInHeader &&
+                      connector.supportsCompanionRadioStats)
                     const RadioStatsIconButton(compact: true),
                   if (showRepeater) RepeaterLabel(connector: connector),
                 ],

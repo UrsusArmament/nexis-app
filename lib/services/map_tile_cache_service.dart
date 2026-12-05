@@ -1,3 +1,4 @@
+import '../nexis/appearance.dart';
 import '../nexis/maps/map_area.dart';
 import '../nexis/maps/nexis_maps.dart';
 import '../nexis/maps/tile_image.dart';
@@ -506,7 +507,7 @@ class MapTileCacheService extends ChangeNotifier {
       Theme.of(context).brightness,
     );
 
-    if (shouldApplyDarkFilter) {
+    if (shouldApplyDarkFilter && !nexisLightMap) {
       final activePreset = MapRasterSourcePreset.fromId(
         appSettingsService.settings.mapRasterSourceId,
       );
