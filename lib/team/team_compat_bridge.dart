@@ -346,7 +346,7 @@ class TeamCompatBridge {
 /// TEAM's waypoint types as our marker kinds (our look, the closest kind).
 MarkerKind markerKindForTeam(TeamCompatWaypointType t) => switch (t) {
   TeamCompatWaypointType.camp => MarkerKind.staging,
-  TeamCompatWaypointType.meetup => MarkerKind.lastKnown,
+  TeamCompatWaypointType.meetup => MarkerKind.rally,
   TeamCompatWaypointType.danger => MarkerKind.hazard,
   TeamCompatWaypointType.water => MarkerKind.water,
   _ => MarkerKind.point,
@@ -356,6 +356,7 @@ MarkerKind markerKindForTeam(TeamCompatWaypointType t) => switch (t) {
 TeamCompatWaypointType teamTypeForMarker(MarkerKind k) => switch (k) {
   MarkerKind.staging => TeamCompatWaypointType.camp,
   MarkerKind.lastKnown ||
+  MarkerKind.rally ||
   MarkerKind.landingZone => TeamCompatWaypointType.meetup,
   MarkerKind.hazard => TeamCompatWaypointType.danger,
   MarkerKind.water => TeamCompatWaypointType.water,

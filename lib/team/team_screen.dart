@@ -1391,10 +1391,7 @@ class _PinsTabState extends State<_PinsTab> {
                 const ListTile(dense: true, title: Text('Team pins')),
               for (final m in team.markers)
                 ListTile(
-                  leading: Icon(
-                    markerKindIcon(m.kind),
-                    color: markerKindColor(m.kind),
-                  ),
+                  leading: markerKindSymbol(m.kind),
                   title: Text(m.label.isEmpty ? m.kind.label : m.label),
                   subtitle: Text(
                     [

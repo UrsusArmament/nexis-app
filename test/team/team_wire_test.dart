@@ -420,4 +420,14 @@ void main() {
       expect(e.remarks, contains('SALUTE'));
     });
   });
+
+  test('NEXIS pin kinds keep their wire index and carry a label', () {
+    expect(MarkerKind.searched.index, 9);
+    expect(MarkerKind.contact.index, 10);
+    expect(MarkerKind.observationPost.index, 13);
+    expect(MarkerKind.contact.pinLabel(''), 'Contact');
+    expect(MarkerKind.rally.pinLabel('Contact'), 'Rally point');
+    expect(MarkerKind.hazard.pinLabel('Contact'), '');
+    expect(MarkerKind.contact.pinLabel('2 pax'), '2 pax');
+  });
 }

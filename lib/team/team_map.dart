@@ -59,17 +59,41 @@ IconData teamRoleIconFor(TeamService team, int roleId) {
 IconData markerKindIcon(MarkerKind k) => switch (k) {
   MarkerKind.point => Icons.place,
   MarkerKind.lastKnown => Icons.person_pin_circle,
-  MarkerKind.staging => Icons.flag,
+  MarkerKind.staging => Icons.star,
   MarkerKind.clue => Icons.search,
   MarkerKind.hazard => Icons.warning_amber,
   MarkerKind.landingZone => Icons.flight_land,
-  MarkerKind.medical => Icons.local_hospital,
+  MarkerKind.medical => Icons.add,
   MarkerKind.subjectFound => Icons.emoji_people,
   MarkerKind.water => Icons.water_drop,
   MarkerKind.searched => Icons.check_circle_outline,
+  MarkerKind.contact => Icons.gps_fixed,
+  MarkerKind.rally => Icons.flag,
+  MarkerKind.objective => Icons.diamond,
+  MarkerKind.observationPost => Icons.visibility,
 };
 
 Color markerKindColor(MarkerKind k) => Color(takMarkerArgb(k));
+
+/// A pin kind's symbol. Casualty is a red cross on white.
+Widget markerKindSymbol(MarkerKind k, {double size = 24}) {
+  if (k != MarkerKind.medical) {
+    return Icon(markerKindIcon(k), size: size, color: markerKindColor(k));
+  }
+  return Container(
+    width: size,
+    height: size,
+    decoration: const BoxDecoration(
+      color: Colors.white,
+      shape: BoxShape.circle,
+    ),
+    child: Icon(
+      markerKindIcon(k),
+      size: size,
+      color: const Color(0xFFD50000),
+    ),
+  );
+}
 
 Color affiliationColor(TeamAffiliation a) => switch (a) {
   TeamAffiliation.hostile => const Color(0xFFE53935),
@@ -665,7 +689,7 @@ class TeamMapLayer extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(markerKindIcon(m.kind), color: c, size: 18),
+                  markerKindSymbol(m.kind, size: 18),
                   if (env != null && !env.isImage)
                     Icon(
                       env.isVideo ? Icons.videocam : Icons.mic,
@@ -1269,11 +1293,7 @@ Future<void> showTeamPinSheet(
           children: [
             Row(
               children: [
-                Icon(
-                  markerKindIcon(m.kind),
-                  color: markerKindColor(m.kind),
-                  size: 32,
-                ),
+                markerKindSymbol(m.kind, size: 32),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(

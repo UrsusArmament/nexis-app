@@ -171,17 +171,50 @@ enum TeamStatus {
 enum MarkerKind {
   point('Point'),
   lastKnown('Last known point'),
-  staging('Staging / command post'),
+  staging('Command post'),
   clue('Clue'),
-  hazard('Hazard'),
+  hazard('Hazard / obstacle'),
   landingZone('Landing zone'),
-  medical('Medical'),
+  medical('Casualty / CCP'),
   subjectFound('Subject found'),
-  water('Water / resources'),
-  searched('Area searched');
+  water('Water / cache'),
+  searched('Area searched'),
+  // NEXIS kinds. Append only: the index goes on the air.
+  contact('Contact'),
+  rally('Rally point'),
+  objective('Objective'),
+  observationPost('Observation post');
 
   const MarkerKind(this.label);
   final String label;
+
+  /// The NEXIS legend, in the order the pin editor offers it. The other kinds
+  /// are still shown when received.
+  static const List<MarkerKind> legend = [
+    contact,
+    hazard,
+    rally,
+    objective,
+    observationPost,
+    staging,
+    medical,
+    landingZone,
+    water,
+    point,
+  ];
+
+  /// Kinds that stock apps do not know (they draw them as a plain point), so
+  /// the pin carries its type name as its label.
+  bool get needsLabel => index >= contact.index;
+
+  /// The label to send for a pin of this kind: the user's own text if there is
+  /// any, else the type name where [needsLabel].
+  String pinLabel(String typed) {
+    final t = typed.trim();
+    final auto = t.isEmpty || values.any((k) => k.needsLabel && k.label == t);
+    if (!auto) return typed;
+    return needsLabel ? label : '';
+  }
 
   static MarkerKind fromIndex(int i) =>
       i >= 0 && i < values.length ? values[i] : point;

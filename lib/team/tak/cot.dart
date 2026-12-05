@@ -71,16 +71,20 @@ TeamRole teamRoleFromTak(String? role) => switch ((role ?? '').toLowerCase()) {
 
 /// ATAK marker colours (ARGB as a signed 32-bit int string) per pin kind.
 int takMarkerArgb(MarkerKind k) => switch (k) {
-  MarkerKind.point => 0xFFFFFFFF,
-  MarkerKind.lastKnown => 0xFFFF0000,
+  MarkerKind.point => 0xFF9E9E9E,
+  MarkerKind.lastKnown => 0xFF8B0000,
   MarkerKind.staging => 0xFF0000FF,
-  MarkerKind.clue => 0xFFFFFF00,
+  MarkerKind.clue => 0xFFBDB76B,
   MarkerKind.hazard => 0xFFFF7F00,
-  MarkerKind.landingZone => 0xFF00FF00,
-  MarkerKind.medical => 0xFFFF00FF,
-  MarkerKind.subjectFound => 0xFF00FFFF,
-  MarkerKind.water => 0xFF3399FF,
-  MarkerKind.searched => 0xFF888888,
+  MarkerKind.landingZone => 0xFF00FFFF,
+  MarkerKind.medical => 0xFFFFFFFF,
+  MarkerKind.subjectFound => 0xFF008080,
+  MarkerKind.water => 0xFF66CCFF,
+  MarkerKind.searched => 0xFF555555,
+  MarkerKind.contact => 0xFFFF0000,
+  MarkerKind.rally => 0xFF00FF00,
+  MarkerKind.objective => 0xFF8000FF,
+  MarkerKind.observationPost => 0xFFFFFF00,
 };
 
 int _signed32(int v) => v >= 0x80000000 ? v - 0x100000000 : v;
@@ -819,10 +823,17 @@ TeamMarker? teamMarkerFromCot(
   final c = e.colorArgb;
   if (c != null) {
     for (final k in MarkerKind.values) {
-      if ((takMarkerArgb(k) & 0xFFFFFF) == (c & 0xFFFFFF)) kind = k;
+      // White is TAK's everyday spot colour, so it does not mean casualty.
+      if (k != MarkerKind.medical &&
+          (takMarkerArgb(k) & 0xFFFFFF) == (c & 0xFFFFFF)) {
+        kind = k;
+      }
     }
   }
-  if (e.type.startsWith('a-h')) kind = MarkerKind.hazard;
+  if ((e.callsign ?? '').endsWith('(${MarkerKind.medical.label})')) {
+    kind = MarkerKind.medical;
+  }
+  if (e.type.startsWith('a-h')) kind = MarkerKind.contact;
   return TeamMarker(
     authorKey4: authorKey4,
     markerId: markerId,

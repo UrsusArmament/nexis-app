@@ -300,13 +300,13 @@ class _PinEditorState extends State<_PinEditor> {
                 spacing: 6,
                 runSpacing: 6,
                 children: [
-                  for (final k in MarkerKind.values)
+                  for (final k in [
+                    ...MarkerKind.legend,
+                    // Editing a received kind that is not in the legend.
+                    if (!MarkerKind.legend.contains(_kind)) _kind,
+                  ])
                     ChoiceChip(
-                      avatar: Icon(
-                        markerKindIcon(k),
-                        size: 18,
-                        color: markerKindColor(k),
-                      ),
+                      avatar: markerKindSymbol(k, size: 18),
                       label: Text(k.label),
                       selected: _kind == k,
                       onSelected: (_) => setState(() => _kind = k),

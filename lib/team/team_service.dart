@@ -1610,6 +1610,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
     TeamAttachment? attachment,
     bool clearAttachment = false,
   }) async {
+    label = kind.pinLabel(label);
     final m = existing == null
         ? TeamMarker(
             authorKey4: selfKey4,
