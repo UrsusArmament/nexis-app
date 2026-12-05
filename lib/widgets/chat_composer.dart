@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../nexis/media.dart';
 import '../helpers/gif_helper.dart';
 import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart';
@@ -350,7 +351,7 @@ class ChatComposer extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Expanded(child: text),
-                if (!hasText)
+                if (nexisSendMedia && !hasText)
                   icon(
                     Icons.gif_box_outlined,
                     context.l10n.chat_sendGif,

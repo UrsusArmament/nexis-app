@@ -105,6 +105,10 @@ class _CasevacFormState extends State<_CasevacForm> {
     remarks: _remarks.text.trim(),
   );
 
+  /// Line 8's total.
+  int get _byStatus =>
+      _usMil + _usCiv + _nonUsMil + _nonUsCiv + _epw + _child;
+
   bool get _dirty =>
       _draft.totalPatients > 0 ||
       _litter + _ambulatory > 0 ||
@@ -133,6 +137,21 @@ class _CasevacFormState extends State<_CasevacForm> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Line 3: how many patients, and how urgent?'),
+        ),
+      );
+      return;
+    }
+    // Line 3 can be lowered after lines 5 and 8 were filled in.
+    final total = _draft.totalPatients;
+    final over = _litter + _ambulatory > total
+        ? 5
+        : _byStatus > total
+        ? 8
+        : null;
+    if (over != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Line $over counts more patients than line 3 ($total).'),
         ),
       );
       return;
@@ -167,7 +186,14 @@ class _CasevacFormState extends State<_CasevacForm> {
     ),
   );
 
-  Widget _counter(String label, int value, ValueChanged<int> set) => SizedBox(
+  /// [room] is how many more patients this line can still take (lines 5 and 8
+  /// can't count more patients than line 3 has).
+  Widget _counter(
+    String label,
+    int value,
+    ValueChanged<int> set, {
+    int? room,
+  }) => SizedBox(
     width: 168,
     child: Row(
       children: [
@@ -188,7 +214,9 @@ class _CasevacFormState extends State<_CasevacForm> {
         IconButton(
           visualDensity: VisualDensity.compact,
           icon: const Icon(Icons.add_circle_outline),
-          onPressed: value < 99 ? () => setState(() => set(value + 1)) : null,
+          onPressed: value < 99 && (room == null || room > 0)
+              ? () => setState(() => set(value + 1))
+              : null,
         ),
       ],
     ),
@@ -310,8 +338,18 @@ class _CasevacFormState extends State<_CasevacForm> {
               _line('5', 'Patients by type', [
                 Wrap(
                   children: [
-                    _counter('Litter', _litter, (v) => _litter = v),
-                    _counter('Ambulatory', _ambulatory, (v) => _ambulatory = v),
+                    _counter(
+                      'Litter',
+                      _litter,
+                      (v) => _litter = v,
+                      room: d.totalPatients - _litter - _ambulatory,
+                    ),
+                    _counter(
+                      'Ambulatory',
+                      _ambulatory,
+                      (v) => _ambulatory = v,
+                      room: d.totalPatients - _litter - _ambulatory,
+                    ),
                   ],
                 ),
               ]),
@@ -356,12 +394,12 @@ class _CasevacFormState extends State<_CasevacForm> {
               _line('8', 'Patient nationality / status', [
                 Wrap(
                   children: [
-                    _counter('A US military', _usMil, (v) => _usMil = v),
-                    _counter('B US civilian', _usCiv, (v) => _usCiv = v),
-                    _counter('C Non-US mil.', _nonUsMil, (v) => _nonUsMil = v),
-                    _counter('D Non-US civ.', _nonUsCiv, (v) => _nonUsCiv = v),
-                    _counter('E EPW', _epw, (v) => _epw = v),
-                    _counter('F Child', _child, (v) => _child = v),
+                    _counter('A US military', _usMil, (v) => _usMil = v, room: d.totalPatients - _byStatus),
+                    _counter('B US civilian', _usCiv, (v) => _usCiv = v, room: d.totalPatients - _byStatus),
+                    _counter('C Non-US mil.', _nonUsMil, (v) => _nonUsMil = v, room: d.totalPatients - _byStatus),
+                    _counter('D Non-US civ.', _nonUsCiv, (v) => _nonUsCiv = v, room: d.totalPatients - _byStatus),
+                    _counter('E EPW', _epw, (v) => _epw = v, room: d.totalPatients - _byStatus),
+                    _counter('F Child', _child, (v) => _child = v, room: d.totalPatients - _byStatus),
                   ],
                 ),
               ]),

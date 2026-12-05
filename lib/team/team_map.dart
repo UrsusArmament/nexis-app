@@ -1919,26 +1919,6 @@ class TeamMapOverlay extends StatelessWidget {
     );
   }
 
-  Future<void> _confirmCancel(BuildContext context, TeamService team) async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: const Text('Cancel your alert?'),
-        content: const Text('Your team will be told you no longer need help.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(c, false),
-            child: const Text('Keep it'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(c, true),
-            child: const Text('Cancel alert'),
-          ),
-        ],
-      ),
-    );
-    if (ok == true) await team.cancelAlert();
-  }
 }
 
 /// Your position in the chosen format (tap to switch Decimal/DMS/MGRS).
@@ -2061,7 +2041,31 @@ class _CoordPill extends StatelessWidget {
   );
 }
 
-/// Hold for 1.5 s to raise an alert (avoids pocket presses).
+/// NEXIS: asks before cancelling your own alert, from the red banner or the
+/// SOS button.
+Future<void> _confirmCancel(BuildContext context, TeamService team) async {
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: const Text('Cancel your alert?'),
+      content: const Text('Your team will be told you no longer need help.'),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(c, false),
+          child: const Text('Keep it'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(c, true),
+          child: const Text('Cancel alert'),
+        ),
+      ],
+    ),
+  );
+  if (ok == true) await team.cancelAlert();
+}
+
+/// Hold for 1.5 s to raise an alert (avoids pocket presses). While your alert
+/// is active, a tap cancels it.
 class _SosButton extends StatefulWidget {
   final TeamService team;
   const _SosButton({required this.team});
@@ -2132,10 +2136,16 @@ class _SosButtonState extends State<_SosButton>
 
   @override
   Widget build(BuildContext context) {
+    final active = widget.team.activeOwnAlert != null;
     return GestureDetector(
-      onTapDown: (_) => _hold.forward(from: 0),
+      onTapDown: (_) {
+        if (!active) _hold.forward(from: 0);
+      },
       onTapUp: (_) {
-        if (_hold.isAnimating) {
+        if (active) {
+          _hold.reset();
+          unawaited(_confirmCancel(context, widget.team));
+        } else if (_hold.isAnimating) {
           _hold.reset();
           ScaffoldMessenger.maybeOf(context)?.showSnackBar(
             const SnackBar(

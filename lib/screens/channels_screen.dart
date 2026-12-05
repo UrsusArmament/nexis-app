@@ -30,7 +30,6 @@ import '../widgets/hashtag_channel_join.dart';
 import '../widgets/list_filter_widget.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/mesh_ui.dart';
-import '../widgets/network_map_opt_in_dialog.dart';
 import '../sound/sound_share_widgets.dart';
 import '../widgets/qr_code_display.dart';
 import '../widgets/quick_switch_bar.dart';
@@ -75,7 +74,6 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<MeshCoreConnector>().getChannels();
       _loadCommunities();
-      maybeShowNetworkMapOptInDialog(context);
     });
   }
 

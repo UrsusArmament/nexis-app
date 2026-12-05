@@ -14,11 +14,6 @@ import '../connector/meshcore_protocol.dart'
 import '../l10n/contact_localization.dart';
 import '../l10n/l10n.dart';
 import '../screens/map_packs_screen.dart';
-import '../vox/image_send_sheet.dart';
-import '../vox/video_send_sheet.dart';
-import '../vox/video_source.dart';
-import '../vox/voice_service.dart';
-import 'ar_view.dart';
 import 'road_directions.dart' show roadDistance;
 import 'team_casevac_ui.dart';
 import 'team_draw.dart';
@@ -31,7 +26,6 @@ import 'team_screen.dart';
 import 'team_service.dart';
 import 'team_wire.dart';
 import 'watch_feed.dart';
-import 'photo_mosaic.dart' show showPhotoMosaicSheet;
 
 class _Tool {
   final IconData icon;
@@ -100,19 +94,6 @@ Future<void> showMapTools(
       final (lat, lon, _) = _here(team, mapCenter);
       showTeamPinEditor(c, lat: lat, lon: lon);
     }, needsTeam: true),
-    _Tool(
-      Icons.add_a_photo_outlined,
-      'Quick Pic',
-      (c) => _quickPic(c, team, mapCenter),
-      needsTeam: true,
-    ),
-    if (VoxVideoSource.isSupported)
-      _Tool(
-        Icons.video_call_outlined,
-        'Quick Video',
-        (c) => _quickVideo(c, team, mapCenter),
-        needsTeam: true,
-      ),
     _Tool(Icons.assignment_outlined, 'SALUTE', (c) {
       final (lat, lon, _) = _here(team, mapCenter);
       showSaluteForm(c, lat: lat, lon: lon);
@@ -132,16 +113,8 @@ Future<void> showMapTools(
       if (k != null) onDraw(k, true);
     }, needsTeam: true),
     _Tool(Icons.straighten, 'Range & Bearing', (_) => onMeasure()),
-    _Tool(
-      Icons.view_in_ar,
-      'AR View',
-      (c) => Navigator.of(
-        c,
-      ).push(MaterialPageRoute<void>(builder: (_) => const ArViewScreen())),
-    ),
     _Tool(Icons.my_location, 'Go To', (c) => _showGoTo(c, team, onGoTo)),
     _Tool(Icons.timeline, 'Track History', (c) => _showTrackHistory(c)),
-    _Tool(Icons.photo_library_outlined, 'Photos', showPhotoMosaicSheet),
     _Tool(
       Icons.download_for_offline_outlined,
       'Offline Maps',
@@ -169,11 +142,12 @@ Future<void> showMapTools(
       (c) => _showStatusPicker(c, team),
       needsTeam: true,
     ),
-    _Tool(
-      Icons.inventory_2_outlined,
-      'Data Package',
-      (c) => showDataPackageSheet(c),
-    ),
+    if (TakFeature.on.value)
+      _Tool(
+        Icons.inventory_2_outlined,
+        'Data Package',
+        (c) => showDataPackageSheet(c),
+      ),
     _Tool(Icons.ios_share, 'Export GPX', (c) async {
       final messenger = ScaffoldMessenger.of(c);
       try {
@@ -402,82 +376,6 @@ Future<void> _showAlertPicker(BuildContext context, TeamService team) async {
     ),
   );
   if (ok == true) await team.raiseAlert(type);
-}
-
-// -------------------------------------------------------------- quick pic
-
-Future<void> _quickPic(
-  BuildContext context,
-  TeamService team,
-  LatLng mapCenter,
-) async {
-  final voice = context.read<VoxVoiceService>();
-  final (lat, lon, mine) = _here(team, mapCenter);
-  final messenger = ScaffoldMessenger.of(context);
-  await showVoxImagePicker(
-    context,
-    recipientLabel: mine ? 'a pin at your position' : 'a pin at map centre',
-    sendLabel: 'Drop pin',
-    onSend: (image, _) async {
-      final env = voice.registerClip(voice.imageClip(image));
-      final now = DateTime.now();
-      await team.putMarker(
-        kind: MarkerKind.point,
-        lat: lat,
-        lon: lon,
-        label:
-            'Quick Pic ${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}',
-        attachment: TeamAttachment(
-          env.mode.wireId,
-          env.sessionId,
-          env.totalPackets,
-          env.durationSeconds,
-        ),
-      );
-      messenger.showSnackBar(
-        const SnackBar(content: Text('Quick Pic pin shared with your team')),
-      );
-    },
-  );
-}
-
-// ------------------------------------------------------------ quick video
-
-/// Quick Pic with a video: record or pick a short clip and drop a pin with it
-/// where you are (or at the map centre). Only the clip's reference goes on
-/// air with the pin; teammates fetch the video when they open it.
-Future<void> _quickVideo(
-  BuildContext context,
-  TeamService team,
-  LatLng mapCenter,
-) async {
-  final voice = context.read<VoxVoiceService>();
-  final (lat, lon, mine) = _here(team, mapCenter);
-  final messenger = ScaffoldMessenger.of(context);
-  await showVoxVideoPicker(
-    context,
-    recipientLabel: mine ? 'a pin at your position' : 'a pin at map centre',
-    onSend: (video, _) async {
-      final env = voice.registerClip(voice.videoClip(video));
-      final now = DateTime.now();
-      await team.putMarker(
-        kind: MarkerKind.point,
-        lat: lat,
-        lon: lon,
-        label:
-            'Quick Video ${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}',
-        attachment: TeamAttachment(
-          env.mode.wireId,
-          env.sessionId,
-          env.totalPackets,
-          env.durationSeconds,
-        ),
-      );
-      messenger.showSnackBar(
-        const SnackBar(content: Text('Quick Video pin shared with your team')),
-      );
-    },
-  );
 }
 
 // ------------------------------------------------------------- bloodhound

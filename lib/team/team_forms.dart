@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../nexis/media.dart';
 import '../vox/image_send_sheet.dart';
 import '../vox/video_send_sheet.dart';
 import '../vox/video_source.dart';
@@ -68,6 +69,7 @@ class TeamAttachmentField extends StatelessWidget {
         ],
       );
     }
+    if (!nexisSendMedia) return const SizedBox.shrink();
     return Wrap(
       spacing: 8,
       children: [

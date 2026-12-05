@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 
+import '../nexis/media.dart';
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
 import '../models/channel.dart';
@@ -316,29 +317,31 @@ class _MapChatPaneState extends State<MapChatPane> {
               padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
               child: Row(
                 children: [
-                  VoxImageButton(
-                    recipientLabel: channel.name,
-                    caption: caption,
-                    onSend: (image, text) {
-                      _scrollToLatest();
-                      return context
-                          .read<VoxVoiceService>()
-                          .sendImageToChannel(channel, image, caption: text)
-                          .whenComplete(_scrollToLatest);
-                    },
-                  ),
-                  VoxMicButton(
-                    recipientLabel: channel.name,
-                    caption: caption,
-                    onSend: (clip, text) {
-                      _scrollToLatest();
-                      return context
-                          .read<VoxVoiceService>()
-                          .sendClipToChannel(channel, clip, caption: text)
-                          .whenComplete(_scrollToLatest);
-                    },
-                  ),
-                  WalkieButton(channel: channel),
+                  if (nexisSendMedia)
+                    VoxImageButton(
+                      recipientLabel: channel.name,
+                      caption: caption,
+                      onSend: (image, text) {
+                        _scrollToLatest();
+                        return context
+                            .read<VoxVoiceService>()
+                            .sendImageToChannel(channel, image, caption: text)
+                            .whenComplete(_scrollToLatest);
+                      },
+                    ),
+                  if (nexisSendMedia)
+                    VoxMicButton(
+                      recipientLabel: channel.name,
+                      caption: caption,
+                      onSend: (clip, text) {
+                        _scrollToLatest();
+                        return context
+                            .read<VoxVoiceService>()
+                            .sendClipToChannel(channel, clip, caption: text)
+                            .whenComplete(_scrollToLatest);
+                      },
+                    ),
+                  if (nexisSendMedia) WalkieButton(channel: channel),
                   Expanded(
                     child: TextField(
                       controller: _text,

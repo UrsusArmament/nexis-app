@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
+import '../nexis/media.dart';
 import '../utils/app_logger.dart';
 import '../utils/platform_info.dart';
 import '../utils/radio_guard.dart';
@@ -1230,7 +1231,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
               defaultColor,
             )
           : null,
-      idleTrailing: VoxMicButton(
+      idleTrailing: !nexisSendMedia ? null : VoxMicButton(
         recipientLabel: _resolveContact(connector).name,
         caption: caption,
         onSend: (clip, text) => context
@@ -1254,30 +1255,32 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         // legacy "Send low-res image over radio" entry is gone: the photo
         // sheet's AI sketch sends the same OTP image.
         return [
-          ChatComposerAction(
-            id: 'photo',
-            icon: Icons.add_photo_alternate_outlined,
-            label: context.l10n.chat_sendPhoto,
-          ),
-          if (VoxVideoSource.isSupported &&
+          if (nexisSendMedia)
+            ChatComposerAction(
+              id: 'photo',
+              icon: Icons.add_photo_alternate_outlined,
+              label: context.l10n.chat_sendPhoto,
+            ),
+          if (nexisSendMedia && VoxVideoSource.isSupported &&
               context.read<VoxVoiceService>().videosAvailable)
             ChatComposerAction(
               id: 'video',
               icon: Icons.videocam_outlined,
               label: context.l10n.chat_sendVideo,
             ),
-          if (context.read<WalkieService>().available)
+          if (nexisSendMedia && context.read<WalkieService>().available)
             ChatComposerAction(
               id: 'walkie',
               icon: Icons.record_voice_over_outlined,
               label: context.l10n.walkie_title,
             ),
-          ChatComposerAction(
-            id: 'gif',
-            icon: Icons.gif_box,
-            label: context.l10n.chat_sendGif,
-          ),
-          if (showIpfsAction)
+          if (nexisSendMedia)
+            ChatComposerAction(
+              id: 'gif',
+              icon: Icons.gif_box,
+              label: context.l10n.chat_sendGif,
+            ),
+          if (nexisSendMedia && showIpfsAction)
             ChatComposerAction(
               id: 'ipfs-image',
               icon: Icons.cloud_upload_outlined,

@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
+import '../nexis/media.dart';
 import '../connector/meshcore_connector.dart';
 import '../games/chess/ui/chess_games_sheet.dart';
 import '../models/community.dart';
@@ -4155,7 +4156,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
           : null,
       // On Public and #public these are dimmed and explain why, until
       // "Photos and voice on Public" is switched on (emergencies only).
-      idleTrailing: PublicMediaGuard(
+      idleTrailing: !nexisSendMedia ? null : PublicMediaGuard(
         channel: widget.channel,
         icon: Icons.mic_none,
         visible: context.select<VoxVoiceService, bool>((v) => v.isAvailable),
@@ -4193,30 +4194,32 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
         // low-res image over radio" entry is gone: AI sketches are in the
         // photo sheet, and AEIC images from other apps still show here.
         return [
-          ChatComposerAction(
-            id: 'photo',
-            icon: Icons.add_photo_alternate_outlined,
-            label: context.l10n.chat_sendPhoto,
-          ),
-          if (VoxVideoSource.isSupported &&
+          if (nexisSendMedia)
+            ChatComposerAction(
+              id: 'photo',
+              icon: Icons.add_photo_alternate_outlined,
+              label: context.l10n.chat_sendPhoto,
+            ),
+          if (nexisSendMedia && VoxVideoSource.isSupported &&
               context.read<VoxVoiceService>().videosAvailable)
             ChatComposerAction(
               id: 'video',
               icon: Icons.videocam_outlined,
               label: context.l10n.chat_sendVideo,
             ),
-          if (walkieAvailable)
+          if (nexisSendMedia && walkieAvailable)
             ChatComposerAction(
               id: 'walkie',
               icon: Icons.record_voice_over_outlined,
               label: context.l10n.walkie_title,
             ),
-          ChatComposerAction(
-            id: 'gif',
-            icon: Icons.gif_box,
-            label: context.l10n.chat_sendGif,
-          ),
-          if (showIpfsAction)
+          if (nexisSendMedia)
+            ChatComposerAction(
+              id: 'gif',
+              icon: Icons.gif_box,
+              label: context.l10n.chat_sendGif,
+            ),
+          if (nexisSendMedia && showIpfsAction)
             ChatComposerAction(
               id: 'ipfs-image',
               icon: Icons.cloud_upload_outlined,
@@ -4236,11 +4239,12 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             icon: Icons.person_add_alt,
             label: context.l10n.contactShare_shareAction,
           ),
-          ChatComposerAction(
-            id: 'games',
-            icon: Icons.sports_esports_outlined,
-            label: chessMenuLabel(context, widget.channel),
-          ),
+          if (nexisGames)
+            ChatComposerAction(
+              id: 'games',
+              icon: Icons.sports_esports_outlined,
+              label: chessMenuLabel(context, widget.channel),
+            ),
         ];
       },
       onAction: (action) {
