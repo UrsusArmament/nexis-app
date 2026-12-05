@@ -145,14 +145,14 @@ class AppUpdateService extends ChangeNotifier {
   static final AppUpdateService instance = AppUpdateService._();
 
   static const releasePage =
-      'https://github.com/jade-on-mesh/meshcore-open-tak/releases/tag/latest-build';
+      'https://github.com/UrsusArmament/nexis-app/releases/tag/latest-build';
   static const _releaseApi =
-      'https://api.github.com/repos/jade-on-mesh/meshcore-open-tak/releases/tags/latest-build';
+      'https://api.github.com/repos/UrsusArmament/nexis-app/releases/tags/latest-build';
 
   /// The last few builds, under numbered names, listed in builds.json
   /// (build.yml's "Keep this build among the previous builds").
   static const _archiveApi =
-      'https://api.github.com/repos/jade-on-mesh/meshcore-open-tak/releases/tags/previous-builds';
+      'https://api.github.com/repos/UrsusArmament/nexis-app/releases/tags/previous-builds';
   static const _checkEvery = Duration(hours: 6);
   static const _channel = MethodChannel('meshcore_open/app_update');
   static const _prefLastCheck = 'app_update_last_check_ms';

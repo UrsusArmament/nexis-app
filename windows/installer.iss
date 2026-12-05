@@ -18,18 +18,18 @@
   #define OutputDir "..\dist"
 #endif
 
-#define AppName "MeshCore Open TAK"
+#define AppName "NEXIS"
 #define AppExe "meshcore_open.exe"
 
 [Setup]
-AppId={{6E1B2C4A-7F3D-4B8E-9A21-5C0D7E3F9B10}
+AppId={{DFBBE33C-4C11-4E21-BE17-4CF17DD8AB96}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 VersionInfoVersion={#NumericVersion}
-AppPublisher=jade-on-mesh
-AppPublisherURL=https://github.com/jade-on-mesh/meshcore-open-tak
-AppUpdatesURL=https://github.com/jade-on-mesh/meshcore-open-tak/releases/tag/latest-build
+AppPublisher=Ursus Works
+AppPublisherURL=https://github.com/UrsusArmament/nexis-app
+AppUpdatesURL=https://github.com/UrsusArmament/nexis-app/releases/tag/latest-build
 DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
