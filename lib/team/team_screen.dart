@@ -15,6 +15,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
 import '../nexis/team_key_dialog.dart';
+import '../nexis/wipe.dart';
 import '../screens/map_screen.dart';
 import '../theme/mesh_theme.dart' show MapPalette;
 import '../utils/route_transitions.dart';
@@ -39,7 +40,7 @@ import 'watch_feed.dart';
 import 'watch_sounds.dart';
 
 class TeamScreen extends StatelessWidget {
-  /// 0 Team, 1 Watch, 2 Pins, 3 Reports, 4 Setup.
+  /// 0 Team, 1 Pins, 2 Reports, 3 Watch, 4 Setup.
   final int? initialTab;
 
   /// A watched report to scroll to and highlight on the Watch tab
@@ -119,6 +120,11 @@ class TeamScreen extends StatelessWidget {
               tabAlignment: TabAlignment.start,
               tabs: [
                 const Tab(icon: Icon(Icons.groups_outlined), text: 'Team'),
+                const Tab(icon: Icon(Icons.place_outlined), text: 'Pins'),
+                const Tab(
+                  icon: Icon(Icons.assignment_outlined),
+                  text: 'Reports',
+                ),
                 Tab(
                   icon: Badge(
                     isLabelVisible: watch.unseenCount > 0,
@@ -126,11 +132,6 @@ class TeamScreen extends StatelessWidget {
                     child: const Icon(Icons.visibility_outlined),
                   ),
                   text: 'Watch',
-                ),
-                const Tab(icon: Icon(Icons.place_outlined), text: 'Pins'),
-                const Tab(
-                  icon: Icon(Icons.assignment_outlined),
-                  text: 'Reports',
                 ),
                 const Tab(icon: Icon(Icons.tune), text: 'Setup'),
               ],
@@ -141,9 +142,9 @@ class TeamScreen extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             children: [
               const _RosterTab(),
-              WatchTab(focusKey: watchFocusKey),
               const _PinsTab(),
               const _ReportsTab(),
+              WatchTab(focusKey: watchFocusKey),
               Builder(
                 builder: (context) =>
                     _SetupTab(onTeamReady: () => _openMap(context)),
@@ -1990,6 +1991,20 @@ class _SetupTabState extends State<_SetupTab> {
           const Card(
             child: Padding(padding: EdgeInsets.all(12), child: _TakSettings()),
           ),
+        // NEXIS: removes keys and all data, after two warnings.
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.error,
+              side: BorderSide(color: Theme.of(context).colorScheme.error),
+              minimumSize: const Size.fromHeight(48),
+            ),
+            icon: const Icon(Icons.delete_forever),
+            label: const Text('Wipe everything'),
+            onPressed: () => unawaited(showNexisWipe(context)),
+          ),
+        ),
       ],
     );
   }

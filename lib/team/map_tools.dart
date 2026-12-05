@@ -145,11 +145,11 @@ Future<void> showMapTools(
     ),
     if (nexisDuplicateTools) ...[
       _Tool(Icons.groups_outlined, 'Team', (c) => _openTactical(c, 0)),
-      _Tool(Icons.place_outlined, 'Pins', (c) => _openTactical(c, 2)),
+      _Tool(Icons.place_outlined, 'Pins', (c) => _openTactical(c, 1)),
       _Tool(Icons.assignment_turned_in_outlined, 'Reports', (c) {
-        _openTactical(c, 3);
+        _openTactical(c, 2);
       }),
-      _Tool(Icons.visibility_outlined, 'Watch', (c) => _openTactical(c, 1)),
+      _Tool(Icons.visibility_outlined, 'Watch', (c) => _openTactical(c, 3)),
     ],
     if (TakFeature.on.value)
       _Tool(Icons.hub_outlined, 'TAK Server', (c) => _openTactical(c, 4)),

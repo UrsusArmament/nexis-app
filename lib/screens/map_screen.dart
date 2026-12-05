@@ -3,6 +3,7 @@ import '../nexis/maps/layer_buttons.dart';
 import '../nexis/maps/map_area.dart';
 import '../nexis/maps/nexis_maps.dart';
 import '../nexis/maps/tile_image.dart';
+import '../nexis/status_pill.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -2496,6 +2497,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   }) {
     final settings = settingsService.settings;
     final hasQuery = _searchQuery.trim().isNotEmpty;
+    final statusPill = NexisStatusPill(
+      expanded: _statsExpanded,
+      onTap: () => setState(() => _statsExpanded = !_statsExpanded),
+    );
     return Positioned(
       top: 8,
       left: 12,
@@ -2530,52 +2535,16 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                   onPressed: () => setState(() => _searchOpen = !_searchOpen),
                 ),
               ),
-              const SizedBox(width: 8),
-              Material(
-                color: _overlayPanelColor,
-                shape: StadiumBorder(
-                  side: BorderSide(color: _overlayBorderColor),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: () => setState(() => _statsExpanded = !_statsExpanded),
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 46),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.hub,
-                          size: 18,
-                          color: MeshMapTheme.of(context).accent,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          '$visibleCount',
-                          style: MeshTheme.mono(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            color: _overlayPrimaryTextColor,
-                          ),
-                        ),
-                        const SizedBox(width: 2),
-                        AnimatedRotation(
-                          turns: _statsExpanded ? 0.5 : 0,
-                          duration: const Duration(milliseconds: 200),
-                          child: Icon(
-                            Icons.expand_more,
-                            size: 16,
-                            color: _overlayPrimaryTextColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
+              if (MediaQuery.sizeOf(context).width >= 600) ...[
+                const SizedBox(width: 8),
+                statusPill,
+              ],
             ],
           ),
+          if (MediaQuery.sizeOf(context).width < 600) ...[
+            const SizedBox(height: 6),
+            Align(alignment: Alignment.centerRight, child: statusPill),
+          ],
           if (_searchOpen) ...[
             const SizedBox(height: 6),
             Row(
@@ -2645,15 +2614,17 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           else if (_statsExpanded)
             Align(
               alignment: Alignment.centerRight,
-              child: _buildStatsCard(
-                context,
-                settings: settings,
-                visibleCount: visibleCount,
-                onlineCount: onlineCount,
-                repeaterCount: repeaterCount,
-                hiddenCount: hiddenCount,
-                pinCount: pinCount,
-                guessedCount: guessedLocations.length,
+              child: NexisStatusPanel(
+                nodes: _buildStatsCard(
+                  context,
+                  settings: settings,
+                  visibleCount: visibleCount,
+                  onlineCount: onlineCount,
+                  repeaterCount: repeaterCount,
+                  hiddenCount: hiddenCount,
+                  pinCount: pinCount,
+                  guessedCount: guessedLocations.length,
+                ),
               ),
             ),
         ],

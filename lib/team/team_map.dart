@@ -745,7 +745,7 @@ class TeamMapLayer extends StatelessWidget {
       Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) =>
-              TeamScreen(initialTab: 1, watchFocusKey: w.key, fromMap: true),
+              TeamScreen(initialTab: 3, watchFocusKey: w.key, fromMap: true),
         ),
       );
 
@@ -1652,21 +1652,13 @@ class TeamMapOverlay extends StatelessWidget {
     // Spoken prompts speak the app's language.
     team.voiceWords = roadVoiceWordsOf(context);
     team.voiceLanguage = Localizations.localeOf(context).toLanguageTag();
-    // The tactical status and coordinates sit at the bottom centre, clear of
-    // the map's control rail (left, from 96 px up) and its buttons (right):
-    // in the SOS row when there's room, else just above it.
+    // NEXIS: the coordinates sit at the bottom centre, clear of the map's
+    // control rail (left, from 96 px up) and its buttons (right): in the SOS
+    // row when there's room, else just above it. Team status is in the map's
+    // Status button.
     Widget? pills;
-    if (team.enabled) {
-      pills = Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _StatusPill(team: team),
-          if (fix != null) ...[
-            const SizedBox(height: 4),
-            _CoordPill(team: team, fix: fix),
-          ],
-        ],
-      );
+    if (team.enabled && fix != null) {
+      pills = _CoordPill(team: team, fix: fix);
     }
     return Positioned(
       left: 12,
@@ -2186,73 +2178,6 @@ class _SosButtonState extends State<_SosButton>
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// "● Alpha · 3 live · GPS ±4 m". Tap for the Tactical screen.
-class _StatusPill extends StatelessWidget {
-  final TeamService team;
-  const _StatusPill({required this.team});
-
-  @override
-  Widget build(BuildContext context) {
-    final watch = context.watch<WatchFeedService>();
-    final ch = team.teamChannel;
-    final live = team.members
-        .where((m) => m.freshness == TeamFreshness.live)
-        .length;
-    final fix = team.fix;
-    final ok = team.active;
-    final parts = [
-      ch?.name ?? 'No team channel',
-      '$live live',
-      if (fix == null)
-        'no GPS'
-      else if (fix.source == TeamFixSource.phone)
-        'GPS ±${fix.accuracy.round()} m'
-      else if (fix.source == TeamFixSource.atak)
-        'ATAK'
-      else
-        'radio GPS',
-      if (watch.unseenCount > 0) '${watch.unseenCount} new',
-    ];
-    return Material(
-      color: Colors.black.withValues(alpha: 0.72),
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => const TeamScreen(fromMap: true),
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.circle,
-                size: 10,
-                color: ok ? Colors.greenAccent : Colors.orangeAccent,
-              ),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  ok
-                      ? parts.join(' · ')
-                      : (team.inactiveReason ?? parts.join(' · ')),
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Colors.white, fontSize: 13),
-                ),
-              ),
-              const SizedBox(width: 4),
-              const Icon(Icons.chevron_right, size: 16, color: Colors.white70),
-            ],
-          ),
         ),
       ),
     );
