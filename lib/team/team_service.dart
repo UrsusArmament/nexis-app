@@ -304,6 +304,11 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
     } catch (_) {}
   }
 
+  /// NEXIS: a team channel and a callsign have been chosen.
+  static bool isSetUp(SharedPreferences p) =>
+      p.getInt(_kChannelIdx) != null &&
+      (p.getString(_kCallsign) ?? '').isNotEmpty;
+
   Future<void> configure({
     bool? enabled,
     Channel? channel,

@@ -9,6 +9,7 @@
 //  * Optionally relays TAK units onto the mesh, rate-limited (off by default:
 //    every relayed position floods the team channel).
 
+import '../../nexis/tak_feature.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -221,7 +222,9 @@ class TakService extends ChangeNotifier {
   }
 
   void _apply() {
-    if (_settings.serverEnabled && _settings.host.isNotEmpty) {
+    if (TakFeature.on.value &&
+        _settings.serverEnabled &&
+        _settings.host.isNotEmpty) {
       unawaited(_connect());
     }
     unawaited(_updateMulticast());
@@ -310,7 +313,7 @@ class TakService extends ChangeNotifier {
     _rx = null;
     _socket?.destroy();
     _socket = null;
-    if (!_settings.serverEnabled) {
+    if (!TakFeature.on.value || !_settings.serverEnabled) {
       _state = TakState.off;
       notifyListeners();
       return;
@@ -365,7 +368,8 @@ class TakService extends ChangeNotifier {
   RawDatagramSocket? _mcast;
 
   Future<void> _updateMulticast() async {
-    if (_settings.multicastEnabled && _mcast == null) {
+    final wanted = TakFeature.on.value && _settings.multicastEnabled;
+    if (wanted && _mcast == null) {
       try {
         final s = await RawDatagramSocket.bind(
           InternetAddress.anyIPv4,
@@ -390,7 +394,7 @@ class TakService extends ChangeNotifier {
       } catch (e) {
         debugPrint('TAK multicast unavailable: $e');
       }
-    } else if (!_settings.multicastEnabled && _mcast != null) {
+    } else if (!wanted && _mcast != null) {
       _mcast!.close();
       _mcast = null;
     }

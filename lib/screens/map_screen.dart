@@ -1018,7 +1018,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
             appBar: AppBar(
               backgroundColor: scheme.surface,
               foregroundColor: scheme.onSurface,
-              title: AppBarTitle(context.l10n.map_title),
+              title: AppBarTitle(context.l10n.map_title, showCallsign: true),
               centerTitle: true,
               automaticallyImplyLeading: false,
               leading: isDetailScreen && Navigator.canPop(context)

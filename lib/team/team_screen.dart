@@ -1,6 +1,7 @@
 // MeshCore Open TAK - team screen: roster, pins, SALUTE reports, setup and
 // TAK Server settings.
 
+import '../nexis/tak_feature.dart';
 import 'dart:async';
 
 import 'package:file_selector/file_selector.dart';
@@ -1734,7 +1735,13 @@ class _SetupTabState extends State<_SetupTab> {
                 ],
                 onChanged: (i) {
                   final c = channels.firstWhere((c) => c.index == i);
-                  unawaited(team.configure(channel: c));
+                  // NEXIS: the first channel pick also turns team mode on.
+                  unawaited(
+                    team.configure(
+                      channel: c,
+                      enabled: current == null ? true : null,
+                    ),
+                  );
                 },
               ),
             ),
@@ -1781,70 +1788,78 @@ class _SetupTabState extends State<_SetupTab> {
               },
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (final r in team.roleIds)
-                  ChoiceChip(
-                    avatar: Icon(teamRoleIconFor(team, r), size: 16),
-                    label: Text(team.roleName(r)),
-                    selected: team.roleId == r,
-                    onSelected: (_) => unawaited(team.configure(roleId: r)),
-                  ),
-                ActionChip(
-                  avatar: const Icon(Icons.edit_outlined, size: 16),
-                  label: const Text('Edit roles'),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const TeamRolesScreen(),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final c in TeamColor.values)
-                  Tooltip(
-                    message: c.label,
-                    child: InkWell(
-                      customBorder: const CircleBorder(),
-                      onTap: () => unawaited(team.configure(color: c)),
-                      child: Container(
-                        width: 32,
-                        height: 32,
-                        decoration: BoxDecoration(
-                          color: Color(c.argb),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: team.color == c
-                                ? Theme.of(context).colorScheme.primary
-                                : Colors.black26,
-                            width: team.color == c ? 3 : 1,
-                          ),
+          ExpansionTile(
+            title: const Text('Role and colour'),
+            shape: const Border(),
+            childrenPadding: const EdgeInsets.only(bottom: 8),
+            expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final r in team.roleIds)
+                      ChoiceChip(
+                        avatar: Icon(teamRoleIconFor(team, r), size: 16),
+                        label: Text(team.roleName(r)),
+                        selected: team.roleId == r,
+                        onSelected: (_) => unawaited(team.configure(roleId: r)),
+                      ),
+                    ActionChip(
+                      avatar: const Icon(Icons.edit_outlined, size: 16),
+                      label: const Text('Edit roles'),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const TeamRolesScreen(),
                         ),
-                        child: team.color == c
-                            ? Icon(
-                                Icons.check,
-                                size: 18,
-                                color: Color(c.argb).computeLuminance() > 0.5
-                                    ? Colors.black
-                                    : Colors.white,
-                              )
-                            : null,
                       ),
                     ),
-                  ),
-              ],
-            ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final c in TeamColor.values)
+                      Tooltip(
+                        message: c.label,
+                        child: InkWell(
+                          customBorder: const CircleBorder(),
+                          onTap: () => unawaited(team.configure(color: c)),
+                          child: Container(
+                            width: 32,
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: Color(c.argb),
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: team.color == c
+                                    ? Theme.of(context).colorScheme.primary
+                                    : Colors.black26,
+                                width: team.color == c ? 3 : 1,
+                              ),
+                            ),
+                            child: team.color == c
+                                ? Icon(
+                                    Icons.check,
+                                    size: 18,
+                                    color: Color(c.argb).computeLuminance() > 0.5
+                                        ? Colors.black
+                                        : Colors.white,
+                                  )
+                                : null,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ]),
         _section(context, 3, 'Go live', done: team.active, [
@@ -1892,9 +1907,10 @@ class _SetupTabState extends State<_SetupTab> {
                 : null,
           ),
         ]),
-        const Card(
-          child: Padding(padding: EdgeInsets.all(12), child: _TakSettings()),
-        ),
+        if (TakFeature.on.value)
+          const Card(
+            child: Padding(padding: EdgeInsets.all(12), child: _TakSettings()),
+          ),
       ],
     );
   }

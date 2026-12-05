@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import '../nexis/tak_feature.dart';
+import '../team/tak/atak_plugin_bridge.dart';
+import '../team/tak/tak_service.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -144,6 +147,30 @@ class AppSettingsScreen extends StatelessWidget {
               MeshCard(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                 child: _settingsCard(_buildCyr2LatContent),
+              ),
+
+              // TAK (NEXIS)
+              const SectionHeader('TAK'),
+              MeshCard(
+                padding: EdgeInsets.zero,
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: TakFeature.on,
+                  builder: (context, on, _) => SwitchListTile(
+                    title: const Text('TAK features'),
+                    subtitle: const Text(
+                      'TAK Server, ATAK on this Wi-Fi and the ATAK plugin. '
+                      'Their settings appear in Tactical, under Setup.',
+                    ),
+                    value: on,
+                    onChanged: (v) async {
+                      final tak = context.read<TakService>();
+                      final bridge = context.read<AtakPluginBridge>();
+                      await TakFeature.set(v);
+                      await bridge.setEnabled(v);
+                      await tak.update(tak.settings);
+                    },
+                  ),
+                ),
               ),
 
               // DEBUG

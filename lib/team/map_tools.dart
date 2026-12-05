@@ -1,5 +1,6 @@
 // MeshCore Open TAK - the map's Tools grid, modelled on ATAK's tool menu.
 
+import '../nexis/tak_feature.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -160,7 +161,8 @@ Future<void> showMapTools(
       _openTactical(c, 3);
     }),
     _Tool(Icons.visibility_outlined, 'Watch', (c) => _openTactical(c, 1)),
-    _Tool(Icons.hub_outlined, 'TAK Server', (c) => _openTactical(c, 4)),
+    if (TakFeature.on.value)
+      _Tool(Icons.hub_outlined, 'TAK Server', (c) => _openTactical(c, 4)),
     _Tool(
       Icons.emoji_people_outlined,
       'Status',

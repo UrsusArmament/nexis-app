@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../team/team_service.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/widgets/battery_indicator.dart';
 import 'package:provider/provider.dart';
@@ -16,6 +17,9 @@ class AppBarTitle extends StatelessWidget {
   final bool indicators;
   final bool showBatteryIndicator;
   final bool subtitle;
+
+  /// NEXIS: lead the title with the team callsign, in bold.
+  final bool showCallsign;
   const AppBarTitle(
     this.title, {
     this.leading,
@@ -23,6 +27,7 @@ class AppBarTitle extends StatelessWidget {
     this.indicators = true,
     this.showBatteryIndicator = true,
     this.subtitle = true,
+    this.showCallsign = false,
     super.key,
   });
 
@@ -30,6 +35,9 @@ class AppBarTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final connector = context.watch<MeshCoreConnector>();
     final selfName = connector.selfName;
+    final callsign = showCallsign
+        ? context.watch<TeamService>().callsignSetting
+        : '';
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -66,7 +74,22 @@ class AppBarTitle extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        if (callsign.isNotEmpty) ...[
+                          TextSpan(
+                            text: callsign,
+                            style: const TextStyle(fontWeight: FontWeight.w900),
+                          ),
+                          const TextSpan(text: ' - '),
+                        ],
+                        TextSpan(text: title),
+                      ],
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   if (subtitleText != null)
                     Text(
                       subtitleText,

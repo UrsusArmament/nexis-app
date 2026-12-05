@@ -14,6 +14,7 @@
 // Message shapes are mirrored in TakBridgeService.kt and the plugin's
 // BridgeProtocol.java.
 
+import '../../nexis/tak_feature.dart';
 import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -69,7 +70,9 @@ class AtakPluginBridge {
   Future<void> _loadEnabled() async {
     try {
       final p = await SharedPreferences.getInstance();
-      _enabled = p.getBool(enabledKey) ?? true;
+      _enabled = TakFeature.on.value && (p.getBool(enabledKey) ?? true);
+      // The Android service reads the preference itself.
+      if (!TakFeature.on.value) await p.setBool(enabledKey, false);
     } catch (_) {}
   }
 

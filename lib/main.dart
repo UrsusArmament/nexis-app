@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'nexis/start_screen.dart';
+import 'nexis/tak_feature.dart';
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/material.dart';
@@ -24,7 +26,6 @@ import 'services/media_mesh_nearby.dart';
 import 'services/mediamesh_repeaters.dart';
 import 'services/contact_photos.dart';
 import 'services/media_lockdown.dart';
-import 'screens/channels_screen.dart';
 import 'utils/platform_info.dart';
 
 import 'connector/meshcore_connector.dart';
@@ -109,6 +110,7 @@ void main() async {
     () => PrefsManager.initialize(),
   );
   await _startupStep('HistoryStore.initialize', HistoryStore.initialize);
+  await _startupStep('takFeature.load', () async => TakFeature.load());
 
   // Android: look for a newer build on the GitHub "Latest build" release.
   unawaited(AppUpdateService.instance.start());
@@ -606,7 +608,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
   late final Widget _home = (PlatformInfo.isWeb && !PlatformInfo.isChrome)
       ? const ChromeRequiredScreen()
       : widget.connector.hasRadioData
-      ? const ChannelsScreen()
+      ? const NexisStartScreen()
       : const ScannerScreen();
 
   @override
