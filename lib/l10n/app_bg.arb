@@ -8,7 +8,7 @@
     }
   },
   "@@locale": "bg",
-  "appTitle": "MeshCore Open TAK",
+  "appTitle": "NEXIS Mesh",
   "nav_contacts": "Контакти",
   "nav_channels": "Канали",
   "nav_map": "Карта",
@@ -54,7 +54,7 @@
       }
     }
   },
-  "scanner_title": "MeshCore Open TAK",
+  "scanner_title": "NEXIS Mesh",
   "scanner_scanning": "Сканиране за устройства...",
   "scanner_connecting": "Свързвам се...",
   "scanner_disconnecting": "Изключване...",
@@ -127,7 +127,7 @@
   "settings_appDebugLog": "Лог на отстраняване на грешки на приложението",
   "settings_appDebugLogSubtitle": "Съобщения за отстраняване на грешки на приложението",
   "settings_about": "За нас",
-  "settings_aboutVersion": "MeshCore Open, версия {version}",
+  "settings_aboutVersion": "NEXIS Mesh, версия {version}",
   "@settings_aboutVersion": {
     "placeholders": {
       "version": {
@@ -135,7 +135,7 @@
       }
     }
   },
-  "settings_aboutLegalese": "Проект MeshCore с отворен код 2024 г.",
+  "settings_aboutLegalese": "© 2026 Ursus Works. Based on MeshCore Open, © 2025 zjs81 (MIT).",
   "settings_aboutDescription": "Отворен Flutter клиент за MeshCore LoRa мрежови устройства.",
   "settings_infoName": "Име",
   "settings_infoId": "ИД",
@@ -3104,7 +3104,7 @@
     }
   },
   "appSettings_batteryOptimization": "Дейност във фона",
-  "appSettings_batteryOptimizationSubtitle": "Задайтете за MeshCore Open стойност „Не оптимизирай“ в настройките на батерията, за да продължават да пристигат съобщения във фона",
+  "appSettings_batteryOptimizationSubtitle": "Задайтете за NEXIS Mesh стойност „Не оптимизирай“ в настройките на батерията, за да продължават да пристигат съобщения във фона",
   "contacts_storageFull": "Паметта за контакти на възела е запълнена. Нови възли не могат да се добавят, докато контактите не бъдат премахнати.",
   "contacts_removeFromContacts": "Премахни от контактите",
   "contacts_removeFromContactsConfirm": "{contactName} ще бъде преместен в „Открити контакти“. Историята на чата ще бъде изтрита.",
@@ -3167,11 +3167,11 @@
   "notification_replyHint": "Съобщение",
   "notification_you": "Вие",
   "notification_replyFailedTitle": "Отговорът не е изпратен",
-  "notification_replyNotConnected": "Няма връзка с радиото. Свържете се отново в MeshCore Open и изпратете отговора си повторно.",
-  "notification_replyTooLong": "Отговорът ви е твърде дълъг, за да бъде изпратен от известие. Изпратете го от MeshCore Open.",
+  "notification_replyNotConnected": "Няма връзка с радиото. Свържете се отново в NEXIS Mesh и изпратете отговора си повторно.",
+  "notification_replyTooLong": "Отговорът ви е твърде дълъг, за да бъде изпратен от известие. Изпратете го от NEXIS Mesh.",
   "notification_replyUnavailable": "Този разговор вече не е налични в свързаното радио.",
-  "notification_replySendFailed": "Възможно отговорът ви да не е изпратен. Проверете в MeshCore Open и опитайте отново.",
-  "notification_replyAppNotRunning": "MeshCore Open не работи. Отворете го и изпратете отговора си повторно.",
+  "notification_replySendFailed": "Възможно отговорът ви да не е изпратен. Проверете в NEXIS Mesh и опитайте отново.",
+  "notification_replyAppNotRunning": "NEXIS Mesh не работи. Отворете го и изпратете отговора си повторно.",
   "snrIndicator_nearByRepeatersDescription": "Повторители, чути от вашето радио пряко, първо най-скорошните.",
   "snrIndicator_unknownRepeater": "Неизвестен повторител",
   "snrIndicator_unknownRepeaterHint": "Този повторител още не е във вашите контакти. Името, местоположението и опциите му се появяват, когато радиото ви получи неговия advert.",
@@ -3402,7 +3402,7 @@
   "networkMap_uploadExplanation": "Когато това е включено и радиото е свързано, приложението изпраща към мрежовата карта на MeshCore Open кратко обобщение на пакетите, които радиото ви чува, за да може всеки да вижда кои повторители съществуват и как са свързани. Изпращат се типът, маршрутът, броят хопове, силата на сигнала и размерът на всеки пакет, както и имената на повторителите и приблизителното им местоположение от техните собствени обяви. Никога не се изпращат текст на съобщения, кой с кого говори, имена на канали, вашите контакти или точното ви местоположение: координатите се закръглят до около 2 км, а приложението получава нов случаен ID всеки ден.",
   "networkMap_whatWeCollect": "Какво събираме",
   "networkMap_promptTitle": "Ще помогнете ли за мрежовата карта?",
-  "networkMap_promptBody": "MeshCore Open може да споделя това, което радиото ви чува, с публичната мрежова карта на map.meshcoreopen.org, за да може всеки да вижда кои повторители съществуват и как са свързани.\n\nНикога не се изпращат текст на съобщения, кой с кого говори, имена на канали, вашите контакти или точното ви местоположение. Координатите се закръглят до около 2 км.",
+  "networkMap_promptBody": "NEXIS Mesh може да споделя това, което радиото ви чува, с публичната мрежова карта на map.meshcoreopen.org, за да може всеки да вижда кои повторители съществуват и как са свързани.\n\nНикога не се изпращат текст на съобщения, кой с кого говори, имена на канали, вашите контакти или точното ви местоположение. Координатите се закръглят до около 2 км.",
   "networkMap_promptSettingsHint": "Можете да промените това по всяко време в Настройки → Настройки на приложението → Мрежова карта.",
   "networkMap_promptAccept": "Споделям",
   "networkMap_promptDecline": "Не, благодаря",

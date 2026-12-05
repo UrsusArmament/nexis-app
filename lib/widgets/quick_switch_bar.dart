@@ -13,8 +13,8 @@ import '../theme/theme_icons.dart';
 import '../utils/main_navigation.dart' show MainTab;
 
 /// The main tabs: DMs (direct conversations, unread first), Contacts
-/// (people), Nodes (repeaters, rooms, sensors), Channels, Map, and Tactical
-/// (its own screen). Indexes are [MainTab]'s.
+/// (people), Map, Tactical (its own screen), Nodes (repeaters, rooms,
+/// sensors) and Channels. Indexes are [MainTab]'s.
 class QuickSwitchBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
@@ -153,6 +153,18 @@ class QuickSwitchBar extends StatelessWidget {
                     label: context.l10n.nav_contacts,
                   ),
                   NavigationDestination(
+                    icon: const ThemedIcon(ThemeIconSlot.map),
+                    selectedIcon: const ThemedIcon(
+                      ThemeIconSlot.map,
+                      selected: true,
+                    ),
+                    label: context.l10n.nav_map,
+                  ),
+                  NavigationDestination(
+                    icon: _TacticalIcon(alertColor: colorScheme.error),
+                    label: 'Tactical',
+                  ),
+                  NavigationDestination(
                     icon: _buildIconWithBadge(
                       context,
                       const ThemedIcon(ThemeIconSlot.nodes),
@@ -184,18 +196,6 @@ class QuickSwitchBar extends StatelessWidget {
                       ),
                     ),
                     label: context.l10n.nav_channels,
-                  ),
-                  NavigationDestination(
-                    icon: const ThemedIcon(ThemeIconSlot.map),
-                    selectedIcon: const ThemedIcon(
-                      ThemeIconSlot.map,
-                      selected: true,
-                    ),
-                    label: context.l10n.nav_map,
-                  ),
-                  NavigationDestination(
-                    icon: _TacticalIcon(alertColor: colorScheme.error),
-                    label: 'Tactical',
                   ),
                 ],
               ),

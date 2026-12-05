@@ -1,8 +1,8 @@
-; MeshCore Open TAK installer (Inno Setup 6), built by .github/workflows/build.yml:
+; NEXIS Mesh installer (Inno Setup 6), built by .github/workflows/build.yml:
 ;   ISCC /DAppVersion=9.5.0-tak /DNumericVersion=9.5.0.1234
 ;        /DSourceDir=...\build\windows\x64\runner\Release /DOutputDir=...\dist installer.iss
 ; Installs per user (no administrator prompt), so the app's own updater can run
-; it silently: meshcore-open-tak-windows-setup.exe /SILENT closes the running
+; it silently: nexis-mesh-windows-setup.exe /SILENT closes the running
 ; app, updates it and starts it again.
 
 #ifndef AppVersion
@@ -18,8 +18,8 @@
   #define OutputDir "..\dist"
 #endif
 
-#define AppName "NEXIS"
-#define AppExe "meshcore_open.exe"
+#define AppName "NEXIS Mesh"
+#define AppExe "nexis_mesh.exe"
 
 [Setup]
 AppId={{DFBBE33C-4C11-4E21-BE17-4CF17DD8AB96}
@@ -38,7 +38,7 @@ PrivilegesRequiredOverridesAllowed=dialog
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir={#OutputDir}
-OutputBaseFilename=meshcore-open-tak-windows-setup
+OutputBaseFilename=nexis-mesh-windows-setup
 SetupIconFile=runner\resources\app_icon.ico
 UninstallDisplayIcon={app}\{#AppExe}
 Compression=lzma2/max

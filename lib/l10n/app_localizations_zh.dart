@@ -127,7 +127,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'Off: new nodes show quietly. On a busy mesh they come all the time.';
 
   @override
-  String get appTitle => 'MeshCore Open TAK';
+  String get appTitle => 'NEXIS Mesh';
 
   @override
   String get nav_contacts => '联系人';
@@ -367,7 +367,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get common_interval => '间隔';
 
   @override
-  String get scanner_title => 'MeshCore Open TAK';
+  String get scanner_title => 'NEXIS Mesh';
 
   @override
   String scanner_windowsLinkFailed(String name) {
@@ -1106,11 +1106,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String settings_aboutVersion(String version) {
-    return 'MeshCore Open v$version';
+    return 'NEXIS Mesh v$version';
   }
 
   @override
-  String get settings_aboutLegalese => '2026 MeshCore 开源项目';
+  String get settings_aboutLegalese => '© 2026 Ursus Works. Based on MeshCore Open, © 2025 zjs81 (MIT).';
 
   @override
   String get settings_aboutDescription =>
@@ -1622,7 +1622,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appSettings_batteryOptimizationSubtitle =>
-      '在电池设置中将 MeshCore Open 设为“不优化”，这样后台也能继续接收消息';
+      '在电池设置中将 NEXIS Mesh 设为“不优化”，这样后台也能继续接收消息';
 
   @override
   String get appSettings_chatStyle => 'Chat style';
@@ -1690,7 +1690,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'Like mIRC: no bubbles, every line as [time] <nick> message in a monospace font, nicks in colour, /me actions';
 
   @override
-  String get appSettings_chatStyleStandard => 'MeshCore Open TAK';
+  String get appSettings_chatStyleStandard => 'NEXIS Mesh';
 
   @override
   String get appSettings_chatStyleStandardHelp =>
@@ -2523,7 +2523,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get channels_shareQrInstructions =>
-      'Scan with MeshCore Open TAK (Add channel > Join a Private Channel > Scan QR code) to join this channel.';
+      'Scan with NEXIS Mesh (Add channel > Join a Private Channel > Scan QR code) to join this channel.';
 
   @override
   String get channels_shareQrWarning =>
@@ -5884,7 +5884,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get contacts_shareQrInstructions =>
-      'Scan with MeshCore Open TAK or the MeshCore app to add this contact.';
+      'Scan with NEXIS Mesh or the MeshCore app to add this contact.';
 
   @override
   String get contacts_repeaterPathTrace => 'Trace 转发节点';
@@ -6158,21 +6158,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notification_replyNotConnected =>
-      '未连接到无线电。请在 MeshCore Open 中重新连接后再次发送回复。';
+      '未连接到无线电。请在 NEXIS Mesh 中重新连接后再次发送回复。';
 
   @override
   String get notification_replyTooLong =>
-      '回复太长，无法从通知中发送。请改为在 MeshCore Open 中发送。';
+      '回复太长，无法从通知中发送。请改为在 NEXIS Mesh 中发送。';
 
   @override
   String get notification_replyUnavailable => '此对话已不在所连接的无线电上。';
 
   @override
-  String get notification_replySendFailed => '回复可能未发送。请在 MeshCore Open 中检查后重试。';
+  String get notification_replySendFailed => '回复可能未发送。请在 NEXIS Mesh 中检查后重试。';
 
   @override
   String get notification_replyAppNotRunning =>
-      'MeshCore Open 未在运行。请打开它并再次发送回复。';
+      'NEXIS Mesh 未在运行。请打开它并再次发送回复。';
 
   @override
   String get settings_exportBookmarks => '将书签导出为 Markdown';
@@ -6226,10 +6226,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_gpxExportAllContacts => '所有联系人位置';
 
   @override
-  String get settings_gpxExportShareText => '来自 MeshCore Open 的地图数据导出';
+  String get settings_gpxExportShareText => '来自 NEXIS Mesh 的地图数据导出';
 
   @override
-  String get settings_gpxExportShareSubject => 'MeshCore Open GPX 地图数据导出';
+  String get settings_gpxExportShareSubject => 'NEXIS Mesh GPX 地图数据导出';
 
   @override
   String get snrIndicator_nearByRepeaters => '附近的重复器';
@@ -7760,7 +7760,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get networkMap_promptBody =>
-      'MeshCore Open 可以把您的电台收到的信息分享到公开的网络地图 map.meshcoreopen.org，让大家看到有哪些转发节点以及它们如何相连。\n\n绝不会发送消息内容、谁在和谁通信、频道名称、您的联系人或您的精确位置。位置会取整到约 2 公里。';
+      'NEXIS Mesh 可以把您的电台收到的信息分享到公开的网络地图 map.meshcoreopen.org，让大家看到有哪些转发节点以及它们如何相连。\n\n绝不会发送消息内容、谁在和谁通信、频道名称、您的联系人或您的精确位置。位置会取整到约 2 公里。';
 
   @override
   String get networkMap_promptSettingsHint => '您可以随时在 设置 → 应用设置 → 网络地图 中更改。';
@@ -8264,7 +8264,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String appUpdate_earlierAndroid(int build) {
-    return 'Android can\'t install an older build over a newer one, so this takes a few steps:\n\n1. Back up first (Backup & Restore): uninstalling deletes the app\'s messages and settings.\n2. Build $build is saved to your Downloads.\n3. Uninstall MeshCore Open TAK.\n4. Open the file from Downloads to install build $build, then restore your backup.';
+    return 'Android can\'t install an older build over a newer one, so this takes a few steps:\n\n1. Back up first (Backup & Restore): uninstalling deletes the app\'s messages and settings.\n2. Build $build is saved to your Downloads.\n3. Uninstall NEXIS Mesh.\n4. Open the file from Downloads to install build $build, then restore your backup.';
   }
 
   @override
@@ -8293,7 +8293,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appUpdate_permissionNeeded =>
-      'Android needs your permission for MeshCore Open TAK to install updates. Turn on \"Allow from this source\", then come back and tap Download and install again.';
+      'Android needs your permission for NEXIS Mesh to install updates. Turn on \"Allow from this source\", then come back and tap Download and install again.';
 
   @override
   String get appUpdate_openPermission => 'Open settings';
@@ -8355,7 +8355,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appUpdate_bannerTitle =>
-      'A new version of MeshCore Open TAK is ready';
+      'A new version of NEXIS Mesh is ready';
 
   @override
   String appUpdate_bannerSubtitle(String version, int build) {
@@ -8373,15 +8373,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appUpdate_installerHintWindows =>
-      'The installer runs by itself: MeshCore Open TAK closes, updates and opens again. Your messages and settings stay.';
+      'The installer runs by itself: NEXIS Mesh closes, updates and opens again. Your messages and settings stay.';
 
   @override
   String get appUpdate_installerHintMacos =>
-      'The disk image opens. Drag MeshCore Open TAK to Applications, replace the old one, then open it again. Your messages and settings stay.';
+      'The disk image opens. Drag NEXIS Mesh to Applications, replace the old one, then open it again. Your messages and settings stay.';
 
   @override
   String get appUpdate_installerHintLinux =>
-      'The AppImage replaces itself and MeshCore Open TAK restarts. Your messages and settings stay.';
+      'The AppImage replaces itself and NEXIS Mesh restarts. Your messages and settings stay.';
 
   @override
   String get appUpdate_manualDownload =>

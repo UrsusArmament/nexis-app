@@ -8,7 +8,7 @@
     }
   },
   "@@locale": "de",
-  "appTitle": "MeshCore Open TAK",
+  "appTitle": "NEXIS Mesh",
   "nav_contacts": "Kontakte",
   "nav_channels": "Kanäle",
   "nav_map": "Karte",
@@ -54,7 +54,7 @@
       }
     }
   },
-  "scanner_title": "MeshCore Open TAK",
+  "scanner_title": "NEXIS Mesh",
   "scanner_scanning": "Suche nach Geräten...",
   "scanner_connecting": "Verbinde...",
   "scanner_disconnecting": "Trenne...",
@@ -127,7 +127,7 @@
   "settings_appDebugLog": "App-Debug-Protokoll",
   "settings_appDebugLogSubtitle": "App-Debug-Nachrichten",
   "settings_about": "Über",
-  "settings_aboutVersion": "MeshCore Open v{version}",
+  "settings_aboutVersion": "NEXIS Mesh v{version}",
   "@settings_aboutVersion": {
     "placeholders": {
       "version": {
@@ -135,7 +135,7 @@
       }
     }
   },
-  "settings_aboutLegalese": "2026 MeshCore Open-Source-Projekt",
+  "settings_aboutLegalese": "© 2026 Ursus Works. Based on MeshCore Open, © 2025 zjs81 (MIT).",
   "settings_aboutDescription": "Ein Open-Source-Flutter-Client für MeshCore LoRa-Meshnetzwerkgeräte.",
   "settings_infoName": "Name",
   "settings_infoId": "ID",
@@ -3239,7 +3239,7 @@
     }
   },
   "appSettings_batteryOptimization": "Hintergrundaktivität",
-  "appSettings_batteryOptimizationSubtitle": "Setzen Sie MeshCore Open in den Akkueinstellungen auf „Nicht optimieren“, damit Nachrichten auch im Hintergrund ankommen",
+  "appSettings_batteryOptimizationSubtitle": "Setzen Sie NEXIS Mesh in den Akkueinstellungen auf „Nicht optimieren“, damit Nachrichten auch im Hintergrund ankommen",
   "contacts_storageFull": "Der Kontaktspeicher auf dem Knoten ist voll. Neue Knoten lassen sich erst wieder hinzufügen, wenn Kontakte entfernt wurden.",
   "contacts_removeFromContacts": "Aus Kontakten entfernen",
   "contacts_removeFromContactsConfirm": "{contactName} wird zu „Entdeckte Kontakte“ verschoben. Der Chatverlauf wird gelöscht.",
@@ -3302,11 +3302,11 @@
   "notification_replyHint": "Nachricht",
   "notification_you": "Du",
   "notification_replyFailedTitle": "Antwort nicht gesendet",
-  "notification_replyNotConnected": "Keine Verbindung zu einem Funkgerät. Stellen Sie die Verbindung in MeshCore Open wieder her und senden Sie Ihre Antwort erneut.",
-  "notification_replyTooLong": "Ihre Antwort ist zu lang, um aus einer Benachrichtigung heraus gesendet zu werden. Senden Sie sie stattdessen aus MeshCore Open.",
+  "notification_replyNotConnected": "Keine Verbindung zu einem Funkgerät. Stellen Sie die Verbindung in NEXIS Mesh wieder her und senden Sie Ihre Antwort erneut.",
+  "notification_replyTooLong": "Ihre Antwort ist zu lang, um aus einer Benachrichtigung heraus gesendet zu werden. Senden Sie sie stattdessen aus NEXIS Mesh.",
   "notification_replyUnavailable": "Diese Unterhaltung ist auf dem verbundenen Funkgerät nicht mehr vorhanden.",
-  "notification_replySendFailed": "Ihre Antwort wurde möglicherweise nicht gesendet. Prüfen Sie dies in MeshCore Open und versuchen Sie es erneut.",
-  "notification_replyAppNotRunning": "MeshCore Open wird nicht ausgeführt. Öffnen Sie die App und senden Sie Ihre Antwort erneut.",
+  "notification_replySendFailed": "Ihre Antwort wurde möglicherweise nicht gesendet. Prüfen Sie dies in NEXIS Mesh und versuchen Sie es erneut.",
+  "notification_replyAppNotRunning": "NEXIS Mesh wird nicht ausgeführt. Öffnen Sie die App und senden Sie Ihre Antwort erneut.",
   "snrIndicator_nearByRepeatersDescription": "Repeater, die Ihr Funkgerät direkt gehört hat, zuletzt gehört zuerst.",
   "snrIndicator_unknownRepeater": "Unbekannter Repeater",
   "snrIndicator_unknownRepeaterHint": "Dieser Repeater ist noch nicht in Ihren Kontakten. Name, Standort und Optionen erscheinen, sobald Ihr Funkgerät seinen Advert empfängt.",
@@ -3537,7 +3537,7 @@
   "networkMap_uploadExplanation": "Wenn dies aktiviert und dein Funkgerät verbunden ist, sendet die App eine kurze Zusammenfassung der Pakete, die dein Funkgerät empfängt, an die MeshCore-Open-Netzwerkkarte, damit alle sehen können, welche Repeater es gibt und wie sie verbunden sind. Gesendet werden Typ, Route, Hops, Signalstärke und Größe jedes Pakets sowie Repeater-Namen und ungefähre Standorte aus deren eigenen Adverts. Nie gesendet werden Nachrichtentexte, wer mit wem spricht, Kanalnamen, deine Kontakte oder dein genauer Standort: Standorte werden auf etwa 2 km gerundet, und deine App erhält jeden Tag eine neue zufällige ID.",
   "networkMap_whatWeCollect": "Was wir erfassen",
   "networkMap_promptTitle": "Beim Aufbau der Netzwerkkarte helfen?",
-  "networkMap_promptBody": "MeshCore Open kann teilen, was dein Funkgerät hört, und zwar mit der öffentlichen Netzwerkkarte unter map.meshcoreopen.org, damit alle sehen können, welche Repeater es gibt und wie sie verbunden sind.\n\nEs werden nie Nachrichtentexte, wer mit wem spricht, Kanalnamen, deine Kontakte oder dein genauer Standort gesendet. Standorte werden auf etwa 2 km gerundet.",
+  "networkMap_promptBody": "NEXIS Mesh kann teilen, was dein Funkgerät hört, und zwar mit der öffentlichen Netzwerkkarte unter map.meshcoreopen.org, damit alle sehen können, welche Repeater es gibt und wie sie verbunden sind.\n\nEs werden nie Nachrichtentexte, wer mit wem spricht, Kanalnamen, deine Kontakte oder dein genauer Standort gesendet. Standorte werden auf etwa 2 km gerundet.",
   "networkMap_promptSettingsHint": "Du kannst dies jederzeit unter Einstellungen → App-Einstellungen → Netzwerkkarte ändern.",
   "networkMap_promptAccept": "Teilen",
   "networkMap_promptDecline": "Nein danke",

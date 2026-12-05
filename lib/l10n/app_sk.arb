@@ -8,7 +8,7 @@
     }
   },
   "@@locale": "sk",
-  "appTitle": "MeshCore Open TAK",
+  "appTitle": "NEXIS Mesh",
   "nav_contacts": "Kontakty",
   "nav_channels": "Kanály",
   "nav_map": "Mapa",
@@ -54,7 +54,7 @@
       }
     }
   },
-  "scanner_title": "MeshCore Open TAK",
+  "scanner_title": "NEXIS Mesh",
   "scanner_scanning": "Skrívania zariadení...",
   "scanner_connecting": "Pripojujem sa...",
   "scanner_disconnecting": "Odpojuje sa...",
@@ -135,7 +135,7 @@
       }
     }
   },
-  "settings_aboutLegalese": "MeshCore Open Source Projekt 2024",
+  "settings_aboutLegalese": "© 2026 Ursus Works. Based on MeshCore Open, © 2025 zjs81 (MIT).",
   "settings_aboutDescription": "Otvorený zdrojový Flutter klient pre MeshCore LoRa sieťové zariadenia.",
   "settings_infoName": "Meno",
   "settings_infoId": "Identifikátor",
@@ -3114,7 +3114,7 @@
     }
   },
   "appSettings_batteryOptimization": "Aktivita na pozadí",
-  "appSettings_batteryOptimizationSubtitle": "V nastaveniach batérie nastavte MeshCore Open na „Nie optimalizovať“, aby správy naďalej prichádzali na pozadí",
+  "appSettings_batteryOptimizationSubtitle": "V nastaveniach batérie nastavte NEXIS Mesh na „Nie optimalizovať“, aby správy naďalej prichádzali na pozadí",
   "contacts_storageFull": "Úložisko kontaktov v uzle je plné. Nové uzly nemožno pridať, kým neodstránite kontakty.",
   "contacts_removeFromContacts": "Odstrániť z kontaktov",
   "contacts_removeFromContactsConfirm": "{contactName} sa presunie medzi objavené kontakty. História chatu bude vymazaná.",
@@ -3177,11 +3177,11 @@
   "notification_replyHint": "Správa",
   "notification_you": "Vy",
   "notification_replyFailedTitle": "Odpoveď nebola odoslaná",
-  "notification_replyNotConnected": "Nie je pripojené k rádiu. Znova sa pripojte v MeshCore Open a odošlite odpoveď ešte raz.",
-  "notification_replyTooLong": "Vaša odpoveď je príliš dlhá na odoslanie z upozornenia. Pošlite ju namiesto toho z MeshCore Open.",
+  "notification_replyNotConnected": "Nie je pripojené k rádiu. Znova sa pripojte v NEXIS Mesh a odošlite odpoveď ešte raz.",
+  "notification_replyTooLong": "Vaša odpoveď je príliš dlhá na odoslanie z upozornenia. Pošlite ju namiesto toho z NEXIS Mesh.",
   "notification_replyUnavailable": "Táto konverzácia už nie je na pripojenom rádiu.",
-  "notification_replySendFailed": "Vaša odpoveď možno nebola odoslaná. Skontrolujte to v MeshCore Open a skúste to znova.",
-  "notification_replyAppNotRunning": "MeshCore Open nebeží. Otvorte ho a odošlite odpoveď ešte raz.",
+  "notification_replySendFailed": "Vaša odpoveď možno nebola odoslaná. Skontrolujte to v NEXIS Mesh a skúste to znova.",
+  "notification_replyAppNotRunning": "NEXIS Mesh nebeží. Otvorte ho a odošlite odpoveď ešte raz.",
   "settings_exportBookmarks": "Exportovať záložky do Markdownu",
   "settings_exportBookmarksSubtitle": "Zdieľať alebo uložiť správy so záložkou ako súbor Markdown.",
   "settings_exportBookmarksSuccess": "Záložky boli exportované.",
@@ -3425,7 +3425,7 @@
   "networkMap_uploadExplanation": "Keď je to zapnuté a rádio je pripojené, aplikácia odosiela na sieťovú mapu MeshCore Open stručný súhrn paketov, ktoré vaše rádio počuje, aby každý videl, aké opakovače existujú a ako sú prepojené. Odosiela typ, trasu, počet skokov, silu signálu a veľkosť každého paketu, ako aj názvy opakovačov a ich približnú polohu z ich vlastných inzerátov. Nikdy neodosiela text správ, kto s kým komunikuje, názvy kanálov, vaše kontakty ani vašu presnú polohu: polohy sa zaokrúhľujú na približne 2 km a aplikácia dostáva nové náhodné ID každý deň.",
   "networkMap_whatWeCollect": "Čo zbierame",
   "networkMap_promptTitle": "Pomôcť budovať sieťovú mapu?",
-  "networkMap_promptBody": "MeshCore Open môže zdieľať, čo vaše rádio počuje, s verejnou sieťovou mapou na map.meshcoreopen.org, aby každý videl, aké opakovače existujú a ako sú prepojené.\n\nNikdy neodosiela text správ, kto s kým komunikuje, názvy kanálov, vaše kontakty ani vašu presnú polohu. Polohy sa zaokrúhľujú na približne 2 km.",
+  "networkMap_promptBody": "NEXIS Mesh môže zdieľať, čo vaše rádio počuje, s verejnou sieťovou mapou na map.meshcoreopen.org, aby každý videl, aké opakovače existujú a ako sú prepojené.\n\nNikdy neodosiela text správ, kto s kým komunikuje, názvy kanálov, vaše kontakty ani vašu presnú polohu. Polohy sa zaokrúhľujú na približne 2 km.",
   "networkMap_promptSettingsHint": "Môžete to kedykoľvek zmeniť v Nastavenia → Nastavenia aplikácie → Sieťová mapa.",
   "networkMap_promptAccept": "Zdieľať",
   "networkMap_promptDecline": "Nie, ďakujem",

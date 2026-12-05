@@ -11,6 +11,7 @@ import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/app_bar.dart';
 import 'package:provider/provider.dart';
 
+import '../nexis/brand.dart';
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
 import '../connector/meshcore_protocol.dart';
@@ -397,7 +398,13 @@ class _ContactsScreenState extends State<ContactsScreen> {
         appBar: AppBar(
           title: AppBarTitle(
             _nodes ? context.l10n.nav_nodes : context.l10n.contacts_title,
+            centered: true,
           ),
+          centerTitle: true,
+          leading: widget.hideBackButton ? const NexisBrand() : null,
+          leadingWidth: widget.hideBackButton
+              ? NexisBrand.widthFor(context)
+              : null,
           automaticallyImplyLeading: !widget.hideBackButton,
           bottom: const SyncProgressAppBarBottom(),
           actions: [

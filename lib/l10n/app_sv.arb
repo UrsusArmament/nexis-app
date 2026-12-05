@@ -8,7 +8,7 @@
     }
   },
   "@@locale": "sv",
-  "appTitle": "MeshCore Open TAK",
+  "appTitle": "NEXIS Mesh",
   "nav_contacts": "Kontakter",
   "nav_channels": "Kanaler",
   "nav_map": "Karta",
@@ -54,7 +54,7 @@
       }
     }
   },
-  "scanner_title": "MeshCore Open TAK",
+  "scanner_title": "NEXIS Mesh",
   "scanner_scanning": "Söker efter enheter...",
   "scanner_connecting": "Ansluter...",
   "scanner_disconnecting": "Anslutning bryts...",
@@ -127,7 +127,7 @@
   "settings_appDebugLog": "Appens felsökningslogg",
   "settings_appDebugLogSubtitle": "Felsökningsmeddelanden från appen",
   "settings_about": "Om",
-  "settings_aboutVersion": "MeshCore Open version {version}",
+  "settings_aboutVersion": "NEXIS Mesh version {version}",
   "@settings_aboutVersion": {
     "placeholders": {
       "version": {
@@ -135,7 +135,7 @@
       }
     }
   },
-  "settings_aboutLegalese": "2026 MeshCore Open Source-projekt",
+  "settings_aboutLegalese": "© 2026 Ursus Works. Based on MeshCore Open, © 2025 zjs81 (MIT).",
   "settings_aboutDescription": "En Flutter-klient med öppen källkod för MeshCore-enheter i LoRa-meshnät.",
   "settings_infoName": "Namn",
   "settings_infoId": "ID",
@@ -2989,7 +2989,7 @@
     }
   },
   "appSettings_batteryOptimization": "Bakgrundsaktivitet",
-  "appSettings_batteryOptimizationSubtitle": "Sätt MeshCore Open till “Inte optimera” i batteriinställningarna så att meddelanden fortsätter att komma i bakgrunden",
+  "appSettings_batteryOptimizationSubtitle": "Sätt NEXIS Mesh till “Inte optimera” i batteriinställningarna så att meddelanden fortsätter att komma i bakgrunden",
   "contacts_storageFull": "Kontaktlagringen på noden är full. Nya noder kan inte läggas till förrän kontakter har tagits bort.",
   "contacts_removeFromContacts": "Ta bort från kontakter",
   "contacts_removeFromContactsConfirm": "{contactName} flyttas till Upptäckta kontakter. Chatthistoriken tas bort.",
@@ -3050,11 +3050,11 @@
   "notification_replyHint": "Meddelande",
   "notification_you": "Du",
   "notification_replyFailedTitle": "Svaret skickades inte",
-  "notification_replyNotConnected": "Ingen anslutning till en radio. Anslut igen i MeshCore Open och skicka ditt svar igen.",
-  "notification_replyTooLong": "Ditt svar är för långt för att skickas från en notis. Skicka det från MeshCore Open i stället.",
+  "notification_replyNotConnected": "Ingen anslutning till en radio. Anslut igen i NEXIS Mesh och skicka ditt svar igen.",
+  "notification_replyTooLong": "Ditt svar är för långt för att skickas från en notis. Skicka det från NEXIS Mesh i stället.",
   "notification_replyUnavailable": "Det här samtalet finns inte längre på den anslutna radion.",
-  "notification_replySendFailed": "Ditt svar har kanske inte skickats. Kontrollera i MeshCore Open och försök igen.",
-  "notification_replyAppNotRunning": "MeshCore Open är inte igång. Öppna appen och skicka ditt svar igen.",
+  "notification_replySendFailed": "Ditt svar har kanske inte skickats. Kontrollera i NEXIS Mesh och försök igen.",
+  "notification_replyAppNotRunning": "NEXIS Mesh är inte igång. Öppna appen och skicka ditt svar igen.",
   "snrIndicator_nearByRepeatersDescription": "Repeatrar som din radio hörde direkt, senast hörda först.",
   "radioStats_sectionSignal": "Signal",
   "radioStats_sectionAirtime": "Sändningstid",
@@ -3275,7 +3275,7 @@
   "networkMap_uploadExplanation": "När detta är på och din radio är ansluten skickar appen en kort sammanfattning av paketen som din radio hör till MeshCore Opens nätverkskarta, så att alla kan se vilka repeaters som finns och hur de hänger ihop. Den skickar varje pakets typ, rutt, antal hopp, signalstyrka och storlek, plus repeaternamn och ungefärliga platser från deras egna annonser. Den skickar aldrig meddelandetext, vem som pratar med vem, kanalnamn, dina kontakter eller din exakta position: platser avrundas till cirka 2 km, och din app får ett nytt slumpmässigt ID varje dag.",
   "networkMap_whatWeCollect": "Vad vi samlar in",
   "networkMap_promptTitle": "Hjälpa till att bygga nätverkskartan?",
-  "networkMap_promptBody": "MeshCore Open kan dela vad din radio hör med den offentliga nätverkskartan på map.meshcoreopen.org, så att alla kan se vilka repeaters som finns och hur de hänger ihop.\n\nDen skickar aldrig meddelandetext, vem som pratar med vem, kanalnamn, dina kontakter eller din exakta position. Platser avrundas till cirka 2 km.",
+  "networkMap_promptBody": "NEXIS Mesh kan dela vad din radio hör med den offentliga nätverkskartan på map.meshcoreopen.org, så att alla kan se vilka repeaters som finns och hur de hänger ihop.\n\nDen skickar aldrig meddelandetext, vem som pratar med vem, kanalnamn, dina kontakter eller din exakta position. Platser avrundas till cirka 2 km.",
   "networkMap_promptSettingsHint": "Du kan ändra detta när som helst under Inställningar → Appinställningar → Nätverkskarta.",
   "networkMap_promptAccept": "Dela",
   "networkMap_promptDecline": "Nej tack",

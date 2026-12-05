@@ -407,7 +407,7 @@ class MediaMeshCoverageService extends ChangeNotifier {
                     const ForegroundNotificationConfig(
                       notificationTitle: 'Mapping MediaMesh coverage',
                       notificationText:
-                          'MeshCore Open TAK asks the MediaMesh repeaters '
+                          'NEXIS Mesh asks the MediaMesh repeaters '
                           'as you move.',
                       enableWakeLock: true,
                     ),
@@ -1014,7 +1014,7 @@ class MediaMeshCoverageService extends ChangeNotifier {
     try {
       v = (await PackageInfo.fromPlatform()).version;
     } catch (_) {}
-    return _appNameCache = 'MeshCore Open TAK${v.isEmpty ? '' : ' $v'}';
+    return _appNameCache = 'NEXIS Mesh${v.isEmpty ? '' : ' $v'}';
   }
 
   @override

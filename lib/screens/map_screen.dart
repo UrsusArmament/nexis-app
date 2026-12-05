@@ -11,6 +11,7 @@ import 'package:meshcore_open/screens/path_trace_map.dart';
 import 'package:meshcore_open/widgets/app_bar.dart';
 import 'package:provider/provider.dart';
 
+import '../nexis/brand.dart';
 import '../team/coverage_layer.dart';
 import '../team/map_screen_tak.dart';
 import '../team/watch_auto_zoom.dart';
@@ -1018,12 +1019,17 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
             appBar: AppBar(
               backgroundColor: scheme.surface,
               foregroundColor: scheme.onSurface,
-              title: AppBarTitle(context.l10n.map_title, showCallsign: true),
+              title: AppBarTitle(
+                context.l10n.map_title,
+                showCallsign: true,
+                centered: true,
+              ),
               centerTitle: true,
               automaticallyImplyLeading: false,
               leading: isDetailScreen && Navigator.canPop(context)
                   ? BackButton(onPressed: () => Navigator.maybePop(context))
-                  : null,
+                  : const NexisBrand(),
+              leadingWidth: isDetailScreen ? null : NexisBrand.widthFor(context),
               bottom: const SyncProgressAppBarBottom(),
               actions: [
                 ..._tak.appBarActions(context),

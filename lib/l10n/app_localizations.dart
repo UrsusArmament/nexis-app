@@ -328,7 +328,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'MeshCore Open TAK'**
+  /// **'NEXIS Mesh'**
   String get appTitle;
 
   /// No description provided for @nav_contacts.
@@ -754,7 +754,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanner_title.
   ///
   /// In en, this message translates to:
-  /// **'MeshCore Open TAK'**
+  /// **'NEXIS Mesh'**
   String get scanner_title;
 
   /// No description provided for @scanner_windowsLinkFailed.
@@ -2152,7 +2152,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_aboutVersion.
   ///
   /// In en, this message translates to:
-  /// **'MeshCore Open v{version}'**
+  /// **'NEXIS Mesh v{version}'**
   String settings_aboutVersion(String version);
 
   /// No description provided for @settings_aboutLegalese.
@@ -3082,7 +3082,7 @@ abstract class AppLocalizations {
   /// No description provided for @appSettings_batteryOptimizationSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Set MeshCore Open to \"Don\'t optimize\" in battery settings so messages keep arriving in the background'**
+  /// **'Set NEXIS Mesh to \"Don\'t optimize\" in battery settings so messages keep arriving in the background'**
   String get appSettings_batteryOptimizationSubtitle;
 
   /// No description provided for @appSettings_chatStyle.
@@ -3172,7 +3172,7 @@ abstract class AppLocalizations {
   /// No description provided for @appSettings_chatStyleStandard.
   ///
   /// In en, this message translates to:
-  /// **'MeshCore Open TAK'**
+  /// **'NEXIS Mesh'**
   String get appSettings_chatStyleStandard;
 
   /// No description provided for @appSettings_chatStyleStandardHelp.
@@ -4642,7 +4642,7 @@ abstract class AppLocalizations {
   /// No description provided for @channels_shareQrInstructions.
   ///
   /// In en, this message translates to:
-  /// **'Scan with MeshCore Open TAK (Add channel > Join a Private Channel > Scan QR code) to join this channel.'**
+  /// **'Scan with NEXIS Mesh (Add channel > Join a Private Channel > Scan QR code) to join this channel.'**
   String get channels_shareQrInstructions;
 
   /// No description provided for @channels_shareQrWarning.
@@ -10642,7 +10642,7 @@ abstract class AppLocalizations {
   /// No description provided for @contacts_shareQrInstructions.
   ///
   /// In en, this message translates to:
-  /// **'Scan with MeshCore Open TAK or the MeshCore app to add this contact.'**
+  /// **'Scan with NEXIS Mesh or the MeshCore app to add this contact.'**
   String get contacts_shareQrInstructions;
 
   /// No description provided for @contacts_repeaterPathTrace.
@@ -11060,13 +11060,13 @@ abstract class AppLocalizations {
   /// No description provided for @notification_replyNotConnected.
   ///
   /// In en, this message translates to:
-  /// **'Not connected to a radio. Reconnect in MeshCore Open and send your reply again.'**
+  /// **'Not connected to a radio. Reconnect in NEXIS Mesh and send your reply again.'**
   String get notification_replyNotConnected;
 
   /// No description provided for @notification_replyTooLong.
   ///
   /// In en, this message translates to:
-  /// **'Your reply is too long to send from a notification. Send it from MeshCore Open instead.'**
+  /// **'Your reply is too long to send from a notification. Send it from NEXIS Mesh instead.'**
   String get notification_replyTooLong;
 
   /// No description provided for @notification_replyUnavailable.
@@ -11078,13 +11078,13 @@ abstract class AppLocalizations {
   /// No description provided for @notification_replySendFailed.
   ///
   /// In en, this message translates to:
-  /// **'Your reply may not have been sent. Check in MeshCore Open and try again.'**
+  /// **'Your reply may not have been sent. Check in NEXIS Mesh and try again.'**
   String get notification_replySendFailed;
 
   /// No description provided for @notification_replyAppNotRunning.
   ///
   /// In en, this message translates to:
-  /// **'MeshCore Open isn\'t running. Open it and send your reply again.'**
+  /// **'NEXIS Mesh isn\'t running. Open it and send your reply again.'**
   String get notification_replyAppNotRunning;
 
   /// No description provided for @settings_exportBookmarks.
@@ -13687,7 +13687,7 @@ abstract class AppLocalizations {
   /// No description provided for @networkMap_uploadExplanation.
   ///
   /// In en, this message translates to:
-  /// **'When this is on and your radio is connected, the app sends a short summary of the packets your radio hears to the MeshCore Open network map, so everyone can see which repeaters exist and how they link up. It sends each packet\'s type, route, hops, signal strength and size, plus repeater names and rough locations from their own adverts. It never sends message text, who is talking to whom, channel names, your contacts or your exact position: locations are rounded to about 2 km, and your app gets a new random ID every day.'**
+  /// **'When this is on and your radio is connected, the app sends a short summary of the packets your radio hears to the NEXIS Mesh network map, so everyone can see which repeaters exist and how they link up. It sends each packet\'s type, route, hops, signal strength and size, plus repeater names and rough locations from their own adverts. It never sends message text, who is talking to whom, channel names, your contacts or your exact position: locations are rounded to about 2 km, and your app gets a new random ID every day.'**
   String get networkMap_uploadExplanation;
 
   /// No description provided for @networkMap_whatWeCollect.
@@ -13705,7 +13705,7 @@ abstract class AppLocalizations {
   /// No description provided for @networkMap_promptBody.
   ///
   /// In en, this message translates to:
-  /// **'MeshCore Open can share what your radio hears with the public network map at map.meshcoreopen.org, so everyone can see which repeaters exist and how they link up.\n\nIt never sends message text, who is talking to whom, channel names, your contacts or your exact position. Locations are rounded to about 2 km.'**
+  /// **'NEXIS Mesh can share what your radio hears with the public network map at map.meshcoreopen.org, so everyone can see which repeaters exist and how they link up.\n\nIt never sends message text, who is talking to whom, channel names, your contacts or your exact position. Locations are rounded to about 2 km.'**
   String get networkMap_promptBody;
 
   /// No description provided for @networkMap_promptSettingsHint.
@@ -14563,7 +14563,7 @@ abstract class AppLocalizations {
   /// No description provided for @appUpdate_earlierAndroid.
   ///
   /// In en, this message translates to:
-  /// **'Android can\'t install an older build over a newer one, so this takes a few steps:\n\n1. Back up first (Backup & Restore): uninstalling deletes the app\'s messages and settings.\n2. Build {build} is saved to your Downloads.\n3. Uninstall MeshCore Open TAK.\n4. Open the file from Downloads to install build {build}, then restore your backup.'**
+  /// **'Android can\'t install an older build over a newer one, so this takes a few steps:\n\n1. Back up first (Backup & Restore): uninstalling deletes the app\'s messages and settings.\n2. Build {build} is saved to your Downloads.\n3. Uninstall NEXIS Mesh.\n4. Open the file from Downloads to install build {build}, then restore your backup.'**
   String appUpdate_earlierAndroid(int build);
 
   /// No description provided for @appUpdate_earlierBackUp.
@@ -14611,7 +14611,7 @@ abstract class AppLocalizations {
   /// No description provided for @appUpdate_permissionNeeded.
   ///
   /// In en, this message translates to:
-  /// **'Android needs your permission for MeshCore Open TAK to install updates. Turn on \"Allow from this source\", then come back and tap Download and install again.'**
+  /// **'Android needs your permission for NEXIS Mesh to install updates. Turn on \"Allow from this source\", then come back and tap Download and install again.'**
   String get appUpdate_permissionNeeded;
 
   /// No description provided for @appUpdate_openPermission.
@@ -14707,7 +14707,7 @@ abstract class AppLocalizations {
   /// No description provided for @appUpdate_bannerTitle.
   ///
   /// In en, this message translates to:
-  /// **'A new version of MeshCore Open TAK is ready'**
+  /// **'A new version of NEXIS Mesh is ready'**
   String get appUpdate_bannerTitle;
 
   /// No description provided for @appUpdate_bannerSubtitle.
@@ -14737,19 +14737,19 @@ abstract class AppLocalizations {
   /// No description provided for @appUpdate_installerHintWindows.
   ///
   /// In en, this message translates to:
-  /// **'The installer runs by itself: MeshCore Open TAK closes, updates and opens again. Your messages and settings stay.'**
+  /// **'The installer runs by itself: NEXIS Mesh closes, updates and opens again. Your messages and settings stay.'**
   String get appUpdate_installerHintWindows;
 
   /// No description provided for @appUpdate_installerHintMacos.
   ///
   /// In en, this message translates to:
-  /// **'The disk image opens. Drag MeshCore Open TAK to Applications, replace the old one, then open it again. Your messages and settings stay.'**
+  /// **'The disk image opens. Drag NEXIS Mesh to Applications, replace the old one, then open it again. Your messages and settings stay.'**
   String get appUpdate_installerHintMacos;
 
   /// No description provided for @appUpdate_installerHintLinux.
   ///
   /// In en, this message translates to:
-  /// **'The AppImage replaces itself and MeshCore Open TAK restarts. Your messages and settings stay.'**
+  /// **'The AppImage replaces itself and NEXIS Mesh restarts. Your messages and settings stay.'**
   String get appUpdate_installerHintLinux;
 
   /// No description provided for @appUpdate_manualDownload.

@@ -8,6 +8,7 @@ import 'package:meshcore_open/widgets/app_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
+import '../nexis/brand.dart';
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart'
@@ -129,8 +130,10 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
       canPop: allowBack,
       child: Scaffold(
         appBar: AppBar(
-          title: AppBarTitle(context.l10n.channels_title),
+          title: AppBarTitle(context.l10n.channels_title, centered: true),
           centerTitle: true,
+          leading: const NexisBrand(),
+          leadingWidth: NexisBrand.widthFor(context),
           automaticallyImplyLeading: false,
           bottom: const SyncProgressAppBarBottom(),
           actions: [

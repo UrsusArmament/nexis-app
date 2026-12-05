@@ -3,9 +3,9 @@ import 'package:meshcore_open/services/app_update_service.dart';
 
 void main() {
   const urls = {
-    'meshcore-open-tak.apk': 'https://example.invalid/a.apk',
-    'meshcore-open-tak-windows-setup.exe': 'https://example.invalid/w.exe',
-    'meshcore-open-tak-macos.dmg': 'https://example.invalid/m.dmg',
+    'nexis-mesh.apk': 'https://example.invalid/a.apk',
+    'nexis-mesh-windows-setup.exe': 'https://example.invalid/w.exe',
+    'nexis-mesh-macos.dmg': 'https://example.invalid/m.dmg',
     'version.json': 'https://example.invalid/version.json',
   };
 
@@ -19,17 +19,17 @@ void main() {
     'changes': ['Channels: Share QR in the menu', 42],
     'assets': {
       'android': {
-        'name': 'meshcore-open-tak.apk',
+        'name': 'nexis-mesh.apk',
         'sha256': 'a' * 64,
         'size': 98765432,
       },
       'windows': {
-        'name': 'meshcore-open-tak-windows-setup.exe',
+        'name': 'nexis-mesh-windows-setup.exe',
         'sha256': 'b' * 64,
         'size': 40000000,
       },
       'macos': {
-        'name': 'meshcore-open-tak-macos.dmg',
+        'name': 'nexis-mesh-macos.dmg',
         'sha256': 'c' * 64,
         'size': 50000000,
       },
@@ -56,7 +56,7 @@ void main() {
       platform: 'windows',
     )!;
     expect(windows.downloadUrl, 'https://example.invalid/w.exe');
-    expect(windows.fileName, 'meshcore-open-tak-windows-setup.exe');
+    expect(windows.fileName, 'nexis-mesh-windows-setup.exe');
     expect(windows.sha256, 'b' * 64);
     expect(windows.size, 40000000);
 
@@ -119,7 +119,7 @@ void main() {
 
   test('older releases: the title', () {
     final info = AppUpdateInfo.fromTitle(
-      'MeshCore Open TAK 9.5.0-tak (build 1187)',
+      'NEXIS Mesh 9.5.0-tak (build 1187)',
       assetUrls: urls,
       platform: 'windows',
     )!;

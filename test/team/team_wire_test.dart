@@ -312,7 +312,7 @@ void main() {
       );
       final e = parseCot(cotForAlert(a, memberUid: 'VOX-c99d98ce'))!;
       expect(e.type, 'b-a-o-tbl');
-      expect(e.emergencyType, '911 Alert');
+      expect(e.emergencyType, 'SOS Alert');
       const c = TeamAlert(senderKey4: 'c99d98ce', alertId: 1, active: false);
       final ce = parseCot(cotForAlert(c, memberUid: 'VOX-c99d98ce'))!;
       expect(ce.type, 'b-a-o-can');

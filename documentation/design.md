@@ -1,5 +1,7 @@
 # UI Design Reference
 
+> **NEXIS Mesh:** every main tab shows `NexisBrand` (`lib/nexis/brand.dart`) at the top left with its title centred (`AppBarTitle(centered: true)`).
+
 How MeshCore Open's interface is built today, and the rules to follow when adding or changing UI. Every value below comes from the code it cites. If you change one of those sources, or settle on a new pattern, update this page in the same change.
 
 The source of truth is `lib/theme/mesh_theme.dart` (theme), `lib/widgets/mesh_ui.dart` (shared widgets), `lib/widgets/settings_reveal.dart` (reveal-on-enable and settings sliders) and `lib/widgets/mesh_nav_tile.dart` (settings rows). Where the code disagrees with this page, fix one of them; do not copy the inconsistency.

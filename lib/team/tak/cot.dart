@@ -62,7 +62,7 @@ TeamRole teamRoleFromTak(String? role) => switch ((role ?? '').toLowerCase()) {
 
 /// Alert types as CoT event types and ATAK emergency names.
 (String, String) takAlertType(TeamAlertType t) => switch (t) {
-  TeamAlertType.sos => ('b-a-o-tbl', '911 Alert'),
+  TeamAlertType.sos => ('b-a-o-tbl', 'SOS Alert'),
   TeamAlertType.inContact => ('b-a-o-opn', 'In Contact'),
   TeamAlertType.ringTheBell => ('b-a-o-pan', 'Ring The Bell'),
   TeamAlertType.geofence => ('b-a-g', 'Geo-fence Breached'),
@@ -181,7 +181,7 @@ String cotForPosition(TeamPosition p, {required String uid}) => cotEvent(
       'takv',
       attributes: {
         'device': 'MeshCore radio',
-        'platform': 'MeshCore Open TAK',
+        'platform': 'NEXIS Mesh',
         'os': 'LoRa mesh',
         'version': '1',
       },

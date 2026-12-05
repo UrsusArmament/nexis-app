@@ -1,6 +1,7 @@
 // MeshCore Open TAK - team screen: roster, pins, SALUTE reports, setup and
 // TAK Server settings.
 
+import '../nexis/brand.dart';
 import '../nexis/tak_feature.dart';
 import 'dart:async';
 
@@ -88,8 +89,16 @@ class TeamScreen extends StatelessWidget {
       child: Builder(
         builder: (context) => Scaffold(
           appBar: AppBar(
+            // Its own screen, so Back stays, with the brand beside it.
+            leading: const Row(
+              children: [
+                BackButton(),
+                Expanded(child: NexisBrand()),
+              ],
+            ),
+            leadingWidth: 48 + NexisBrand.widthFor(context),
+            centerTitle: true,
             title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('Tactical'),
                 Text(
@@ -1131,7 +1140,7 @@ class _RosterTab extends StatelessWidget {
             padding: const EdgeInsets.all(24),
             child: Text(
               'No teammates heard yet. Everyone on the team needs '
-              'MeshCore Open TAK or Wadamesh TAK with team mode on, using the '
+              'NEXIS Mesh or Wadamesh TAK with team mode on, using the '
               'same team channel.\n\n${_teamTrafficLine(team)}',
               textAlign: TextAlign.center,
             ),
@@ -1773,7 +1782,7 @@ class _SetupTabState extends State<_SetupTab> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: TextField(
               controller: _callsign,
-              maxLength: teamMaxCallsignBytes,
+              maxLength: nexisMaxCallsignLength,
               textCapitalization: TextCapitalization.characters,
               decoration: InputDecoration(
                 labelText: 'Callsign',

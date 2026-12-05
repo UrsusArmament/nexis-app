@@ -98,7 +98,7 @@ Future<void> _export(BuildContext context) async {
     await SharePlus.instance.share(
       ShareParams(
         files: [XFile(f.path, mimeType: 'application/zip')],
-        subject: 'MeshCore Open TAK data package',
+        subject: 'NEXIS Mesh data package',
       ),
     );
   } catch (e) {

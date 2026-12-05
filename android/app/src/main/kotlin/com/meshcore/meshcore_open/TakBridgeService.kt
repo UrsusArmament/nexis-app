@@ -100,7 +100,7 @@ object TakBridgeHub {
         channel = null
         broadcast(STATE, Bundle().apply {
             putBoolean("connected", false)
-            putString("detail", "Open MeshCore Open TAK")
+            putString("detail", "Open NEXIS Mesh")
         })
     }
 
@@ -132,11 +132,11 @@ object TakBridgeHub {
         if (!enabled(ctx)) {
             send(msg.replyTo, STATE, Bundle().apply {
                 putBoolean("connected", false)
-                putString("detail", "Turned off in MeshCore Open TAK (TAK interop)")
+                putString("detail", "Turned off in NEXIS Mesh (TAK interop)")
             })
             if (msg.what != HELLO && msg.what != BYE && msg.what != MEDIA_CHUNK_IN) {
                 send(msg.replyTo, RESULT, result(msg.data?.getInt("id") ?: 0, false,
-                    "The ATAK bridge is off in MeshCore Open TAK"))
+                    "The ATAK bridge is off in NEXIS Mesh"))
             }
             return
         }
@@ -149,7 +149,7 @@ object TakBridgeHub {
                 if (channel == null) {
                     send(reply, STATE, Bundle().apply {
                         putBoolean("connected", false)
-                        putString("detail", "Open MeshCore Open TAK (it isn't running)")
+                        putString("detail", "Open NEXIS Mesh (it isn't running)")
                     })
                 }
                 invokeDart("hello", hashMapOf("v" to b.getInt("v")), null)
@@ -217,7 +217,7 @@ object TakBridgeHub {
     private fun invokeDart(method: String, args: Map<String, Any?>, reply: Messenger?, id: Int = 0) {
         val ch = channel
         if (ch == null) {
-            if (reply != null) send(reply, RESULT, result(id, false, "MeshCore Open TAK isn't running"))
+            if (reply != null) send(reply, RESULT, result(id, false, "NEXIS Mesh isn't running"))
             return
         }
         main.post {

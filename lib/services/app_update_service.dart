@@ -18,10 +18,10 @@ import '../utils/platform_info.dart';
 /// The release file each platform updates from, as named by
 /// .github/workflows/build.yml.
 const Map<String, String> appUpdateAssetNames = {
-  'android': 'meshcore-open-tak.apk',
-  'windows': 'meshcore-open-tak-windows-setup.exe',
-  'macos': 'meshcore-open-tak-macos.dmg',
-  'linux': 'meshcore-open-tak-linux-x86_64.AppImage',
+  'android': 'nexis-mesh.apk',
+  'windows': 'nexis-mesh-windows-setup.exe',
+  'macos': 'nexis-mesh-macos.dmg',
+  'linux': 'nexis-mesh-linux-x86_64.AppImage',
 };
 
 /// One build on the GitHub "Latest build" release, from its `version.json`
@@ -107,7 +107,7 @@ class AppUpdateInfo {
     required String platform,
   }) {
     final m = RegExp(
-      r'MeshCore Open TAK (\S+) \(build (\d+)\)',
+      r'NEXIS Mesh (\S+) \(build (\d+)\)',
     ).firstMatch(title);
     if (m == null) return null;
     final name = appUpdateAssetNames[platform];

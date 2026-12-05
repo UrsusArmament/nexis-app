@@ -8,7 +8,7 @@
     }
   },
   "@@locale": "uk",
-  "appTitle": "MeshCore Open TAK",
+  "appTitle": "NEXIS Mesh",
   "nav_contacts": "Контакти",
   "nav_channels": "Канали",
   "nav_map": "Карта",
@@ -55,7 +55,7 @@
       }
     }
   },
-  "scanner_title": "MeshCore Open TAK",
+  "scanner_title": "NEXIS Mesh",
   "scanner_scanning": "Пошук пристроїв...",
   "scanner_connecting": "Підключення...",
   "scanner_disconnecting": "Відключення...",
@@ -128,7 +128,7 @@
   "settings_appDebugLog": "Журнал налагодження застосунку",
   "settings_appDebugLogSubtitle": "Повідомлення налагодження застосунку",
   "settings_about": "Про застосунок",
-  "settings_aboutVersion": "MeshCore Open v{version}",
+  "settings_aboutVersion": "NEXIS Mesh v{version}",
   "@settings_aboutVersion": {
     "placeholders": {
       "version": {
@@ -136,7 +136,7 @@
       }
     }
   },
-  "settings_aboutLegalese": "Проєкт MeshCore Open Source 2026",
+  "settings_aboutLegalese": "© 2026 Ursus Works. Based on MeshCore Open, © 2025 zjs81 (MIT).",
   "settings_aboutDescription": "Клієнт Flutter з відкритим вихідним кодом для пристроїв мережі MeshCore LoRa.",
   "settings_infoName": "Ім'я",
   "settings_infoId": "Ідентифікатор",
@@ -3084,7 +3084,7 @@
     }
   },
   "appSettings_batteryOptimization": "Робота у фоні",
-  "appSettings_batteryOptimizationSubtitle": "Встановіть для MeshCore Open значення «Не оптимізувати» в налаштуваннях батареї, щоб повідомлення надходили й у фоні",
+  "appSettings_batteryOptimizationSubtitle": "Встановіть для NEXIS Mesh значення «Не оптимізувати» в налаштуваннях батареї, щоб повідомлення надходили й у фоні",
   "contacts_storageFull": "Сховище контактів на вузлі заповнене. Нові вузли неможливо додати, доки контакти не буде видалено.",
   "contacts_removeFromContacts": "Прибрати з контактів",
   "contacts_removeFromContactsConfirm": "{contactName} буде переміщено до «Виявлені контакти». Історія чату буде видалена.",
@@ -3147,11 +3147,11 @@
   "notification_replyHint": "Повідомлення",
   "notification_you": "Ви",
   "notification_replyFailedTitle": "Відповідь не надіслано",
-  "notification_replyNotConnected": "Немає з’єднання з радіо. Підключіться знову в MeshCore Open і надішліть відповідь ще раз.",
-  "notification_replyTooLong": "Ваша відповідь задовга для надсилання з повідомлення. Надішліть її з MeshCore Open.",
+  "notification_replyNotConnected": "Немає з’єднання з радіо. Підключіться знову в NEXIS Mesh і надішліть відповідь ще раз.",
+  "notification_replyTooLong": "Ваша відповідь задовга для надсилання з повідомлення. Надішліть її з NEXIS Mesh.",
   "notification_replyUnavailable": "Цей чат більше недоступний на підключеному радіо.",
-  "notification_replySendFailed": "Можливо, вашу відповідь не було надіслано. Перевірте у MeshCore Open і спробуйте ще раз.",
-  "notification_replyAppNotRunning": "MeshCore Open не запущено. Відкрийте його та надішліть відповідь ще раз.",
+  "notification_replySendFailed": "Можливо, вашу відповідь не було надіслано. Перевірте у NEXIS Mesh і спробуйте ще раз.",
+  "notification_replyAppNotRunning": "NEXIS Mesh не запущено. Відкрийте його та надішліть відповідь ще раз.",
   "snrIndicator_nearByRepeatersDescription": "Ретранслятори, почуті вашим радіо безпосередньо, спочатку найновіші.",
   "snrIndicator_unknownRepeater": "Невідомий ретранслятор",
   "snrIndicator_unknownRepeaterHint": "Цього ретранслятора ще немає у ваших контактах. Його назва, розташування й параметри з'являться, коли ваше радіо отримає його advert.",
@@ -3382,7 +3382,7 @@
   "networkMap_uploadExplanation": "Коли це ввімкнено і радіомодуль підключено, застосунок надсилає на карту мережі MeshCore Open короткий підсумок пакетів, які чує ваш радіомодуль, щоб усі могли бачити, які ретранслятори існують і як вони пов'язані. Надсилаються тип, маршрут, кількість хопів, рівень сигналу та розмір кожного пакета, а також назви ретрансляторів і їхнє приблизне розташування з їхніх власних оголошень. Ніколи не надсилаються текст повідомлень, хто з ким спілкується, назви каналів, ваші контакти та ваше точне розташування: координати округлюються приблизно до 2 км, а застосунок щодня отримує новий випадковий ID.",
   "networkMap_whatWeCollect": "Що ми збираємо",
   "networkMap_promptTitle": "Допомогти побудувати карту мережі?",
-  "networkMap_promptBody": "MeshCore Open може ділитися тим, що чує ваш радіомодуль, з публічною картою мережі на map.meshcoreopen.org, щоб усі могли бачити, які ретранслятори існують і як вони пов'язані.\n\nНіколи не надсилаються текст повідомлень, хто з ким спілкується, назви каналів, ваші контакти та ваше точне розташування. Координати округлюються приблизно до 2 км.",
+  "networkMap_promptBody": "NEXIS Mesh може ділитися тим, що чує ваш радіомодуль, з публічною картою мережі на map.meshcoreopen.org, щоб усі могли бачити, які ретранслятори існують і як вони пов'язані.\n\nНіколи не надсилаються текст повідомлень, хто з ким спілкується, назви каналів, ваші контакти та ваше точне розташування. Координати округлюються приблизно до 2 км.",
   "networkMap_promptSettingsHint": "Це можна змінити будь-коли: Налаштування → Налаштування застосунку → Карта мережі.",
   "networkMap_promptAccept": "Ділитися",
   "networkMap_promptDecline": "Ні, дякую",

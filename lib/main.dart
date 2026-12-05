@@ -808,7 +808,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
             logTimestamps: settingsService.settings.mircTimestamps,
           );
           return MaterialApp(
-            title: 'MeshCore Open TAK',
+            title: 'NEXIS Mesh',
             navigatorKey: appNavigatorKey,
             debugShowCheckedModeBanner: false,
             localizationsDelegates: const [

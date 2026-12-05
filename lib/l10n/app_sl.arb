@@ -8,7 +8,7 @@
     }
   },
   "@@locale": "sl",
-  "appTitle": "MeshCore Open TAK",
+  "appTitle": "NEXIS Mesh",
   "nav_contacts": "Stiki",
   "nav_channels": "Kanali",
   "nav_map": "Karta",
@@ -54,7 +54,7 @@
       }
     }
   },
-  "scanner_title": "MeshCore Open TAK",
+  "scanner_title": "NEXIS Mesh",
   "scanner_scanning": "Skeniram za naprave...",
   "scanner_connecting": "Povezujem se...",
   "scanner_disconnecting": "Odklapljam se...",
@@ -135,7 +135,7 @@
       }
     }
   },
-  "settings_aboutLegalese": "Odprtokodni projekt MeshCore 2024",
+  "settings_aboutLegalese": "© 2026 Ursus Works. Based on MeshCore Open, © 2025 zjs81 (MIT).",
   "settings_aboutDescription": "Odprtokodni Flutter klient za naprave za LoRa omrežje MeshCore.",
   "settings_infoName": "Ime",
   "settings_infoId": "ID",
@@ -2995,7 +2995,7 @@
     }
   },
   "appSettings_batteryOptimization": "Dejavnost v ozadju",
-  "appSettings_batteryOptimizationSubtitle": "V nastavitvah baterije nastavite MeshCore Open na „Ne optimiziraj“, da bodo sporočila še naprej prihajala v ozadju",
+  "appSettings_batteryOptimizationSubtitle": "V nastavitvah baterije nastavite NEXIS Mesh na „Ne optimiziraj“, da bodo sporočila še naprej prihajala v ozadju",
   "contacts_storageFull": "Pomnilnik stikov v vozlišču je poln. Novih vozlišč ni mogoče dodati, dokler ne odstranite stikov.",
   "contacts_removeFromContacts": "Odstrani iz stikov",
   "contacts_removeFromContactsConfirm": "{contactName} bo prestavljen med odkriti stike. Zgodovina klepeta bo izbrisana.",
@@ -3056,11 +3056,11 @@
   "notification_replyHint": "Sporočilo",
   "notification_you": "Vi",
   "notification_replyFailedTitle": "Odgovor ni bil poslan",
-  "notification_replyNotConnected": "Ni povezave z radiom. Ponovno se povežite v MeshCore Open in ponovno pošite odgovor.",
-  "notification_replyTooLong": "Vaš odgovor je predolg za pošiljanje iz obvestila. Pošite ga namesto tega iz MeshCore Open.",
+  "notification_replyNotConnected": "Ni povezave z radiom. Ponovno se povežite v NEXIS Mesh in ponovno pošite odgovor.",
+  "notification_replyTooLong": "Vaš odgovor je predolg za pošiljanje iz obvestila. Pošite ga namesto tega iz NEXIS Mesh.",
   "notification_replyUnavailable": "Ta pogovor ni več na povezanem radiu.",
-  "notification_replySendFailed": "Vaš odgovor morda ni bil poslan. Preverite v MeshCore Open in poskusite znova.",
-  "notification_replyAppNotRunning": "MeshCore Open ne teče. Odprite ga in ponovno pošite odgovor.",
+  "notification_replySendFailed": "Vaš odgovor morda ni bil poslan. Preverite v NEXIS Mesh in poskusite znova.",
+  "notification_replyAppNotRunning": "NEXIS Mesh ne teče. Odprite ga in ponovno pošite odgovor.",
   "snrIndicator_nearByRepeatersDescription": "Ponovitelji, ki jih je vaše radio slišalo neposredno, najprej nazadnje slišani.",
   "radioStats_sectionSignal": "Signal",
   "radioStats_sectionAirtime": "Čas v etru",
@@ -3281,7 +3281,7 @@
   "networkMap_uploadExplanation": "Ko je to vklopljeno in je radio povezan, aplikacija na omrežni zemljevid MeshCore Open pošlje kratek povzetek paketov, ki jih sliši vaš radio, tako da vsi vidijo, kateri repeaterji obstajajo in kako so povezani. Pošlje vrsto, pot, število skokov, moč signala in velikost vsakega paketa ter imena in približne lokacije repeaterjev iz njihovih lastnih advertov. Nikoli ne pošlje besedila sporočil, kdo se s kom pogovarja, imen kanalov, vaših stikov ali vašega natančnega položaja: lokacije so zaokrožene na približno 2 km, aplikacija pa vsak dan dobi nov naključni ID.",
   "networkMap_whatWeCollect": "Kaj zbiramo",
   "networkMap_promptTitle": "Pomagate graditi omrežni zemljevid?",
-  "networkMap_promptBody": "MeshCore Open lahko deli, kaj sliši vaš radio, z javnim omrežnim zemljevidom na map.meshcoreopen.org, tako da vsi vidijo, kateri repeaterji obstajajo in kako so povezani.\n\nNikoli ne pošlje besedila sporočil, kdo se s kom pogovarja, imen kanalov, vaših stikov ali vašega natančnega položaja. Lokacije so zaokrožene na približno 2 km.",
+  "networkMap_promptBody": "NEXIS Mesh lahko deli, kaj sliši vaš radio, z javnim omrežnim zemljevidom na map.meshcoreopen.org, tako da vsi vidijo, kateri repeaterji obstajajo in kako so povezani.\n\nNikoli ne pošlje besedila sporočil, kdo se s kom pogovarja, imen kanalov, vaših stikov ali vašega natančnega položaja. Lokacije so zaokrožene na približno 2 km.",
   "networkMap_promptSettingsHint": "To lahko kadar koli spremenite v Nastavitve → Nastavitve aplikacije → Omrežni zemljevid.",
   "networkMap_promptAccept": "Deli",
   "networkMap_promptDecline": "Ne, hvala",

@@ -520,7 +520,7 @@ void showVoxVoiceLog(BuildContext context, VoxVoiceService service) {
                                 ShareParams(
                                   text: text,
                                   subject:
-                                      'MeshCore Open TAK voice diagnostics',
+                                      'NEXIS Mesh voice diagnostics',
                                 ),
                               ),
                             ),
@@ -1079,7 +1079,7 @@ class VoxMimiTile extends StatelessWidget {
                 secondary: const Icon(Icons.graphic_eq),
                 title: const Text('Send voice with Mimi'),
                 subtitle: const Text(
-                  'Clearer voice, about the same data as Codec2 1200. Only MeshCore Open TAK '
+                  'Clearer voice, about the same data as Codec2 1200. Only NEXIS Mesh '
                   'can play Mimi clips; turn off to send Codec2, which other '
                   'VE3 voice apps can play. Long-press to delete the model.',
                 ),

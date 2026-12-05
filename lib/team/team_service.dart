@@ -250,7 +250,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
       _channelIndex = p.getInt(_kChannelIdx);
       _channelName = p.getString(_kChannelName);
       _channelId = p.getString(_kChannelId);
-      _callsign = p.getString(_kCallsign) ?? '';
+      _callsign = nexisCallsign(p.getString(_kCallsign) ?? '');
       _roleId = (p.getInt(_kRole) ?? 0).clamp(0, teamMaxRoleId);
       for (final b64 in p.getStringList(_kRoles) ?? const <String>[]) {
         final d = TeamRoleDef.tryParse(base64Decode(b64));
@@ -326,7 +326,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
       _channelId = channel.storageId;
       _lastTeamChannel = channel;
     }
-    if (callsign != null) _callsign = callsign.trim();
+    if (callsign != null) _callsign = nexisCallsign(callsign);
     if (roleId != null) _roleId = roleId.clamp(0, teamMaxRoleId);
     if (color != null) _color = color;
     if (sharePosition != null) _sharePosition = sharePosition;
@@ -551,7 +551,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
               foregroundNotificationConfig: const ForegroundNotificationConfig(
                 notificationTitle: 'Sharing your position with your team',
                 notificationText:
-                    'MeshCore Open TAK sends it over the mesh while team '
+                    'NEXIS Mesh sends it over the mesh while team '
                     'mode is on.',
                 enableWakeLock: true,
               ),

@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>MeshCore Open TAK</string>
+	<string>NEXIS Mesh</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -91,10 +91,10 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>MeshCore Open TAK needs the microphone to record voice messages.</string>
+	<string>NEXIS Mesh needs the microphone to record voice messages.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>MeshCore Open TAK uses your location to share your position with your team and to map MediaMesh coverage.</string>
+	<string>NEXIS Mesh uses your location to share your position with your team and to map MediaMesh coverage.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>MeshCore Open TAK connects to MeshCore radios over your local network (TCP).</string>
+	<string>NEXIS Mesh connects to MeshCore radios over your local network (TCP).</string>
 </dict>
 </plist>

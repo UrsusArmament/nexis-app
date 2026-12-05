@@ -8,7 +8,7 @@
     }
   },
   "@@locale": "zh",
-  "appTitle": "MeshCore Open TAK",
+  "appTitle": "NEXIS Mesh",
   "nav_contacts": "联系人",
   "nav_channels": "频道",
   "nav_map": "地图",
@@ -55,7 +55,7 @@
       }
     }
   },
-  "scanner_title": "MeshCore Open TAK",
+  "scanner_title": "NEXIS Mesh",
   "scanner_scanning": "正在搜索设备...",
   "scanner_connecting": "正在连接...",
   "scanner_disconnecting": "断开连接...",
@@ -132,7 +132,7 @@
   "settings_appDebugLog": "应用调试日志",
   "settings_appDebugLogSubtitle": "应用调试消息",
   "settings_about": "关于",
-  "settings_aboutVersion": "MeshCore Open v{version}",
+  "settings_aboutVersion": "NEXIS Mesh v{version}",
   "@settings_aboutVersion": {
     "placeholders": {
       "version": {
@@ -140,7 +140,7 @@
       }
     }
   },
-  "settings_aboutLegalese": "2026 MeshCore 开源项目",
+  "settings_aboutLegalese": "© 2026 Ursus Works. Based on MeshCore Open, © 2025 zjs81 (MIT).",
   "settings_aboutDescription": "一个开源的 Flutter 客户端，用于 MeshCore LoRa 无线网络设备。",
   "settings_infoName": "名称",
   "settings_infoId": "MAC ID",
@@ -1796,8 +1796,8 @@
   "settings_gpxExportAllSubtitle": "导出所有带位置的联系人到 GPX 文件",
   "settings_gpxExportAllContacts": "所有联系人位置",
   "settings_gpxExportNoContacts": "没有可导出的联系人",
-  "settings_gpxExportShareText": "来自 MeshCore Open 的地图数据导出",
-  "settings_gpxExportShareSubject": "MeshCore Open GPX 地图数据导出",
+  "settings_gpxExportShareText": "来自 NEXIS Mesh 的地图数据导出",
+  "settings_gpxExportShareSubject": "NEXIS Mesh GPX 地图数据导出",
   "pathTrace_someHopsNoLocation": "某些跳缺少位置信息！",
   "map_tapToAdd": "点击节点以添加到路径",
   "pathTrace_clearTooltip": "清除路径",
@@ -2999,7 +2999,7 @@
     }
   },
   "appSettings_batteryOptimization": "后台活动",
-  "appSettings_batteryOptimizationSubtitle": "在电池设置中将 MeshCore Open 设为“不优化”，这样后台也能继续接收消息",
+  "appSettings_batteryOptimizationSubtitle": "在电池设置中将 NEXIS Mesh 设为“不优化”，这样后台也能继续接收消息",
   "contacts_storageFull": "节点上的联系人存储已满。在删除联系人之前无法添加新节点。",
   "contacts_removeFromContacts": "从联系人中移除",
   "contacts_removeFromContactsConfirm": "{contactName} 将移至已发现的联系人。聊天记录将被删除。",
@@ -3060,11 +3060,11 @@
   "notification_replyHint": "消息",
   "notification_you": "我",
   "notification_replyFailedTitle": "回复未发送",
-  "notification_replyNotConnected": "未连接到无线电。请在 MeshCore Open 中重新连接后再次发送回复。",
-  "notification_replyTooLong": "回复太长，无法从通知中发送。请改为在 MeshCore Open 中发送。",
+  "notification_replyNotConnected": "未连接到无线电。请在 NEXIS Mesh 中重新连接后再次发送回复。",
+  "notification_replyTooLong": "回复太长，无法从通知中发送。请改为在 NEXIS Mesh 中发送。",
   "notification_replyUnavailable": "此对话已不在所连接的无线电上。",
-  "notification_replySendFailed": "回复可能未发送。请在 MeshCore Open 中检查后重试。",
-  "notification_replyAppNotRunning": "MeshCore Open 未在运行。请打开它并再次发送回复。",
+  "notification_replySendFailed": "回复可能未发送。请在 NEXIS Mesh 中检查后重试。",
+  "notification_replyAppNotRunning": "NEXIS Mesh 未在运行。请打开它并再次发送回复。",
   "snrIndicator_nearByRepeatersDescription": "你的无线电直接听到的中继器，最近听到的排在前面。",
   "radioStats_sectionSignal": "信号",
   "radioStats_sectionAirtime": "空中时间",
@@ -3285,7 +3285,7 @@
   "networkMap_uploadExplanation": "开启后，当您的电台已连接时，应用会把电台收到的数据包的简要信息发送到 MeshCore Open 网络地图，让大家看到有哪些转发节点以及它们如何相连。发送内容包括每个数据包的类型、路由、跳数、信号强度和大小，以及转发节点自身广播中的名称和大致位置。绝不会发送消息内容、谁在和谁通信、频道名称、您的联系人或您的精确位置：位置会取整到约 2 公里，且应用每天都会使用新的随机 ID。",
   "networkMap_whatWeCollect": "我们收集的内容",
   "networkMap_promptTitle": "要帮助建设网络地图吗？",
-  "networkMap_promptBody": "MeshCore Open 可以把您的电台收到的信息分享到公开的网络地图 map.meshcoreopen.org，让大家看到有哪些转发节点以及它们如何相连。\n\n绝不会发送消息内容、谁在和谁通信、频道名称、您的联系人或您的精确位置。位置会取整到约 2 公里。",
+  "networkMap_promptBody": "NEXIS Mesh 可以把您的电台收到的信息分享到公开的网络地图 map.meshcoreopen.org，让大家看到有哪些转发节点以及它们如何相连。\n\n绝不会发送消息内容、谁在和谁通信、频道名称、您的联系人或您的精确位置。位置会取整到约 2 公里。",
   "networkMap_promptSettingsHint": "您可以随时在 设置 → 应用设置 → 网络地图 中更改。",
   "networkMap_promptAccept": "分享",
   "networkMap_promptDecline": "不用了",

@@ -181,7 +181,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: meshcore-open-tak-apk
+          name: nexis-mesh-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
 
@@ -322,7 +322,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           New-Item -ItemType Directory -Force dist | Out-Null
-          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath dist/meshcore-open-tak-windows-x64.zip
+          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath dist/nexis-mesh-windows-x64.zip
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) {
             choco install innosetup -y --no-progress | Out-Null
@@ -427,7 +427,7 @@ jobs:
           codesign -dv "$stage/MeshCore Open TAK.app" 2>&1 | head -5 || true
           lipo -info "$stage/MeshCore Open TAK.app/Contents/MacOS/"* || true
           mkdir -p dist
-          hdiutil create -volname "MeshCore Open TAK" -srcfolder "$stage" -ov -format UDZO dist/meshcore-open-tak-macos.dmg
+          hdiutil create -volname "NEXIS Mesh" -srcfolder "$stage" -ov -format UDZO dist/nexis-mesh-macos.dmg
           ls -la dist
       - uses: actions/upload-artifact@v4
         with:
@@ -496,7 +496,7 @@ jobs:
             --dart-define=APP_VERSION="${upstream}-tak" --dart-define=APP_BUILD=$build \
             --dart-define=APP_BUILD_DATE="$(date -u '+%d %b %Y')" --dart-define=APP_COMMIT="${GITHUB_SHA::7}"
           mkdir -p Payload dist && cp -R build/ios/iphoneos/Runner.app Payload/
-          zip -qry dist/meshcore-open-tak-ios.ipa Payload
+          zip -qry dist/nexis-mesh-ios.ipa Payload
       # Dart finds these in the process (DynamicLibrary.process()), so they
       # must be linked into Runner itself, not dropped as unreferenced.
       - name: Check voice, sound link and photos are in the app
@@ -629,22 +629,22 @@ jobs:
           trap 'echo "::error::packaging failed at line $LINENO: $BASH_COMMAND"' ERR
           bundle=build/linux/x64/release/bundle
           mkdir -p dist
-          tar -czf dist/meshcore-open-tak-linux-x86_64.tar.gz -C "$bundle" --transform 's,^\.,meshcore-open-tak,' .
-          appdir=$(mktemp -d)/MeshCoreOpenTAK.AppDir
+          tar -czf dist/nexis-mesh-linux-x86_64.tar.gz -C "$bundle" --transform 's,^\.,nexis-mesh,' .
+          appdir=$(mktemp -d)/NEXISMesh.AppDir
           mkdir -p "$appdir"
           cp -R "$bundle"/. "$appdir/"
-          cp web/icons/Icon-512.png "$appdir/meshcore-open-tak.png"
-          cat > "$appdir/meshcore-open-tak.desktop" <<'DESKTOP'
+          cp web/icons/Icon-512.png "$appdir/nexis-mesh.png"
+          cat > "$appdir/nexis-mesh.desktop" <<'DESKTOP'
           [Desktop Entry]
           Type=Application
           Name=MeshCore Open TAK
           Comment=MeshCore mesh radio messaging, voice, photos and team maps
           Exec=meshcore_open
-          Icon=meshcore-open-tak
+          Icon=nexis-mesh
           Categories=Network;Chat;
           Terminal=false
           DESKTOP
-          sed -i 's/^ *//' "$appdir/meshcore-open-tak.desktop"
+          sed -i 's/^ *//' "$appdir/nexis-mesh.desktop"
           cat > "$appdir/AppRun" <<'APPRUN'
           #!/bin/sh
           HERE="$(dirname "$(readlink -f "$0")")"
@@ -657,7 +657,7 @@ jobs:
             || curl -fsSL -o /tmp/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
           chmod +x /tmp/appimagetool
           if ! ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 /tmp/appimagetool --no-appstream "$appdir" \
-               dist/meshcore-open-tak-linux-x86_64.AppImage > /tmp/appimagetool.log 2>&1; then
+               dist/nexis-mesh-linux-x86_64.AppImage > /tmp/appimagetool.log 2>&1; then
             tail -15 /tmp/appimagetool.log | while IFS= read -r l; do echo "::error::appimagetool: $l"; done
             exit 1
           fi
@@ -701,7 +701,7 @@ jobs:
         run: |
           set -e
           mkdir -p dist
-          cp artifacts/meshcore-open-tak-apk/app-release.apk dist/meshcore-open-tak.apk
+          cp artifacts/nexis-mesh-apk/app-release.apk dist/nexis-mesh.apk
           for d in artifacts/desktop-* artifacts/ios; do [ -d "$d" ] && cp "$d"/* dist/; done
           ls -la dist
           build=$((1000 + GITHUB_RUN_NUMBER))
@@ -710,17 +710,17 @@ jobs:
           [ "$SIGNED" = "true" ] && signed="permanent release key (installs over the previous build)"
           have() { [ -f "dist/$1" ]; }
           {
-            echo "**MeshCore Open TAK $version** (build $build) · $(date -u '+%Y-%m-%d %H:%M UTC') · commit ${GITHUB_SHA::7}"
+            echo "**NEXIS Mesh $version** (build $build) · $(date -u '+%Y-%m-%d %H:%M UTC') · commit ${GITHUB_SHA::7}"
             echo
-            echo "Follows MeshCore Open ${version%-tak} with the TAK fork's features added."
+            echo "Based on MeshCore Open ${version%-tak}."
             echo
             echo "| Platform | Download |"
             echo "| --- | --- |"
-            echo "| Android (arm64) | **meshcore-open-tak.apk**, signed with the $signed. For automatic updates, [add it to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.jadeonmesh.meshcore_open_vox%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fjade-on-mesh%2Fmeshcore-open-tak%22%2C%22author%22%3A%22jade-on-mesh%22%2C%22name%22%3A%22MeshCore%20Open%20TAK%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Emeshcore-open-tak%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D) |"
-            have meshcore-open-tak-windows-setup.exe && echo "| Windows (x64) | **meshcore-open-tak-windows-setup.exe** (installer), or the .zip to run without installing |"
-            have meshcore-open-tak-macos.dmg && echo "| macOS 14+ | **meshcore-open-tak-macos.dmg**: drag to Applications |"
-            have meshcore-open-tak-linux-x86_64.AppImage && echo "| Linux (x86_64) | **meshcore-open-tak-linux-x86_64.AppImage** (chmod +x and run), or the .tar.gz |"
-            have meshcore-open-tak-ios.ipa && echo "| iOS 16.4+ | Easiest: the TestFlight beta, https://testflight.apple.com/join/TB4jspvT. Or **meshcore-open-tak-ios.ipa**, unsigned, for AltStore, SideStore or Sideloadly. For updates, add the AltStore or SideStore source https://github.com/${GITHUB_REPOSITORY}/releases/download/latest-build/meshcore-open-tak-ios.json |"
+            echo "| Android (arm64) | **nexis-mesh.apk**, signed with the $signed. For automatic updates, [add it to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.jadeonmesh.meshcore_open_vox%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fjade-on-mesh%2Fnexis-mesh%22%2C%22author%22%3A%22jade-on-mesh%22%2C%22name%22%3A%22MeshCore%20Open%20TAK%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Enexis-mesh%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D) |"
+            have nexis-mesh-windows-setup.exe && echo "| Windows (x64) | **nexis-mesh-windows-setup.exe** (installer), or the .zip to run without installing |"
+            have nexis-mesh-macos.dmg && echo "| macOS 14+ | **nexis-mesh-macos.dmg**: drag to Applications |"
+            have nexis-mesh-linux-x86_64.AppImage && echo "| Linux (x86_64) | **nexis-mesh-linux-x86_64.AppImage** (chmod +x and run), or the .tar.gz |"
+            have nexis-mesh-ios.ipa && echo "| iOS 16.4+ | Easiest: the TestFlight beta, https://testflight.apple.com/join/TB4jspvT. Or **nexis-mesh-ios.ipa**, unsigned, for AltStore, SideStore or Sideloadly. For updates, add the AltStore or SideStore source https://github.com/${GITHUB_REPOSITORY}/releases/download/latest-build/nexis-mesh-ios.json |"
             echo
             echo "The desktop builds are unsigned: on Windows choose *More info → Run anyway*; on macOS right-click the app → *Open* the first time."
             echo "Once installed, the app offers later builds itself (Settings → App updates)."
@@ -737,12 +737,12 @@ jobs:
                   return None
               data = open(path, "rb").read()
               return {"name": name, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
-          apk = asset("meshcore-open-tak.apk")
+          apk = asset("nexis-mesh.apk")
           assets = {k: a for k, a in {
               "android": apk,
-              "windows": asset("meshcore-open-tak-windows-setup.exe"),
-              "macos": asset("meshcore-open-tak-macos.dmg"),
-              "linux": asset("meshcore-open-tak-linux-x86_64.AppImage"),
+              "windows": asset("nexis-mesh-windows-setup.exe"),
+              "macos": asset("nexis-mesh-macos.dmg"),
+              "linux": asset("nexis-mesh-linux-x86_64.AppImage"),
           }.items() if a}
           log = subprocess.run(["git", "log", "-8", "--no-merges", "--pretty=%s"],
                                capture_output=True, text=True).stdout.splitlines()
@@ -758,7 +758,7 @@ jobs:
               "assets": assets,
           }, open("dist/version.json", "w"), indent=2)
           # An AltStore/SideStore source, so sideloaded installs get updates.
-          ipa = asset("meshcore-open-tak-ios.ipa")
+          ipa = asset("nexis-mesh-ios.ipa")
           if ipa:
               repo = os.environ["GITHUB_REPOSITORY"]
               json.dump({"name": "MeshCore Open TAK", "identifier": f"io.github.{repo.replace('/', '.')}", "apps": [{
@@ -768,7 +768,7 @@ jobs:
                   "versions": [{"version": os.environ["VERSION"].removesuffix("-tak"), "buildVersion": os.environ["BUILD"],
                                 "date": datetime.date.today().isoformat(), "size": ipa["size"],
                                 "downloadURL": f"https://github.com/{repo}/releases/download/latest-build/{ipa['name']}"}],
-              }]}, open("dist/meshcore-open-tak-ios.json", "w"), indent=2)
+              }]}, open("dist/nexis-mesh-ios.json", "w"), indent=2)
           PY
           cat dist/version.json
           # Move the tag to this commit, then create or update the release.
@@ -781,15 +781,15 @@ jobs:
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "refs/tags/v${version}.${build}" || \
             echo "::warning::couldn't push the release tag v${version}.${build}"
           if gh release view latest-build >/dev/null 2>&1; then
-            gh release edit latest-build --title "MeshCore Open TAK $version (build $build)" --notes-file notes.md --latest
+            gh release edit latest-build --title "NEXIS Mesh $version (build $build)" --notes-file notes.md --latest
           else
-            gh release create latest-build --title "MeshCore Open TAK $version (build $build)" --notes-file notes.md --latest
+            gh release create latest-build --title "NEXIS Mesh $version (build $build)" --notes-file notes.md --latest
           fi
           # Desktop files of an older build that failed this time are removed, so
           # nothing on the release is older than its title says.
-          for old in meshcore-open-tak-windows-setup.exe meshcore-open-tak-windows-x64.zip \
-                     meshcore-open-tak-macos.dmg meshcore-open-tak-linux-x86_64.AppImage \
-                     meshcore-open-tak-linux-x86_64.tar.gz meshcore-open-tak-ios.ipa meshcore-open-tak-ios.json; do
+          for old in nexis-mesh-windows-setup.exe nexis-mesh-windows-x64.zip \
+                     nexis-mesh-macos.dmg nexis-mesh-linux-x86_64.AppImage \
+                     nexis-mesh-linux-x86_64.tar.gz nexis-mesh-ios.ipa nexis-mesh-ios.json; do
             [ -f "dist/$old" ] || gh release delete-asset latest-build "$old" -y 2>/dev/null || true
           done
           # version.json goes first and comes back last: the app's update check
@@ -812,7 +812,7 @@ jobs:
           set -e
           if ! gh release view previous-builds >/dev/null 2>&1; then
             gh release create previous-builds --target "$GITHUB_SHA" --prerelease --latest=false \
-              --title "MeshCore Open TAK: previous builds" \
+              --title "NEXIS Mesh: previous builds" \
               --notes "The last few builds, for the app's Settings → App updates → Install an earlier version. The current build is on the latest-build release."
           fi
           mkdir -p archive
@@ -822,7 +822,7 @@ jobs:
           cur = json.load(open("dist/version.json"))
           b = cur["build"]
           def numbered(name):
-              stem = "meshcore-open-tak"
+              stem = "nexis-mesh"
               return name.replace(stem, f"{stem}-{b}", 1) if name.startswith(stem) else None
           assets = {}
           for platform, a in cur.get("assets", {}).items():
@@ -850,7 +850,7 @@ jobs:
           PY
           # builds.json goes first and comes back last, as with version.json.
           gh release delete-asset previous-builds builds.json -y 2>/dev/null || true
-          for f in archive/meshcore-open-tak-*; do
+          for f in archive/nexis-mesh-*; do
             gh release upload previous-builds "$f" --clobber
           done
           while read -r old; do

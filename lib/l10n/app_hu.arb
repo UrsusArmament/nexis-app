@@ -1,6 +1,6 @@
 {
   "@@locale": "hu",
-  "appTitle": "MeshCore Open TAK",
+  "appTitle": "NEXIS Mesh",
   "nav_contacts": "Kapcsolatok",
   "nav_channels": "Csatornák",
   "nav_map": "Térkép",
@@ -48,7 +48,7 @@
       }
     }
   },
-  "scanner_title": "MeshCore Open TAK",
+  "scanner_title": "NEXIS Mesh",
   "connectionChoiceUsbLabel": "USB",
   "connectionChoiceBluetoothLabel": "Bluetooth",
   "connectionChoiceTcpLabel": "TCP",
@@ -190,7 +190,7 @@
   "settings_appDebugLog": "Alkalmazás hibakeresési naplója",
   "settings_appDebugLogSubtitle": "Alkalmazás hibakeresési üzenetei",
   "settings_about": "Körülbelül",
-  "settings_aboutVersion": "MeshCore Open v{version}",
+  "settings_aboutVersion": "NEXIS Mesh v{version}",
   "@settings_aboutVersion": {
     "placeholders": {
       "version": {
@@ -198,7 +198,7 @@
       }
     }
   },
-  "settings_aboutLegalese": "2026 MeshCore nyílt forráskódú projekt",
+  "settings_aboutLegalese": "© 2026 Ursus Works. Based on MeshCore Open, © 2025 zjs81 (MIT).",
   "settings_aboutDescription": "Nyílt forráskódú Flutter kliens MeshCore LoRa mesh hálózati eszközökhöz.",
   "settings_aboutOpenMeteoAttribution": "LOS magassági adatok: Open-Meteo (CC BY 4.0)",
   "settings_infoName": "Név",
@@ -3143,7 +3143,7 @@
     }
   },
   "appSettings_batteryOptimization": "Háttérben futó tevékenység",
-  "appSettings_batteryOptimizationSubtitle": "Állítsa be a MeshCore Open alkalmazást az akkumulátorbeállításokban a „Ne optimalizálja” értékre, hogy az üzenetek a háttérben is érkezzenek",
+  "appSettings_batteryOptimizationSubtitle": "Állítsa be a NEXIS Mesh alkalmazást az akkumulátorbeállításokban a „Ne optimalizálja” értékre, hogy az üzenetek a háttérben is érkezzenek",
   "contacts_storageFull": "A csomópont névjegytárhelye megtelt. Új csomópontokat nem lehet hozzáadni, amíg nem távolít el névjegyeket.",
   "contacts_removeFromContacts": "Eltávolítás a névjegyek közül",
   "contacts_removeFromContactsConfirm": "{contactName} átkerül a Felfedezett kapcsolatok közé. A csevegési előzmények törlődnek.",
@@ -3206,11 +3206,11 @@
   "notification_replyHint": "Üzenet",
   "notification_you": "Ön",
   "notification_replyFailedTitle": "A válasz nem lett elküldve",
-  "notification_replyNotConnected": "Nincs csatlakozás rádióhoz. Csatlakozzon újra a MeshCore Open alkalmazásban, és küldje el a választ újra.",
-  "notification_replyTooLong": "A válasz túl hosszú ahhoz, hogy értesítésből küldhető legyen. Küldje el helyette a MeshCore Open alkalmazásból.",
+  "notification_replyNotConnected": "Nincs csatlakozás rádióhoz. Csatlakozzon újra a NEXIS Mesh alkalmazásban, és küldje el a választ újra.",
+  "notification_replyTooLong": "A válasz túl hosszú ahhoz, hogy értesítésből küldhető legyen. Küldje el helyette a NEXIS Mesh alkalmazásból.",
   "notification_replyUnavailable": "Ez a beszélgetés már nincs a csatlakoztatott rádión.",
-  "notification_replySendFailed": "Előfordulhat, hogy a válasz nem ment el. Ellenőrizze a MeshCore Open alkalmazásban, és próbálja újra.",
-  "notification_replyAppNotRunning": "A MeshCore Open nem fut. Nyissa meg, és küldje el a választ újra.",
+  "notification_replySendFailed": "Előfordulhat, hogy a válasz nem ment el. Ellenőrizze a NEXIS Mesh alkalmazásban, és próbálja újra.",
+  "notification_replyAppNotRunning": "A NEXIS Mesh nem fut. Nyissa meg, és küldje el a választ újra.",
   "snrIndicator_nearByRepeatersDescription": "Azok az átjátszók, amelyeket a rádió közvetlenül hallott, a legutóbb hallottak elöl.",
   "snrIndicator_unknownRepeater": "Ismeretlen átjátszó",
   "snrIndicator_unknownRepeaterHint": "Ez az átjátszó még nincs a névjegyeid között. A neve, helye és beállításai akkor jelennek meg, amikor a rádiód megkapja a hirdetését.",
@@ -3441,7 +3441,7 @@
   "networkMap_uploadExplanation": "Ha ez be van kapcsolva és a rádió csatlakozik, az alkalmazás rövid összefoglalót küld a rádió által hallott csomagokról a MeshCore Open hálózati térképére, hogy mindenki lássa, milyen repeaterek léteznek és hogyan kapcsolódnak egymáshoz. Elküldi az egyes csomagok típusát, útvonalát, ugrásszámát, jelerősségét és méretét, valamint a repeaterek nevét és hozzávetőleges helyét a saját advertjeikből. Soha nem küld üzenetszöveget, azt, hogy ki kivel beszélget, csatornaneveket, a kapcsolataidat vagy a pontos helyzetedet: a helyek kb. 2 km-re kerekítettek, az alkalmazásod pedig naponta új véletlenszerű azonosítót kap.",
   "networkMap_whatWeCollect": "Mit gyűjtünk",
   "networkMap_promptTitle": "Segítesz a hálózati térkép építésében?",
-  "networkMap_promptBody": "A MeshCore Open megoszthatja, amit a rádiód hall, a nyilvános hálózati térképpel a map.meshcoreopen.org oldalon, hogy mindenki lássa, milyen repeaterek léteznek és hogyan kapcsolódnak egymáshoz.\n\nSoha nem küld üzenetszöveget, azt, hogy ki kivel beszélget, csatornaneveket, a kapcsolataidat vagy a pontos helyzetedet. A helyek kb. 2 km-re kerekítettek.",
+  "networkMap_promptBody": "A NEXIS Mesh megoszthatja, amit a rádiód hall, a nyilvános hálózati térképpel a map.meshcoreopen.org oldalon, hogy mindenki lássa, milyen repeaterek léteznek és hogyan kapcsolódnak egymáshoz.\n\nSoha nem küld üzenetszöveget, azt, hogy ki kivel beszélget, csatornaneveket, a kapcsolataidat vagy a pontos helyzetedet. A helyek kb. 2 km-re kerekítettek.",
   "networkMap_promptSettingsHint": "Ezt bármikor módosíthatod: Beállítások → Alkalmazásbeállítások → Hálózati térkép.",
   "networkMap_promptAccept": "Megosztás",
   "networkMap_promptDecline": "Köszönöm, nem",

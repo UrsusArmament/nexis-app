@@ -91,6 +91,16 @@ const int teamMsgCasevac = 0x43; // 'C' (CASEVAC / MEDEVAC 9-line)
 const int teamMaxPayload = 163;
 
 const int teamMaxCallsignBytes = 20;
+
+/// NEXIS: how long a callsign typed on this device may be. The wire field
+/// stays [teamMaxCallsignBytes], so others' longer names still arrive whole.
+const int nexisMaxCallsignLength = 10;
+
+/// [value] trimmed and cut to [nexisMaxCallsignLength] characters.
+String nexisCallsign(String value) {
+  final runes = value.trim().runes.take(nexisMaxCallsignLength);
+  return String.fromCharCodes(runes).trimRight();
+}
 const int teamMaxLabelBytes = 32;
 const int teamMaxNoteBytes = 60;
 const int teamMaxAlertNoteBytes = 80;
@@ -533,7 +543,7 @@ class TeamPosition {
 
 /// Alert types, after ATAK's emergency menu.
 enum TeamAlertType {
-  sos('SOS / 911'),
+  sos('SOS'),
   inContact('In contact'),
   ringTheBell('Ring the bell'),
   geofence('Geofence breached'),

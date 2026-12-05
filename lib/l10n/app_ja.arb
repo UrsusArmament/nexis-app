@@ -1,6 +1,6 @@
 {
   "@@locale": "ja",
-  "appTitle": "MeshCore Open TAK",
+  "appTitle": "NEXIS Mesh",
   "nav_contacts": "連絡先",
   "nav_channels": "チャンネル",
   "nav_map": "地図",
@@ -54,7 +54,7 @@
       }
     }
   },
-  "scanner_title": "MeshCore Open TAK",
+  "scanner_title": "NEXIS Mesh",
   "connectionChoiceUsbLabel": "USB",
   "connectionChoiceBluetoothLabel": "Bluetooth",
   "connectionChoiceTcpLabel": "TCP",
@@ -196,7 +196,7 @@
   "settings_appDebugLog": "アプリのデバッグログ",
   "settings_appDebugLogSubtitle": "アプリケーションのデバッグメッセージ",
   "settings_about": "概要",
-  "settings_aboutVersion": "MeshCore Open v{version}",
+  "settings_aboutVersion": "NEXIS Mesh v{version}",
   "@settings_aboutVersion": {
     "placeholders": {
       "version": {
@@ -204,7 +204,7 @@
       }
     }
   },
-  "settings_aboutLegalese": "2026 MeshCore オープンソースプロジェクト",
+  "settings_aboutLegalese": "© 2026 Ursus Works. Based on MeshCore Open, © 2025 zjs81 (MIT).",
   "settings_aboutDescription": "MeshCore LoRa メッシュネットワークデバイス向けのオープンソース Flutter クライアント。",
   "settings_aboutOpenMeteoAttribution": "LOS 標高データ：Open-Meteo (CC BY 4.0)",
   "settings_infoName": "名前",
@@ -3128,7 +3128,7 @@
     }
   },
   "appSettings_batteryOptimization": "バックグラウンド動作",
-  "appSettings_batteryOptimizationSubtitle": "バッテリー設定で MeshCore Open を「最適化しない」に設定すると、バックグラウンドでもメッセージを受信し続けられます",
+  "appSettings_batteryOptimizationSubtitle": "バッテリー設定で NEXIS Mesh を「最適化しない」に設定すると、バックグラウンドでもメッセージを受信し続けられます",
   "contacts_storageFull": "ノードの連絡先ストレージが満杯です。連絡先を削除するまで、新しいノードを追加できません。",
   "contacts_removeFromContacts": "連絡先から削除",
   "contacts_removeFromContactsConfirm": "{contactName} は発見された連絡先に移動します。チャット履歴は削除されます。",
@@ -3189,11 +3189,11 @@
   "notification_replyHint": "メッセージ",
   "notification_you": "自分",
   "notification_replyFailedTitle": "返信を送信できませんでした",
-  "notification_replyNotConnected": "ラジオに接続されていません。MeshCore Open で再接続してから、もう一度返信を送信してください。",
-  "notification_replyTooLong": "返信が長すぎて通知から送信できません。MeshCore Open から送信してください。",
+  "notification_replyNotConnected": "ラジオに接続されていません。NEXIS Mesh で再接続してから、もう一度返信を送信してください。",
+  "notification_replyTooLong": "返信が長すぎて通知から送信できません。NEXIS Mesh から送信してください。",
   "notification_replyUnavailable": "この会話は接続中のラジオにありません。",
-  "notification_replySendFailed": "返信が送信されていない可能性があります。MeshCore Open で確認してから再試行してください。",
-  "notification_replyAppNotRunning": "MeshCore Open が起動していません。起動してから、もう一度返信を送信してください。",
+  "notification_replySendFailed": "返信が送信されていない可能性があります。NEXIS Mesh で確認してから再試行してください。",
+  "notification_replyAppNotRunning": "NEXIS Mesh が起動していません。起動してから、もう一度返信を送信してください。",
   "snrIndicator_nearByRepeatersDescription": "ラジオが直接受信したリピータ（最近受信した順）",
   "radioStats_sectionSignal": "信号",
   "radioStats_sectionAirtime": "放送時間",
@@ -3414,7 +3414,7 @@
   "networkMap_uploadExplanation": "オンにしてラジオが接続されている間、ラジオが受信したパケットの概要をアプリが MeshCore Open のネットワークマップに送信します。これにより、どんなリピータがあり、どうつながっているかを誰でも見られます。送信するのは、各パケットの種類、経路、ホップ数、信号強度、サイズと、リピータ自身のアドバートに含まれる名前とおおよその位置です。メッセージの本文、誰が誰と話しているか、チャンネル名、連絡先、正確な位置は送信しません。位置は約2km単位に丸められ、アプリのIDは毎日ランダムに新しくなります。",
   "networkMap_whatWeCollect": "収集する情報",
   "networkMap_promptTitle": "ネットワークマップの作成にご協力いただけますか?",
-  "networkMap_promptBody": "MeshCore Open は、ラジオが受信した情報を map.meshcoreopen.org の公開ネットワークマップと共有できます。これにより、どんなリピータがあり、どうつながっているかを誰でも見られます。\n\nメッセージの本文、誰が誰と話しているか、チャンネル名、連絡先、正確な位置は送信しません。位置は約2km単位に丸められます。",
+  "networkMap_promptBody": "NEXIS Mesh は、ラジオが受信した情報を map.meshcoreopen.org の公開ネットワークマップと共有できます。これにより、どんなリピータがあり、どうつながっているかを誰でも見られます。\n\nメッセージの本文、誰が誰と話しているか、チャンネル名、連絡先、正確な位置は送信しません。位置は約2km単位に丸められます。",
   "networkMap_promptSettingsHint": "この設定はいつでも「設定」→「アプリ設定」→「ネットワークマップ」で変更できます。",
   "networkMap_promptAccept": "共有する",
   "networkMap_promptDecline": "いいえ、結構です",

@@ -21,10 +21,10 @@ abstract final class MainTab {
   /// Direct conversations with people, unread ones first (DmsScreen).
   static const dms = 0;
   static const contacts = 1;
-  static const nodes = 2;
-  static const channels = 3;
-  static const map = 4;
-  static const tactical = 5;
+  static const map = 2;
+  static const tactical = 3;
+  static const nodes = 4;
+  static const channels = 5;
 }
 
 /// Switches to main tab [index] from tab [current]: replaces this screen with

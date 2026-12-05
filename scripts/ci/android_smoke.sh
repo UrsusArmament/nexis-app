@@ -9,7 +9,7 @@
 set -uo pipefail
 
 APK="${1:?usage: android_smoke.sh app.apk}"
-PKG="com.jadeonmesh.meshcore_open_vox"
+PKG="com.ursusworks.nexismesh"
 ACT="com.meshcore.meshcore_open.MainActivity"
 TIMEOUT="${SMOKE_TIMEOUT:-180}"
 FATAL='NoSuchMethodError|NoSuchFieldError|ClassNotFoundException|NoClassDefFoundError|UnsatisfiedLinkError|MissingPluginException|FATAL EXCEPTION|JNI DETECTED ERROR|Fatal signal'

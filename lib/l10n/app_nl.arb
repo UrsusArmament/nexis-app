@@ -8,7 +8,7 @@
     }
   },
   "@@locale": "nl",
-  "appTitle": "MeshCore Open TAK",
+  "appTitle": "NEXIS Mesh",
   "nav_contacts": "Contacten",
   "nav_channels": "Kanalen",
   "nav_map": "Kaart",
@@ -54,7 +54,7 @@
       }
     }
   },
-  "scanner_title": "MeshCore Open TAK",
+  "scanner_title": "NEXIS Mesh",
   "scanner_scanning": "Scannen naar apparaten...",
   "scanner_connecting": "Verbinden...",
   "scanner_disconnecting": "Verbinding verbreken...",
@@ -127,7 +127,7 @@
   "settings_appDebugLog": "Debuglog van de app",
   "settings_appDebugLogSubtitle": "Toepassingsdebugberichten",
   "settings_about": "Over",
-  "settings_aboutVersion": "MeshCore Open versie {version}",
+  "settings_aboutVersion": "NEXIS Mesh versie {version}",
   "@settings_aboutVersion": {
     "placeholders": {
       "version": {
@@ -135,7 +135,7 @@
       }
     }
   },
-  "settings_aboutLegalese": "2026 MeshCore open-sourceproject",
+  "settings_aboutLegalese": "© 2026 Ursus Works. Based on MeshCore Open, © 2025 zjs81 (MIT).",
   "settings_aboutDescription": "Een open-source Flutter client voor MeshCore LoRa mesh netwerkapparaten.",
   "settings_infoName": "Naam",
   "settings_infoId": "ID",
@@ -196,7 +196,7 @@
   "appSettings_messageNotifications": "Berichtnotificaties",
   "appSettings_messageNotificationsSubtitle": "Toon notificatie bij het ontvangen van nieuwe berichten",
   "appSettings_batteryOptimization": "Achtergrondactiviteit",
-  "appSettings_batteryOptimizationSubtitle": "Zet MeshCore Open op \"Niet optimaliseren\" in de batterij-instellingen zodat berichten op de achtergrond blijven binnenkomen",
+  "appSettings_batteryOptimizationSubtitle": "Zet NEXIS Mesh op \"Niet optimaliseren\" in de batterij-instellingen zodat berichten op de achtergrond blijven binnenkomen",
   "appSettings_channelMessageNotifications": "Kanaalberichtnotificaties",
   "appSettings_channelMessageNotificationsSubtitle": "Toon notificatie bij het ontvangen van kanaalberichten",
   "appSettings_advertisementNotifications": "Advert-notificaties",
@@ -3105,11 +3105,11 @@
   "notification_replyHint": "Bericht",
   "notification_you": "Jij",
   "notification_replyFailedTitle": "Antwoord niet verzonden",
-  "notification_replyNotConnected": "Niet verbonden met een radio. Maak opnieuw verbinding in MeshCore Open en verzend je antwoord opnieuw.",
-  "notification_replyTooLong": "Je antwoord is te lang om vanuit een melding te verzenden. Verzend het vanuit MeshCore Open.",
+  "notification_replyNotConnected": "Niet verbonden met een radio. Maak opnieuw verbinding in NEXIS Mesh en verzend je antwoord opnieuw.",
+  "notification_replyTooLong": "Je antwoord is te lang om vanuit een melding te verzenden. Verzend het vanuit NEXIS Mesh.",
   "notification_replyUnavailable": "Dit gesprek staat niet meer op de verbonden radio.",
-  "notification_replySendFailed": "Je antwoord is mogelijk niet verzonden. Controleer dit in MeshCore Open en probeer het opnieuw.",
-  "notification_replyAppNotRunning": "MeshCore Open is niet actief. Open de app en verzend je antwoord opnieuw.",
+  "notification_replySendFailed": "Je antwoord is mogelijk niet verzonden. Controleer dit in NEXIS Mesh en probeer het opnieuw.",
+  "notification_replyAppNotRunning": "NEXIS Mesh is niet actief. Open de app en verzend je antwoord opnieuw.",
   "reviewMode_dialogTitle": "Beoordelingsmodus starten?",
   "reviewMode_dialogBody": "De beoordelingsmodus maakt verbinding met een gesimuleerde radio met voorbeeldcontacten, kanalen en berichten. Een echte radio is niet nodig.",
   "reviewMode_confirm": "Starten",
@@ -3303,7 +3303,7 @@
   "networkMap_uploadExplanation": "Als dit aan staat en je radio verbonden is, stuurt de app een korte samenvatting van de pakketten die je radio hoort naar de MeshCore Open-netwerkkaart, zodat iedereen kan zien welke repeaters er zijn en hoe ze met elkaar verbonden zijn. Per pakket wordt het type, de route, het aantal hops, de signaalsterkte en de grootte verstuurd, plus repeaternamen en globale locaties uit hun eigen adverts. Er worden nooit berichttekst, wie met wie praat, kanaalnamen, je contacten of je exacte positie verstuurd: locaties worden afgerond op ongeveer 2 km en je app krijgt elke dag een nieuw willekeurig ID.",
   "networkMap_whatWeCollect": "Wat we verzamelen",
   "networkMap_promptTitle": "Helpen de netwerkkaart te bouwen?",
-  "networkMap_promptBody": "MeshCore Open kan delen wat je radio hoort met de openbare netwerkkaart op map.meshcoreopen.org, zodat iedereen kan zien welke repeaters er zijn en hoe ze met elkaar verbonden zijn.\n\nEr worden nooit berichttekst, wie met wie praat, kanaalnamen, je contacten of je exacte positie verstuurd. Locaties worden afgerond op ongeveer 2 km.",
+  "networkMap_promptBody": "NEXIS Mesh kan delen wat je radio hoort met de openbare netwerkkaart op map.meshcoreopen.org, zodat iedereen kan zien welke repeaters er zijn en hoe ze met elkaar verbonden zijn.\n\nEr worden nooit berichttekst, wie met wie praat, kanaalnamen, je contacten of je exacte positie verstuurd. Locaties worden afgerond op ongeveer 2 km.",
   "networkMap_promptSettingsHint": "Je kunt dit op elk moment wijzigen via Instellingen → App Instellingen → Netwerkkaart.",
   "networkMap_promptAccept": "Delen",
   "networkMap_promptDecline": "Nee, bedankt",

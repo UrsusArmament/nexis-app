@@ -31,7 +31,7 @@ android {
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         // VOX uses its own id so it installs alongside upstream MeshCore Open.
-        applicationId = "com.jadeonmesh.meshcore_open_vox"
+        applicationId = "com.ursusworks.nexismesh"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

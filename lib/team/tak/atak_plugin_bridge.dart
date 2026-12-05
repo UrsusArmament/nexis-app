@@ -116,7 +116,7 @@ class AtakPluginBridge {
       'connected': _connector.isConnected && key != null,
       'detail': _connector.isConnected
           ? (_team.teamChannel == null ? 'No team channel in the app' : '')
-          : 'MeshCore Open TAK is not connected to a radio',
+          : 'NEXIS Mesh is not connected to a radio',
       'selfKey': key,
       'selfName': _connector.selfName ?? '',
       'sf': _connector.currentSf ?? 0,
@@ -215,7 +215,7 @@ class AtakPluginBridge {
     if (!_enabled) {
       return {
         'ok': false,
-        'msg': 'The ATAK bridge is off in MeshCore Open TAK',
+        'msg': 'The ATAK bridge is off in NEXIS Mesh',
       };
     }
     try {

@@ -8,7 +8,7 @@
     }
   },
   "@@locale": "es",
-  "appTitle": "MeshCore Open TAK",
+  "appTitle": "NEXIS Mesh",
   "nav_contacts": "Contactos",
   "nav_channels": "Canales",
   "nav_map": "Mapa",
@@ -54,7 +54,7 @@
       }
     }
   },
-  "scanner_title": "MeshCore Open TAK",
+  "scanner_title": "NEXIS Mesh",
   "scanner_scanning": "Escaneando dispositivos...",
   "scanner_connecting": "Conectando...",
   "scanner_disconnecting": "Desconectando...",
@@ -127,7 +127,7 @@
   "settings_appDebugLog": "Registro de Depuración de la App",
   "settings_appDebugLogSubtitle": "Mensajes de depuración de la aplicación",
   "settings_about": "Acerca de",
-  "settings_aboutVersion": "MeshCore Open v{version}",
+  "settings_aboutVersion": "NEXIS Mesh v{version}",
   "@settings_aboutVersion": {
     "placeholders": {
       "version": {
@@ -135,7 +135,7 @@
       }
     }
   },
-  "settings_aboutLegalese": "Proyecto MeshCore Open Source 2026",
+  "settings_aboutLegalese": "© 2026 Ursus Works. Based on MeshCore Open, © 2025 zjs81 (MIT).",
   "settings_aboutDescription": "Un cliente Flutter de código abierto para dispositivos MeshCore de malla LoRa.",
   "settings_infoName": "Nombre",
   "settings_infoId": "ID",
@@ -3128,7 +3128,7 @@
     }
   },
   "appSettings_batteryOptimization": "Actividad en segundo plano",
-  "appSettings_batteryOptimizationSubtitle": "Establece MeshCore Open en \"No optimizar\" en los ajustes de batería para que los mensajes sigan llegando en segundo plano",
+  "appSettings_batteryOptimizationSubtitle": "Establece NEXIS Mesh en \"No optimizar\" en los ajustes de batería para que los mensajes sigan llegando en segundo plano",
   "contacts_storageFull": "El almacenamiento de contactos del nodo está lleno. No se pueden añadir nodos nuevos hasta que se eliminen contactos.",
   "contacts_removeFromContacts": "Quitar de contactos",
   "contacts_removeFromContactsConfirm": "{contactName} pasará a Contactos descubiertos. Se eliminará el historial del chat.",
@@ -3189,11 +3189,11 @@
   "notification_replyHint": "Mensaje",
   "notification_you": "Tú",
   "notification_replyFailedTitle": "Respuesta no enviada",
-  "notification_replyNotConnected": "Sin conexión con una radio. Vuelve a conectarte en MeshCore Open y envía tu respuesta de nuevo.",
-  "notification_replyTooLong": "Tu respuesta es demasiado larga para enviarla desde una notificación. Envíala desde MeshCore Open.",
+  "notification_replyNotConnected": "Sin conexión con una radio. Vuelve a conectarte en NEXIS Mesh y envía tu respuesta de nuevo.",
+  "notification_replyTooLong": "Tu respuesta es demasiado larga para enviarla desde una notificación. Envíala desde NEXIS Mesh.",
   "notification_replyUnavailable": "Esta conversación ya no está en la radio conectada.",
-  "notification_replySendFailed": "Puede que tu respuesta no se haya enviado. Compruébalo en MeshCore Open e inténtalo de nuevo.",
-  "notification_replyAppNotRunning": "MeshCore Open no está en ejecución. Ábrelo y envía tu respuesta de nuevo.",
+  "notification_replySendFailed": "Puede que tu respuesta no se haya enviado. Compruébalo en NEXIS Mesh e inténtalo de nuevo.",
+  "notification_replyAppNotRunning": "NEXIS Mesh no está en ejecución. Ábrelo y envía tu respuesta de nuevo.",
   "snrIndicator_nearByRepeatersDescription": "Repetidores que tu radio ha oído directamente, del más reciente al más antiguo.",
   "radioStats_sectionSignal": "Señal",
   "radioStats_sectionAirtime": "Tiempo de emisión",
@@ -3414,7 +3414,7 @@
   "networkMap_uploadExplanation": "Cuando esto está activado y tu radio está conectada, la app envía un breve resumen de los paquetes que escucha tu radio al mapa de la red de MeshCore Open, para que todos puedan ver qué repetidores existen y cómo se conectan. Envía el tipo, la ruta, los saltos, la intensidad de señal y el tamaño de cada paquete, además de los nombres y ubicaciones aproximadas de los repetidores a partir de sus propios adverts. Nunca envía el texto de los mensajes, quién habla con quién, nombres de canales, tus contactos ni tu posición exacta: las ubicaciones se redondean a unos 2 km y tu app recibe un ID aleatorio nuevo cada día.",
   "networkMap_whatWeCollect": "Qué recopilamos",
   "networkMap_promptTitle": "¿Ayudar a construir el mapa de la red?",
-  "networkMap_promptBody": "MeshCore Open puede compartir lo que escucha tu radio con el mapa público de la red en map.meshcoreopen.org, para que todos puedan ver qué repetidores existen y cómo se conectan.\n\nNunca envía el texto de los mensajes, quién habla con quién, nombres de canales, tus contactos ni tu posición exacta. Las ubicaciones se redondean a unos 2 km.",
+  "networkMap_promptBody": "NEXIS Mesh puede compartir lo que escucha tu radio con el mapa público de la red en map.meshcoreopen.org, para que todos puedan ver qué repetidores existen y cómo se conectan.\n\nNunca envía el texto de los mensajes, quién habla con quién, nombres de canales, tus contactos ni tu posición exacta. Las ubicaciones se redondean a unos 2 km.",
   "networkMap_promptSettingsHint": "Puedes cambiarlo cuando quieras en Configuración → Configuración de la App → Mapa de la red.",
   "networkMap_promptAccept": "Compartir",
   "networkMap_promptDecline": "No, gracias",

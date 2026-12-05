@@ -24,9 +24,9 @@ String buildTeamGpx({
 }) {
   final gpx = Gpx()
     ..version = '1.1'
-    ..creator = 'MeshCore Open TAK'
+    ..creator = 'NEXIS Mesh'
     ..metadata = Metadata(
-      name: 'MeshCore Open TAK export',
+      name: 'NEXIS Mesh export',
       time: (now ?? DateTime.now()).toUtc(),
     );
 
@@ -159,7 +159,7 @@ Future<bool> shareTeamGpx(TeamService team) async {
   await SharePlus.instance.share(
     ShareParams(
       files: [XFile(file.path, mimeType: 'application/gpx+xml')],
-      subject: 'MeshCore Open TAK export',
+      subject: 'NEXIS Mesh export',
     ),
   );
   return true;

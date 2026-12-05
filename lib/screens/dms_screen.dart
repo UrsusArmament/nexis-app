@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../nexis/brand.dart';
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
 import '../l10n/app_localizations.dart';
@@ -196,7 +197,13 @@ class _DmsScreenState extends State<DmsScreen> {
                   ),
                   onChanged: (_) => setState(() {}),
                 )
-              : AppBarTitle(l10n.dms_title),
+              : AppBarTitle(l10n.dms_title, centered: true),
+          leading: widget.hideBackButton && !_searching
+              ? const NexisBrand()
+              : null,
+          leadingWidth: widget.hideBackButton && !_searching
+              ? NexisBrand.widthFor(context)
+              : null,
           centerTitle: !_searching,
           automaticallyImplyLeading: !widget.hideBackButton,
           bottom: const SyncProgressAppBarBottom(),

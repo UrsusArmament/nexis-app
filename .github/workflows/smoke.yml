@@ -7,7 +7,7 @@ name: Android smoke test
 # settings read). build.yml publishes only when this passes.
 #
 # Called from build.yml with the APK it just built (artifact
-# meshcore-open-tak-apk), or from deps-update.yml with build: true for a branch.
+# nexis-mesh-apk), or from deps-update.yml with build: true for a branch.
 
 on:
   workflow_call:
@@ -40,7 +40,7 @@ jobs:
       - if: ${{ !inputs.build }}
         uses: actions/download-artifact@v4
         with:
-          name: meshcore-open-tak-apk
+          name: nexis-mesh-apk
           path: apk
       - if: ${{ inputs.build }}
         uses: actions/setup-java@v4

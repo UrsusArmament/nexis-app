@@ -210,7 +210,7 @@ class RoadRouter {
             Uri.parse('$server/route'),
             headers: const {
               'Content-Type': 'application/json',
-              'User-Agent': 'MeshCoreOpenTAK',
+              'User-Agent': 'NEXISMesh',
             },
             body: body,
           )

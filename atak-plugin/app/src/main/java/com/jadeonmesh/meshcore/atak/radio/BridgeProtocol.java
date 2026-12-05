@@ -18,7 +18,7 @@ public final class BridgeProtocol {
 
     public static final int VERSION = 1;
     public static final String ACTION = "com.jadeonmesh.meshcore.TAK_BRIDGE";
-    public static final String DEFAULT_PACKAGE = "com.jadeonmesh.meshcore_open_vox";
+    public static final String DEFAULT_PACKAGE = "com.ursusworks.nexismesh";
     public static final int CHUNK = 64 * 1024;
 
     // Plugin -> app

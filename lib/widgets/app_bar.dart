@@ -20,6 +20,9 @@ class AppBarTitle extends StatelessWidget {
 
   /// NEXIS: lead the title with the team callsign, in bold.
   final bool showCallsign;
+
+  /// NEXIS: centre the title, as on the main tabs.
+  final bool centered;
   const AppBarTitle(
     this.title, {
     this.leading,
@@ -28,8 +31,13 @@ class AppBarTitle extends StatelessWidget {
     this.showBatteryIndicator = true,
     this.subtitle = true,
     this.showCallsign = false,
+    this.centered = false,
     super.key,
   });
+
+  /// A callsign must stay readable beside the brand: shrink, don't cut.
+  Widget _fit(Widget text) =>
+      showCallsign ? FittedBox(fit: BoxFit.scaleDown, child: text) : text;
 
   @override
   Widget build(BuildContext context) {
@@ -71,10 +79,13 @@ class AppBarTitle extends StatelessWidget {
             leading ?? const SizedBox.shrink(),
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: centered
+                    ? CrossAxisAlignment.center
+                    : CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text.rich(
+                  _fit(
+                    Text.rich(
                     TextSpan(
                       children: [
                         if (callsign.isNotEmpty) ...[
@@ -89,6 +100,7 @@ class AppBarTitle extends StatelessWidget {
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                   if (subtitleText != null)
                     Text(

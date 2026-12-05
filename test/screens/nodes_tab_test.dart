@@ -16,10 +16,10 @@ void main() {
       [
         MainTab.dms,
         MainTab.contacts,
-        MainTab.nodes,
-        MainTab.channels,
         MainTab.map,
         MainTab.tactical,
+        MainTab.nodes,
+        MainTab.channels,
       ],
       [0, 1, 2, 3, 4, 5],
     );
