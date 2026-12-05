@@ -134,6 +134,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   static const _kColor = 'team_color';
   static const _kShare = 'team_share_position';
   static const _kStatus = 'team_status';
+  static const _kRadioGpsOnly = 'nexis_radio_gps_only';
   static const _kMarkers = 'team_markers_v1';
   static const _kCoordFormat = 'team_coord_format';
   static const _kRecordTrack = 'team_record_track';
@@ -149,6 +150,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   int _roleId = 0;
   TeamColor _color = TeamColor.cyan;
   bool _sharePosition = true;
+  bool _radioGpsOnly = false;
   TeamStatus _status = TeamStatus.none;
 
   bool get enabled => _enabled;
@@ -159,6 +161,10 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   int get roleId => _roleId;
   TeamColor get color => _color;
   bool get sharePosition => _sharePosition;
+
+  /// NEXIS: your position comes only from the radio's GPS, never the phone's
+  /// (or ATAK's on this phone).
+  bool get radioGpsOnly => _radioGpsOnly;
   TeamStatus get status => _status;
 
   /// The team channel: the slot it was picked in, while that slot still holds
@@ -258,6 +264,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
       }
       _color = TeamColor.fromIndex(p.getInt(_kColor) ?? 0);
       _sharePosition = p.getBool(_kShare) ?? true;
+      _radioGpsOnly = p.getBool(_kRadioGpsOnly) ?? false;
       _status = TeamStatus.fromIndex(p.getInt(_kStatus) ?? 0);
       _coordFormat = CoordFormat.fromIndex(p.getInt(_kCoordFormat) ?? 0);
       _recordTrack = p.getBool(_kRecordTrack) ?? true;
@@ -308,6 +315,22 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   static bool isSetUp(SharedPreferences p) =>
       p.getInt(_kChannelIdx) != null &&
       (p.getString(_kCallsign) ?? '').isNotEmpty;
+
+  Future<void> setRadioGpsOnly(bool value) async {
+    _radioGpsOnly = value;
+    if (value) {
+      _phoneFix = null;
+      _gpsProblem = null;
+      // Turn the radio's GPS on if it has one that is off.
+      if (_connector.currentCustomVars?['gps'] == '0') {
+        unawaited(_connector.setCustomVar('gps:1'));
+      }
+    }
+    _forceBeacon = true;
+    notifyListeners();
+    await _save((p) => p.setBool(_kRadioGpsOnly, value));
+    _updateGps();
+  }
 
   Future<void> configure({
     bool? enabled,
@@ -412,7 +435,8 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   void _recordSelf() {
     if (!_enabled || !_recordTrack) return;
     final f = fix;
-    if (f == null || f.source != TeamFixSource.phone) return;
+    final wanted = _radioGpsOnly ? TeamFixSource.radio : TeamFixSource.phone;
+    if (f == null || f.source != wanted) return;
     if (f.accuracy > 50) return; // too rough to be worth keeping
     final last = _myTrack.isEmpty ? null : _myTrack.last;
     if (last != null &&
@@ -516,7 +540,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   String? get gpsProblem => _gpsProblem;
 
   void _updateGps() {
-    final want = _enabled && _sharePosition;
+    final want = _enabled && _sharePosition && !_radioGpsOnly;
     if (want && _gpsSub == null) {
       unawaited(_startGps());
     } else if (!want && _gpsSub != null) {
@@ -543,6 +567,8 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
         return;
       }
       _gpsProblem = null;
+      // The switch may have changed while permission was being asked.
+      if (_radioGpsOnly) return;
       final settings = defaultTargetPlatform == TargetPlatform.android
           ? AndroidSettings(
               accuracy: LocationAccuracy.high,
@@ -591,7 +617,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   /// This phone's best current position: phone GPS if fresh, else the
   /// radio's own position.
   TeamFix? get fix {
-    final a = _atakSelf;
+    final a = _radioGpsOnly ? null : _atakSelf;
     if (a != null &&
         DateTime.now().difference(_atakSelfAt!) < const Duration(minutes: 2)) {
       return TeamFix(
@@ -605,7 +631,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
         source: TeamFixSource.atak,
       );
     }
-    final p = _phoneFix;
+    final p = _radioGpsOnly ? null : _phoneFix;
     // A phone that isn't moving gets no new fixes (the 5 m distance filter),
     // so while its GPS stream is running its last fix is where it still is.
     // Without this a still phone had no position after 2 minutes and, with a

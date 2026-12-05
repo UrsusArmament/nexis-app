@@ -14,6 +14,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
+import '../nexis/team_key_dialog.dart';
 import '../screens/map_screen.dart';
 import '../theme/mesh_theme.dart' show MapPalette;
 import '../utils/route_transitions.dart';
@@ -155,7 +156,10 @@ class TeamScreen extends StatelessWidget {
               WatchTab(focusKey: watchFocusKey),
               const _PinsTab(),
               const _ReportsTab(),
-              const _SetupTab(),
+              Builder(
+                builder: (context) =>
+                    _SetupTab(onTeamReady: () => _openMap(context)),
+              ),
             ],
           ),
         ),
@@ -1653,7 +1657,8 @@ class _ReportsTabState extends State<_ReportsTab> {
 // ------------------------------------------------------------------- setup
 
 class _SetupTab extends StatefulWidget {
-  const _SetupTab();
+  final VoidCallback onTeamReady;
+  const _SetupTab({required this.onTeamReady});
   @override
   State<_SetupTab> createState() => _SetupTabState();
 }
@@ -1667,6 +1672,67 @@ class _SetupTabState extends State<_SetupTab> {
   void dispose() {
     _callsign.dispose();
     super.dispose();
+  }
+
+  void _say(String text) => ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(SnackBar(content: Text(text)));
+
+  /// NEXIS: the callsign comes first, then joining or creating a team.
+  Future<bool> _readyForTeam() async {
+    final team = context.read<TeamService>();
+    final callsign = _callsign.text.trim();
+    if (callsign.isEmpty) {
+      _say('Set your callsign first.');
+      return false;
+    }
+    if (callsign != team.callsignSetting) {
+      await team.configure(callsign: callsign);
+    }
+    if (!mounted) return false;
+    if (!context.read<MeshCoreConnector>().isConnected) {
+      _say('Connect your radio first.');
+      return false;
+    }
+    return true;
+  }
+
+  Future<void> _joinTeam() async {
+    if (!await _readyForTeam() || !mounted) return;
+    final scan = await showModalBottomSheet<bool>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheet) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.qr_code_scanner),
+              title: const Text('Scan QR code'),
+              onTap: () => Navigator.of(sheet).pop(true),
+            ),
+            ListTile(
+              leading: const Icon(Icons.key),
+              title: const Text('Enter team key'),
+              onTap: () => Navigator.of(sheet).pop(false),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (scan == null || !mounted) return;
+    final done = scan
+        ? await showTeamSetupJoin(context)
+        : await showTeamKeyDialog(context, create: false);
+    if (done && mounted) widget.onTeamReady();
+  }
+
+  Future<void> _createTeam() async {
+    if (!await _readyForTeam() || !mounted) return;
+    if (!await showTeamKeyDialog(context, create: true) || !mounted) return;
+    // The creator hands out the QR code or key before moving on.
+    await showTeamSetupShare(context);
+    if (mounted) widget.onTeamReady();
   }
 
   Widget _section(
@@ -1719,65 +1785,7 @@ class _SetupTabState extends State<_SetupTab> {
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
-        _section(context, 1, 'Team channel', done: current != null, [
-          if (channels.isEmpty)
-            const ListTile(
-              leading: Icon(Icons.info_outline),
-              title: Text('No private channels yet'),
-              subtitle: Text(
-                'Create one under Channels and share it with your team. Public '
-                'and # channels can\'t be used: positions would go to everyone.',
-              ),
-            )
-          else
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: DropdownButtonFormField<int>(
-                initialValue: current?.index,
-                decoration: const InputDecoration(
-                  labelText: 'Private channel your team shares',
-                  border: OutlineInputBorder(),
-                ),
-                items: [
-                  for (final c in channels)
-                    DropdownMenuItem(value: c.index, child: Text(c.name)),
-                ],
-                onChanged: (i) {
-                  final c = channels.firstWhere((c) => c.index == i);
-                  // NEXIS: the first channel pick also turns team mode on.
-                  unawaited(
-                    team.configure(
-                      channel: c,
-                      enabled: current == null ? true : null,
-                    ),
-                  );
-                },
-              ),
-            ),
-          // One scan (or Sound link) sets a newcomer up: team_setup_ui.dart.
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              children: [
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.qr_code_2),
-                  label: Text(context.l10n.teamSetup_share),
-                  onPressed: current == null
-                      ? null
-                      : () => unawaited(showTeamSetupShare(context)),
-                ),
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.qr_code_scanner),
-                  label: Text(context.l10n.teamSetup_joinTitle),
-                  onPressed: () => unawaited(showTeamSetupJoin(context)),
-                ),
-              ],
-            ),
-          ),
-        ]),
-        _section(context, 2, 'You', done: team.callsignSetting.isNotEmpty, [
+        _section(context, 1, 'You', done: team.callsignSetting.isNotEmpty, [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: TextField(
@@ -1871,6 +1879,65 @@ class _SetupTabState extends State<_SetupTab> {
             ],
           ),
         ]),
+        _section(context, 2, 'Team', done: current != null, [
+          if (channels.isEmpty)
+            const ListTile(
+              leading: Icon(Icons.info_outline),
+              title: Text('No team yet'),
+              subtitle: Text('Join your team or create a new one.'),
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: DropdownButtonFormField<int>(
+                initialValue: current?.index,
+                decoration: const InputDecoration(
+                  labelText: 'Current team',
+                  border: OutlineInputBorder(),
+                ),
+                items: [
+                  for (final c in channels)
+                    DropdownMenuItem(value: c.index, child: Text(c.name)),
+                ],
+                onChanged: (i) {
+                  final c = channels.firstWhere((c) => c.index == i);
+                  // NEXIS: the first channel pick also turns team mode on.
+                  unawaited(
+                    team.configure(
+                      channel: c,
+                      enabled: current == null ? true : null,
+                    ),
+                  );
+                },
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                FilledButton.icon(
+                  icon: const Icon(Icons.group_add),
+                  label: Text(context.l10n.teamSetup_joinTitle),
+                  onPressed: () => unawaited(_joinTeam()),
+                ),
+                FilledButton.tonalIcon(
+                  icon: const Icon(Icons.add),
+                  label: const Text('Create team'),
+                  onPressed: () => unawaited(_createTeam()),
+                ),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.qr_code_2),
+                  label: Text(context.l10n.teamSetup_share),
+                  onPressed: current == null
+                      ? null
+                      : () => unawaited(showTeamSetupShare(context)),
+                ),
+              ],
+            ),
+          ),
+        ]),
         _section(context, 3, 'Go live', done: team.active, [
           SwitchListTile(
             title: const Text('Team mode'),
@@ -1889,11 +1956,26 @@ class _SetupTabState extends State<_SetupTab> {
             title: const Text('Share my position'),
             subtitle: Text(
               team.gpsProblem ??
-                  'Phone GPS (radio GPS as a fallback). About every 90 s while '
-                      'moving, every 10 min when still, and at once on a sharp turn.',
+                  (team.radioGpsOnly
+                      ? 'Radio GPS. About every 90 s while moving, every 10 min '
+                            'when still.'
+                      : 'Phone GPS (radio GPS as a fallback). About every 90 s '
+                            'while moving, every 10 min when still, and at once '
+                            'on a sharp turn.'),
             ),
             value: team.sharePosition,
             onChanged: (v) => unawaited(team.configure(sharePosition: v)),
+          ),
+          SwitchListTile(
+            title: const Text('Radio GPS only'),
+            subtitle: Text(
+              team.radioGpsOnly && team.fix == null
+                  ? 'No position from the radio yet.'
+                  : 'Never use this device\'s GPS. The radio updates about once '
+                        'a minute.',
+            ),
+            value: team.radioGpsOnly,
+            onChanged: (v) => unawaited(team.setRadioGpsOnly(v)),
           ),
           ListTile(
             leading: const Icon(Icons.replay),

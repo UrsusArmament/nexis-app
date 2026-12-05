@@ -1,3 +1,7 @@
+import '../nexis/maps/layer_buttons.dart';
+import '../nexis/maps/map_area.dart';
+import '../nexis/maps/nexis_maps.dart';
+import '../nexis/maps/tile_image.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -1218,7 +1222,17 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                       },
                     ),
                     children: [
-                      tileCache.buildTileLayer(context),
+                      // NEXIS: Street, Topo or Sat (the buttons top left).
+                      ListenableBuilder(
+                        listenable: NexisMaps.instance,
+                        builder: (context, _) =>
+                            NexisMaps.instance.layer == NexisMapLayer.street
+                            ? tileCache.buildTileLayer(context)
+                            : nexisUsgsLayer(
+                                NexisMaps.instance.layer,
+                                tileCache.cacheManager,
+                              ),
+                      ),
                       if (_polylines.isNotEmpty && _isBuildingPathTrace)
                         PolylineLayer(polylines: _polylines),
                       if (sharedMarkerPolylines.isNotEmpty)
@@ -2573,6 +2587,13 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           ),
           const SizedBox(height: 6),
           _buildMapSourceSwitch(context, mapSource),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: NexisLayerButtons(
+              view: () =>
+                  (_mapController.camera.center, _mapController.camera.zoom),
+            ),
+          ),
           if (hasQuery)
             _buildSearchResults(context, allContacts, guessedLocations)
           else if (_statsExpanded)

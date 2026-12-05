@@ -1,3 +1,6 @@
+import '../nexis/maps/map_area.dart';
+import '../nexis/maps/nexis_maps.dart';
+import '../nexis/maps/tile_image.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -490,6 +493,7 @@ class MapTileCacheService extends ChangeNotifier {
 
   Widget buildTileLayer(BuildContext context, {double opacity = 1}) {
     Widget layer = TileLayer(
+      key: ValueKey(NexisMaps.instance.revision),
       urlTemplate: urlTemplate,
       tileProvider: tileProvider,
       tileBuilder: tileBuilder,
@@ -892,8 +896,21 @@ class CachedNetworkTileProvider extends TileProvider {
       coordinates.x,
       coordinates.y,
     );
-    if (packed != null) return MemoryImage(packed);
     final url = getTileUrl(coordinates, options);
+    // NEXIS: with "prefer live", an imported pack is only the fallback.
+    if (packed != null && NexisMaps.instance.preferLive) {
+      return NexisTileImage(
+        layer: NexisMapLayer.street,
+        z: coordinates.z,
+        x: coordinates.x,
+        y: coordinates.y,
+        url: url,
+        cacheKey: MapTileCacheService.tileCacheKey(url),
+        cacheManager: cacheManager,
+        saved: () => NexisSavedTile(packed, DateTime.now()),
+      );
+    }
+    if (packed != null) return MemoryImage(packed);
     return CachedNetworkImageProvider(
       url,
       cacheKey: MapTileCacheService.tileCacheKey(url),

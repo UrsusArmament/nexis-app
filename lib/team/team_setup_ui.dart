@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
@@ -137,6 +138,26 @@ class _ShareSheetState extends State<_ShareSheet> {
             QrCodeDisplay(data: s.toLink(), size: 240),
             const SizedBox(height: 8),
             _Summary(setup: s),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: SelectableText(
+                    s.teamSecretHex,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontFamily: 'monospace'),
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Copy team key',
+                  icon: const Icon(Icons.copy),
+                  onPressed: () => unawaited(
+                    Clipboard.setData(ClipboardData(text: s.teamSecretHex)),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 12),
             if (SoundLink.instance.available) ...[
               OutlinedButton.icon(
@@ -200,12 +221,12 @@ class _Summary extends StatelessWidget {
 // ---------------------------------------------------------------- joining
 
 /// Scan a team QR code (or listen for one played by sound), then set it up.
-Future<void> showTeamSetupJoin(BuildContext context) async {
+Future<bool> showTeamSetupJoin(BuildContext context) async {
   final setup = await Navigator.of(
     context,
   ).push<TeamSetup>(MaterialPageRoute(builder: (_) => const _JoinScreen()));
-  if (setup == null || !context.mounted) return;
-  await showTeamSetupConfirm(context, setup);
+  if (setup == null || !context.mounted) return false;
+  return showTeamSetupConfirm(context, setup);
 }
 
 class _JoinScreen extends StatelessWidget {
@@ -327,13 +348,14 @@ class _ListenSheetState extends State<_ListenSheet> {
 }
 
 /// What joining will do, each part on its own switch, then does it.
-Future<void> showTeamSetupConfirm(BuildContext context, TeamSetup s) =>
-    showModalBottomSheet<void>(
+Future<bool> showTeamSetupConfirm(BuildContext context, TeamSetup s) async =>
+    await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (_) => _ConfirmSheet(setup: s),
-    );
+    ) ??
+    false;
 
 class _ConfirmSheet extends StatefulWidget {
   final TeamSetup setup;
@@ -365,7 +387,7 @@ class _ConfirmSheetState extends State<_ConfirmSheet> {
       final s = widget.setup;
       if (_team) {
         setState(() => _status = l10n.teamSetup_teamChannel(s.teamName));
-        final ch = await _ensureChannel(connector, s.teamName, s.teamSecretHex);
+        final ch = await ensureTeamChannel(connector, s.teamName, s.teamSecretHex);
         if (ch == null) {
           problems.add(l10n.teamSetup_noSlot(s.teamName));
         } else {
@@ -375,7 +397,7 @@ class _ConfirmSheetState extends State<_ConfirmSheet> {
       if (_watch && watch != null) {
         for (final w in s.watched) {
           setState(() => _status = l10n.teamSetup_watch(w.name));
-          final ch = await _ensureChannel(
+          final ch = await ensureTeamChannel(
             connector,
             w.name,
             w.secretHex ??
@@ -423,7 +445,7 @@ class _ConfirmSheetState extends State<_ConfirmSheet> {
           problems.add('MediaMesh: $e');
         }
       }
-      nav.pop();
+      nav.pop(_team && problems.isEmpty);
       messenger.showSnackBar(
         SnackBar(
           content: Text(
@@ -441,39 +463,6 @@ class _ConfirmSheetState extends State<_ConfirmSheet> {
         });
       }
     }
-  }
-
-  /// The channel with this secret, added in a free slot if the radio hasn't
-  /// it. Null when every slot is in use.
-  Future<Channel?> _ensureChannel(
-    MeshCoreConnector connector,
-    String name,
-    String secretHex,
-  ) async {
-    final key = secretHex.toLowerCase();
-    for (final c in connector.channels) {
-      if (c.pskHex.toLowerCase() == key) return c;
-    }
-    // Only a slot the radio's full channel list shows free: the channel
-    // added just before this one started a re-read, and mid-read the slots
-    // not read yet look empty (writing one replaced a channel the radio had).
-    final slot = await connector.freeChannelSlotWhenKnown();
-    if (slot == null) return null;
-    for (final c in connector.channels) {
-      if (c.pskHex.toLowerCase() == key) return c;
-    }
-    final psk = Uint8List.fromList([
-      for (var i = 0; i < 32; i += 2)
-        int.parse(key.substring(i, i + 2), radix: 16),
-    ]);
-    await connector.setChannel(slot, name, psk);
-    for (var t = 0; t < 30; t++) {
-      for (final c in connector.channels) {
-        if (c.index == slot && c.pskHex.toLowerCase() == key) return c;
-      }
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-    }
-    return null;
   }
 
   @override
@@ -541,4 +530,37 @@ class _ConfirmSheetState extends State<_ConfirmSheet> {
       ),
     );
   }
+}
+
+/// The channel with this secret, added in a free slot if the radio hasn't
+/// it. Null when every slot is in use.
+Future<Channel?> ensureTeamChannel(
+  MeshCoreConnector connector,
+  String name,
+  String secretHex,
+) async {
+  final key = secretHex.toLowerCase();
+  for (final c in connector.channels) {
+    if (c.pskHex.toLowerCase() == key) return c;
+  }
+  // Only a slot the radio's full channel list shows free: the channel
+  // added just before this one started a re-read, and mid-read the slots
+  // not read yet look empty (writing one replaced a channel the radio had).
+  final slot = await connector.freeChannelSlotWhenKnown();
+  if (slot == null) return null;
+  for (final c in connector.channels) {
+    if (c.pskHex.toLowerCase() == key) return c;
+  }
+  final psk = Uint8List.fromList([
+    for (var i = 0; i < 32; i += 2)
+      int.parse(key.substring(i, i + 2), radix: 16),
+  ]);
+  await connector.setChannel(slot, name, psk);
+  for (var t = 0; t < 30; t++) {
+    for (final c in connector.channels) {
+      if (c.index == slot && c.pskHex.toLowerCase() == key) return c;
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+  }
+  return null;
 }

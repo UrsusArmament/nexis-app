@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 
+import '../nexis/maps/saved_maps_screen.dart';
 import '../services/map_packs.dart';
 import 'map_cache_screen.dart';
 import 'map_screen.dart';
@@ -51,6 +52,17 @@ class MapPacksScreen extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 96),
             children: [
               ListTile(
+                leading: const Icon(Icons.layers_outlined),
+                title: const Text('Saved Topo and Sat maps'),
+                subtitle: const Text('Download areas for use offline.'),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => SavedMapsScreen(center: area?.center),
+                  ),
+                ),
+              ),
+              const Divider(),
+              ListTile(
                 leading: const Icon(Icons.download_for_offline_outlined),
                 title: const Text('Download this area'),
                 subtitle: const Text(
@@ -70,7 +82,7 @@ class MapPacksScreen extends StatelessWidget {
                 subtitle: const Text(
                   'MBTiles files with raster tiles (PNG, JPEG or WebP), made '
                   'with QGIS or Mobile Atlas Creator, or downloaded ready-made. '
-                  'They work with no internet, in every map style, and are '
+                  'They show under Street, work with no internet, and are '
                   'drawn before anything downloaded.',
                 ),
               ),
