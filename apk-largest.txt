@@ -1,0 +1,40 @@
+127254286         55449748  56%                            544 files
+28637280  Defl:N 10573089  63% 1981-01-01 01:01 d8e83566  lib/arm64-v8a/libonnxruntime.so
+28312456  Defl:N 12534525  56% 1981-01-01 01:01 4dd08567  lib/arm64-v8a/libapp.so
+11763360  Defl:N  5485456  53% 1981-01-01 01:01 f0ad0377  lib/arm64-v8a/libflutter.so
+ 4946720  Defl:N  2105673  57% 1981-01-01 01:01 13efb47c  lib/arm64-v8a/libbarhopper_v3.so
+ 4651324  Defl:N  1963395  58% 1981-01-01 01:01 059e3f58  classes.dex
+ 4590021  Defl:N   624472  86% 1981-01-01 01:01 e0d10fb3  assets/flutter_assets/assets/firmware/esp32_partition_catalog.json
+ 4574776  Defl:N  1908932  58% 1981-01-01 01:01 49f1bcc6  lib/arm64-v8a/libaeic_codec_exec.so
+ 3924160  Defl:N  1526633  61% 1981-01-01 01:01 7285eebf  lib/arm64-v8a/libllama-common.so
+ 3618072  Defl:N  1879654  48% 1981-01-01 01:01 7830c3c5  lib/arm64-v8a/libvox_av1.so
+ 3605512  Defl:N  1339622  63% 1981-01-01 01:01 ff2874ac  lib/arm64-v8a/libllama.so
+ 2432880  Defl:N  2223834   9% 1981-01-01 01:01 1e47a0a4  assets/flutter_assets/assets/vox/text_ppocrv3_det.onnx
+ 1749952  Defl:N   874145  50% 1981-01-01 01:01 ac6fa103  lib/arm64-v8a/libsqlite3.so
+ 1620112  Defl:N   603638  63% 1981-01-01 01:01 bace1cfb  lib/arm64-v8a/libggml-cpu-android_armv9.2_2.so
+ 1620112  Defl:N   603625  63% 1981-01-01 01:01 b6471b85  lib/arm64-v8a/libggml-cpu-android_armv9.2_1.so
+ 1620112  Defl:N   603622  63% 1981-01-01 01:01 b00d89f6  lib/arm64-v8a/libggml-cpu-android_armv9.0_1.so
+ 1607744  Defl:N   598481  63% 1981-01-01 01:01 30d2ae52  lib/arm64-v8a/libggml-cpu-android_armv8.6_1.so
+ 1595256  Defl:N   589615  63% 1981-01-01 01:01 1cd3e3cd  lib/arm64-v8a/libggml-cpu-android_armv8.2_1.so
+ 1595112  Defl:N   589762  63% 1981-01-01 01:01 24ece0e0  lib/arm64-v8a/libggml-cpu-android_armv8.2_2.so
+ 1573072  Defl:N   574498  64% 1981-01-01 01:01 703c5bbb  lib/arm64-v8a/libggml-cpu-android_armv8.0_1.so
+ 1374336  Defl:N   454850  67% 1981-01-01 01:01 f70f873b  lib/arm64-v8a/libc++_shared.so
+ 1278600  Defl:N   539878  58% 1981-01-01 01:01 0e45b8cc  lib/arm64-v8a/libmtmd.so
+ 1086128  Defl:N   447521  59% 1981-01-01 01:01 a8c0be69  lib/arm64-v8a/libggml-base.so
+  984880  Defl:N   296124  70% 1981-01-01 01:01 0006b663  lib/arm64-v8a/libflserial.so
+  906596  Defl:N   500101  45% 1981-01-01 01:01 21f5cfea  assets/flutter_assets/assets/fonts/InterItalic.ttf
+  876576  Defl:N   458971  48% 1981-01-01 01:01 132e8ac8  assets/flutter_assets/assets/fonts/Inter.ttf
+  592702  Stored   592702   0% 1981-01-01 01:01 1faeeac2  assets/flutter_assets/assets/images/mesh-icon.png
+  390456  Stored   390456   0% 1981-01-01 01:01 317efcad  assets/mlkit_barcode_models/barcode_ssd_mobilenet_v1_dmp25_quant.tflite
+  367319  Defl:N   358770   2% 1981-01-01 01:01 58f318c7  assets/flutter_assets/assets/themes/christmas/background.jxl
+  359548  Stored   359548   0% 1981-01-01 01:01 8e4dba8d  resources.arsc
+  313001  Defl:N   301655   4% 1981-01-01 01:01 7c8ae8e2  assets/flutter_assets/assets/themes/thanksgiving/background.jxl
+  311496  Defl:N   241440  23% 1981-01-01 01:01 776ce689  lib/arm64-v8a/libcodec2.so
+  276552  Stored   276552   0% 1981-01-01 01:01 74dac6b0  assets/mlkit_barcode_models/oned_feature_extractor_mobile.tflite
+  257628  Defl:N   115944  55% 1981-01-01 01:01 b8c1c067  assets/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf
+  252940  Defl:N   239952   5% 1981-01-01 01:01 6457bc90  assets/flutter_assets/assets/themes/new_year/background.jxl
+  248356  Defl:N   236790   5% 1981-01-01 01:01 52edbe9a  assets/flutter_assets/assets/themes/halloween/background.jxl
+  232589  Defl:N   202604  13% 1981-01-01 01:01 bfdf4e40  assets/flutter_assets/assets/vox/face_yunet_2023mar.onnx
+  213880  Stored   213880   0% 1981-01-01 01:01 1010bfa9  assets/mlkit_barcode_models/oned_auto_regressor_mobile.tflite
+  204772  Defl:N    92846  55% 1981-01-01 01:01 85e0cf08  classes2.dex
+  193303  Stored   193303   0% 1981-01-01 01:01 2afd9666  assets/flutter_assets/assets/icons/ic_foreground.png
