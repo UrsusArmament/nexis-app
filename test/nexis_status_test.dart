@@ -9,6 +9,8 @@ void main() {
     bool hasPosition = true,
     bool sharing = true,
     int teammates = 3,
+    bool myLocationPublic = false,
+    List<String> publicTeammates = const [],
   }) => nexisStatus(
     connected: connected,
     teamSetUp: teamSetUp,
@@ -16,6 +18,8 @@ void main() {
     hasPosition: hasPosition,
     sharing: sharing,
     teammates: teammates,
+    myLocationPublic: myLocationPublic,
+    publicTeammates: publicTeammates,
   );
 
   test('red, yellow or green, with the first thing that is wrong', () {
@@ -27,5 +31,10 @@ void main() {
     expect(status(sharing: false, hasPosition: false), (yellow, 'Not sharing'));
     expect(status(hasPosition: false), (yellow, 'No GPS'));
     expect(status(teammates: 0), (yellow, 'No teammates heard'));
+    expect(status(myLocationPublic: true), (yellow, 'Your location is public'));
+    expect(status(publicTeammates: ['Bravo']), (
+      yellow,
+      'Bravo: location is public',
+    ));
   });
 }

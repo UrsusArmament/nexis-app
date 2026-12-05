@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../nexis/location_warning.dart';
 import '../connector/meshcore_connector.dart';
 import '../helpers/reaction_helper.dart';
 import '../models/channel.dart';
@@ -812,6 +813,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
         nameHash: p.nameHash,
         heard: p.heard,
         seq: p.seq,
+        publicLocation: p.publicLocation,
       );
 
   /// Hook for the TAK bridge.
@@ -1376,6 +1378,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
       nameHash: nameHash(_connector.selfName ?? ''),
       heard: List.of(_heardRecent),
       seq: seq,
+      publicLocation: nexisLocationPublic(_connector),
     );
   }
 

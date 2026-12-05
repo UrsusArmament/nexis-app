@@ -52,6 +52,10 @@
 // An alert's flag 0x04 does the same for its repeats: [nonce u8] after the
 // note.
 //
+// NEXIS: after the beacon number, an optional [nexis u8]; bit 0x01 = the
+// sender's radio puts its location in public adverts. Sent only when set, so
+// other beacons are unchanged. Older readers ignore it.
+//
 // A member with no GPS fix and no location set still beacons, so they show
 // in the team list: lat and lon are both 0x7FFFFFFF (teamNoPositionRaw, out
 // of range), which builds before this drop as invalid. Wadamesh TAK's
@@ -408,6 +412,10 @@ class TeamPosition {
   /// The beacon number (flag 0x80), which makes each beacon's bytes new.
   final int? seq;
 
+  /// NEXIS: the sender's radio puts its location in public adverts. Only
+  /// carried on a beacon with a [seq].
+  final bool publicLocation;
+
   /// False for a "here, no position" beacon: a teammate with no GPS fix or
   /// location set, who still belongs in the team list. On the air its
   /// latitude and longitude are both [teamNoPositionRaw], which every older
@@ -434,6 +442,7 @@ class TeamPosition {
     this.nameHash,
     this.heard = const [],
     this.seq,
+    this.publicLocation = false,
     this.hasPosition = true,
   });
 
@@ -476,7 +485,10 @@ class TeamPosition {
         w.u16(x & 0xFFFF);
       }
     }
-    if (seq != null) w.u16(seq! & 0xFFFF);
+    if (seq != null) {
+      w.u16(seq! & 0xFFFF);
+      if (publicLocation) w.u8(0x01);
+    }
     return w.done();
   }
 
@@ -515,6 +527,7 @@ class TeamPosition {
       }
     }
     final seq = flags & 0x80 != 0 && r.has(2) ? r.u16() : null;
+    final publicLocation = seq != null && r.has(1) && r.u8() & 0x01 != 0;
     return TeamPosition(
       senderKey4: key,
       lat: lat,
@@ -534,6 +547,7 @@ class TeamPosition {
       nameHash: nameHash,
       heard: heard,
       seq: seq,
+      publicLocation: publicLocation,
       hasPosition: hasPosition,
     );
   }

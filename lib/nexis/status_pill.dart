@@ -10,6 +10,7 @@ import '../connector/meshcore_connector.dart';
 import '../team/team_screen.dart';
 import '../team/team_service.dart';
 import '../team/watch_feed.dart';
+import 'location_warning.dart';
 
 enum NexisStatusLevel { ok, warning, error }
 
@@ -22,12 +23,23 @@ enum NexisStatusLevel { ok, warning, error }
   required bool hasPosition,
   required bool sharing,
   required int teammates,
+  bool myLocationPublic = false,
+  List<String> publicTeammates = const [],
 }) {
   if (!connected) return (NexisStatusLevel.error, 'No radio');
   if (!teamSetUp) return (NexisStatusLevel.error, 'No team');
   if (!firmwareOk) return (NexisStatusLevel.error, 'Update radio');
+  if (myLocationPublic) {
+    return (NexisStatusLevel.warning, 'Your location is public');
+  }
   if (!sharing) return (NexisStatusLevel.warning, 'Not sharing');
   if (!hasPosition) return (NexisStatusLevel.warning, 'No GPS');
+  if (publicTeammates.isNotEmpty) {
+    return (
+      NexisStatusLevel.warning,
+      '${publicTeammates.join(', ')}: location is public',
+    );
+  }
   if (teammates == 0) {
     return (NexisStatusLevel.warning, 'No teammates heard');
   }
@@ -51,6 +63,13 @@ int _teammates(TeamService team) => team.allMembers
     .where((m) => m.freshness != TeamFreshness.lost)
     .length;
 
+/// Recently heard teammates whose radios say their location is public.
+List<String> _publicTeammates(TeamService team) => [
+  for (final m in team.allMembers)
+    if (m.freshness != TeamFreshness.lost && m.position.publicLocation)
+      m.callsign,
+];
+
 (NexisStatusLevel, String) _statusOf(
   MeshCoreConnector connector,
   TeamService team,
@@ -61,6 +80,8 @@ int _teammates(TeamService team) => team.allMembers
   hasPosition: team.fix != null,
   sharing: team.sharePosition,
   teammates: _teammates(team),
+  myLocationPublic: nexisLocationPublic(connector),
+  publicTeammates: _publicTeammates(team),
 );
 
 /// Rebuilds on changes, and every few seconds since a GPS fix can go stale
@@ -267,6 +288,19 @@ class _NexisStatusPanelState extends State<NexisStatusPanel> {
                     'Teammates',
                     '$live live, $count heard in the last hour',
                   ),
+                  if (nexisLocationPublic(connector)) ...[
+                    row(false, 'YOUR radio', 'location is public'),
+                    TextButton(
+                      onPressed: () => unawaited(nexisHideLocation(connector)),
+                      child: const Text('Turn off my location adverts'),
+                    ),
+                  ],
+                  for (final name in _publicTeammates(team))
+                    row(
+                      false,
+                      'TEAMMATE $name',
+                      'location is public. Ask them to turn it off.',
+                    ),
                   if (unseen > 0)
                     TextButton.icon(
                       icon: const Icon(Icons.visibility_outlined),

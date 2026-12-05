@@ -15,6 +15,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
 import '../nexis/team_key_dialog.dart';
+import '../nexis/location_warning.dart';
 import '../nexis/wipe.dart';
 import '../screens/map_screen.dart';
 import '../theme/mesh_theme.dart' show MapPalette;
@@ -1018,6 +1019,7 @@ class _RosterTab extends StatelessWidget {
           team.roleName(m.position.roleId),
           if (m.position.status != TeamStatus.none) m.position.status.label,
           teamAgo(m.heard),
+          if (m.position.publicLocation) '⚠ THEIR location is public',
           if (!m.position.hasPosition)
             'no position'
           else if (fix != null)
@@ -1713,7 +1715,9 @@ class _SetupTabState extends State<_SetupTab> {
     final done = scan
         ? await showTeamSetupJoin(context)
         : await showTeamKeyDialog(context, create: false);
-    if (done && mounted) widget.onTeamReady();
+    if (!done || !mounted) return;
+    await nexisCheckPublicLocation(context);
+    if (mounted) widget.onTeamReady();
   }
 
   Future<void> _createTeam() async {
@@ -1721,6 +1725,8 @@ class _SetupTabState extends State<_SetupTab> {
     if (!await showTeamKeyDialog(context, create: true) || !mounted) return;
     // The creator hands out the QR code or key before moving on.
     await showTeamSetupShare(context);
+    if (!mounted) return;
+    await nexisCheckPublicLocation(context);
     if (mounted) widget.onTeamReady();
   }
 

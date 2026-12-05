@@ -1,4 +1,5 @@
-// NEXIS: create a team, or join one by typing its key.
+// NEXIS: create a team (its key is always randomly generated), or join one by
+// typing its key.
 
 import 'dart:async';
 import 'dart:math';
@@ -50,7 +51,9 @@ class _TeamKeyDialog extends StatefulWidget {
 
 class _TeamKeyDialogState extends State<_TeamKeyDialog> {
   final _name = TextEditingController(text: 'Team');
-  final _key = TextEditingController();
+  late final _key = TextEditingController(
+    text: widget.create ? nexisRandomTeamKey() : '',
+  );
   bool _busy = false;
   String? _error;
 
@@ -111,6 +114,8 @@ class _TeamKeyDialogState extends State<_TeamKeyDialog> {
             TextField(
               controller: _key,
               enabled: !_busy,
+              // A new team's key is never typed, so it can't be a weak one.
+              readOnly: widget.create,
               autocorrect: false,
               enableSuggestions: false,
               decoration: InputDecoration(
@@ -125,7 +130,7 @@ class _TeamKeyDialogState extends State<_TeamKeyDialog> {
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
                   icon: const Icon(Icons.casino_outlined),
-                  label: const Text('Generate random key'),
+                  label: const Text('Generate a different key'),
                   onPressed: _busy
                       ? null
                       : () => _key.text = nexisRandomTeamKey(),
