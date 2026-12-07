@@ -140,7 +140,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   static const _kCoordFormat = 'team_coord_format';
   static const _kRecordTrack = 'team_record_track';
   static const _kShowTracks = 'team_show_tracks';
-  static const _kHiddenTools = 'team_hidden_tools';
+  static const _kToolChoices = 'team_tool_choices';
   static const _kMyTrack = 'team_my_track_v1';
   static const _kTrackKeep = 'team_track_keep_min';
 
@@ -272,7 +272,11 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
       _coordFormat = CoordFormat.fromIndex(p.getInt(_kCoordFormat) ?? 0);
       _recordTrack = p.getBool(_kRecordTrack) ?? true;
       _showTracks = p.getBool(_kShowTracks) ?? true;
-      _hiddenTools = (p.getStringList(_kHiddenTools) ?? const <String>[]).toSet();
+      _toolChoices = {
+        for (final e in p.getStringList(_kToolChoices) ?? const <String>[])
+          if (e.contains('='))
+            e.substring(0, e.lastIndexOf('=')): e.endsWith('=1'),
+      };
       _routingServer = p.getString(_kRoutingServer) ?? '';
       _voice = p.getBool(_kRoadVoice) ?? true;
       _trackKeep = Duration(
@@ -451,15 +455,16 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
     await _save((p) => p.setBool(_kRecordTrack, v));
   }
 
-  /// NEXIS: Tools the user has taken off the map's Tools sheet, by name.
-  Set<String> _hiddenTools = {};
-  Set<String> get hiddenTools => Set.unmodifiable(_hiddenTools);
+  /// NEXIS: the user's choices on the map's Tools sheet, tool name to shown.
+  /// A tool with no choice keeps its default.
+  Map<String, bool> _toolChoices = {};
+  Map<String, bool> get toolChoices => Map.unmodifiable(_toolChoices);
 
-  Future<void> setToolHidden(String tool, bool hidden) async {
-    hidden ? _hiddenTools.add(tool) : _hiddenTools.remove(tool);
+  Future<void> setToolShown(String tool, bool shown) async {
+    _toolChoices[tool] = shown;
     notifyListeners();
-    final list = _hiddenTools.toList();
-    await _save((p) => p.setStringList(_kHiddenTools, list));
+    final list = [for (final e in _toolChoices.entries) '${e.key}=${e.value ? 1 : 0}'];
+    await _save((p) => p.setStringList(_kToolChoices, list));
   }
 
   Future<void> setShowTracks(bool v) async {

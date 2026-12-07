@@ -1,4 +1,4 @@
-// NEXIS: the "Status" button at the top right of the map - green, yellow or
+// NEXIS: the "Status" button at the top right of the map - green, orange or
 // red for whether this radio is working for the team; tap for the reasons.
 
 import 'dart:async';
@@ -55,7 +55,7 @@ enum NexisStatusLevel { ok, warning, error }
 
 Color _levelColor(NexisStatusLevel level) => switch (level) {
   NexisStatusLevel.ok => Colors.green,
-  NexisStatusLevel.warning => Colors.amber,
+  NexisStatusLevel.warning => const Color(0xFFF97316),
   NexisStatusLevel.error => const Color(0xFFD32F2F),
 };
 
@@ -138,7 +138,7 @@ class NexisStatusPill extends StatelessWidget {
   Widget build(BuildContext context) => _Live((context, connector, team) {
     final (level, reason) = _statusOf(connector, team);
     final unseen = context.watch<WatchFeedService?>()?.unseenCount ?? 0;
-    // White on red, black on green and yellow, so the word stays readable.
+    // White on red, black on green and orange, so the word stays readable.
     final ink = level == NexisStatusLevel.error ? Colors.white : Colors.black;
     final button = Tooltip(
       message: reason,

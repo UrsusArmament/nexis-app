@@ -234,7 +234,7 @@ The channel's games list is a `showMeshSheet` with a `DraggableScrollableSheet`,
 
 ### NEXIS map status line
 
-`NexisStatusPill` (`lib/nexis/status_pill.dart`) sits at the top right of the map (its own row below 600 px wide). It reads "Status" with a caret, filled green (all good), yellow (works, with a shortcoming) or red (no team traffic possible); the icon shape differs too. A badge on it counts unread watch reports. Location-advert warnings always say whose radio it is: yours, or the teammate by name. Tapping it lists each check with what to do, a Team setup button, and the node legend.
+`NexisStatusPill` (`lib/nexis/status_pill.dart`) sits at the top right of the map (its own row below 600 px wide). It reads "Status" with a caret, filled green (all good), orange (works, with a shortcoming) or red (no team traffic possible); the icon shape differs too. A badge on it counts unread watch reports. Location-advert warnings always say whose radio it is: yours, or the teammate by name. Tapping it lists each check with what to do, a Team setup button, and the node legend.
 
 ## 6. Sheets, dialogs and pages
 

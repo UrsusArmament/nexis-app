@@ -870,12 +870,16 @@ jobs:
     needs: [android, smoke, windows, linux]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20 # recent commits for the update notes
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
+          SIGNED: ${{ needs.android.outputs.signed }}
         run: |
           set -e
           V="1.0.${{ github.run_number }}"
@@ -898,3 +902,37 @@ jobs:
           } > notes.md
           gh release create "nexis-$V" dist/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "NEXIS Mesh $V" --notes-file notes.md --latest
+          # The app's update check (Settings > App updates) reads the
+          # "latest-build" release: version.json plus the files it names.
+          BUILD=$((1000 + ${{ github.run_number }})) VERSION="$V" python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          def asset(name):
+              path = os.path.join("dist", name)
+              if not os.path.exists(path):
+                  return None
+              data = open(path, "rb").read()
+              return {"name": name, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
+          v = os.environ["VERSION"]
+          assets = {k: a for k, a in {
+              "android": asset(f"NexisMesh-{v}-android.apk"),
+              "windows": asset(f"NexisMesh-{v}-windows-setup.exe"),
+              "linux": asset(f"NexisMesh-{v}-linux-x86_64.AppImage"),
+          }.items() if a}
+          apk = assets["android"]
+          log = subprocess.run(["git", "log", "-8", "--no-merges", "--pretty=%s"],
+                               capture_output=True, text=True).stdout.splitlines()
+          json.dump({
+              "version": v,
+              "build": int(os.environ["BUILD"]),
+              "sha256": apk["sha256"],
+              "size": apk["size"],
+              "commit": os.environ["GITHUB_SHA"][:7],
+              "signed": os.environ.get("SIGNED") == "true",
+              "changes": [l for l in log if l.strip()],
+              "assets": assets,
+          }, open("dist/version.json", "w"), indent=2)
+          PY
+          cat dist/version.json
+          gh release delete latest-build -R "$GITHUB_REPOSITORY" --cleanup-tag -y 2>/dev/null || true
+          gh release create latest-build dist/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "NEXIS Mesh $V (build $((1000 + ${{ github.run_number }})))" --notes-file notes.md

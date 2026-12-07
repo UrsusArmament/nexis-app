@@ -1,6 +1,5 @@
 // MeshCore Open TAK - the map's Tools grid, modelled on ATAK's tool menu.
 
-import '../nexis/appearance.dart';
 import '../nexis/tak_feature.dart';
 import 'dart:async';
 
@@ -15,6 +14,12 @@ import '../connector/meshcore_protocol.dart'
 import '../l10n/contact_localization.dart';
 import '../l10n/l10n.dart';
 import '../screens/map_packs_screen.dart';
+import '../vox/image_send_sheet.dart';
+import '../vox/video_send_sheet.dart';
+import '../vox/video_source.dart';
+import '../vox/voice_service.dart';
+import 'ar_view.dart';
+import 'photo_mosaic.dart' show showPhotoMosaicSheet;
 import 'road_directions.dart' show roadDistance;
 import 'team_casevac_ui.dart';
 import 'team_draw.dart';
@@ -43,6 +48,27 @@ class _Tool {
   });
 }
 
+/// NEXIS: tools off until the user adds them (the rest of the Tools sheet is
+/// the starting set).
+const Set<String> _toolsOffByDefault = {
+  'Chat',
+  'Report',
+  'Drop Pin',
+  'Quick Pic',
+  'Quick Video',
+  'SALUTE',
+  'AR View',
+  'Photos',
+  'Offline Maps',
+  'Team',
+  'Pins',
+  'Reports',
+  'Watch',
+};
+
+bool _toolShown(TeamService team, _Tool t) =>
+    team.toolChoices[t.label] ?? !_toolsOffByDefault.contains(t.label);
+
 /// Where a tool acts: your position, else the centre of the map.
 (double, double, bool) _here(TeamService team, LatLng mapCenter) {
   final f = team.fix;
@@ -69,9 +95,7 @@ Future<void> showMapTools(
 }) {
   final team = context.read<TeamService>();
   final tools = <_Tool>[
-    if (nexisDuplicateTools) ...[
-      _Tool(Icons.forum_outlined, 'Chat', (_) => onChat()),
-    ],
+    _Tool(Icons.forum_outlined, 'Chat', (_) => onChat()),
     _Tool(
       Icons.campaign_outlined,
       'Alert',
@@ -79,12 +103,10 @@ Future<void> showMapTools(
       color: Colors.red,
       needsTeam: true,
     ),
-    if (nexisDuplicateTools) ...[
-      _Tool(Icons.edit_note, 'Report', (c) {
-        final (lat, lon, _) = _here(team, mapCenter);
-        showGeneralReportForm(c, lat: lat, lon: lon);
-      }, needsTeam: true),
-    ],
+    _Tool(Icons.edit_note, 'Report', (c) {
+      final (lat, lon, _) = _here(team, mapCenter);
+      showGeneralReportForm(c, lat: lat, lon: lon);
+    }, needsTeam: true),
     _Tool(
       Icons.local_hospital_outlined,
       'CASEVAC',
@@ -101,16 +123,27 @@ Future<void> showMapTools(
       (c) => _showStatusPicker(c, team),
       needsTeam: true,
     ),
-    if (nexisDuplicateTools) ...[
-      _Tool(Icons.add_location_alt_outlined, 'Drop Pin', (c) {
-        final (lat, lon, _) = _here(team, mapCenter);
-        showTeamPinEditor(c, lat: lat, lon: lon);
-      }, needsTeam: true),
-      _Tool(Icons.assignment_outlined, 'SALUTE', (c) {
-        final (lat, lon, _) = _here(team, mapCenter);
-        showSaluteForm(c, lat: lat, lon: lon);
-      }, needsTeam: true),
-    ],
+    _Tool(Icons.add_location_alt_outlined, 'Drop Pin', (c) {
+      final (lat, lon, _) = _here(team, mapCenter);
+      showTeamPinEditor(c, lat: lat, lon: lon);
+    }, needsTeam: true),
+    _Tool(
+      Icons.add_a_photo_outlined,
+      'Quick Pic',
+      (c) => _quickPic(c, team, mapCenter),
+      needsTeam: true,
+    ),
+    if (VoxVideoSource.isSupported)
+      _Tool(
+        Icons.video_call_outlined,
+        'Quick Video',
+        (c) => _quickVideo(c, team, mapCenter),
+        needsTeam: true,
+      ),
+    _Tool(Icons.assignment_outlined, 'SALUTE', (c) {
+      final (lat, lon, _) = _here(team, mapCenter);
+      showSaluteForm(c, lat: lat, lon: lon);
+    }, needsTeam: true),
     _Tool(Icons.draw_outlined, 'Draw', (c) async {
       final k = await showDrawToolPicker(c);
       if (k != null) onDraw(k, false);
@@ -126,31 +159,35 @@ Future<void> showMapTools(
       if (k != null) onDraw(k, true);
     }, needsTeam: true),
     _Tool(Icons.straighten, 'Range & Bearing', (_) => onMeasure()),
+    _Tool(
+      Icons.view_in_ar,
+      'AR View',
+      (c) => Navigator.of(
+        c,
+      ).push(MaterialPageRoute<void>(builder: (_) => const ArViewScreen())),
+    ),
     _Tool(Icons.my_location, 'Go To', (c) => _showGoTo(c, team, onGoTo)),
     _Tool(Icons.timeline, 'Track History', (c) => showTeamTrackHistory(c)),
-    if (nexisDuplicateTools) ...[
-      _Tool(
-        Icons.download_for_offline_outlined,
-        'Offline Maps',
-        (c) => Navigator.of(c).push(
-          MaterialPageRoute<void>(builder: (_) => MapPacksScreen(area: mapArea)),
-        ),
+    _Tool(Icons.photo_library_outlined, 'Photos', showPhotoMosaicSheet),
+    _Tool(
+      Icons.download_for_offline_outlined,
+      'Offline Maps',
+      (c) => Navigator.of(c).push(
+        MaterialPageRoute<void>(builder: (_) => MapPacksScreen(area: mapArea)),
       ),
-    ],
+    ),
     _Tool(
       Icons.track_changes,
       'Bloodhound',
       (c) => _showHoundPicker(c, team, mapCenter),
       color: const Color(0xFFFF6D00),
     ),
-    if (nexisDuplicateTools) ...[
-      _Tool(Icons.groups_outlined, 'Team', (c) => _openTactical(c, 0)),
-      _Tool(Icons.place_outlined, 'Pins', (c) => _openTactical(c, 1)),
-      _Tool(Icons.assignment_turned_in_outlined, 'Reports', (c) {
-        _openTactical(c, 2);
-      }),
-      _Tool(Icons.visibility_outlined, 'Watch', (c) => _openTactical(c, 3)),
-    ],
+    _Tool(Icons.groups_outlined, 'Team', (c) => _openTactical(c, 0)),
+    _Tool(Icons.place_outlined, 'Pins', (c) => _openTactical(c, 1)),
+    _Tool(Icons.assignment_turned_in_outlined, 'Reports', (c) {
+      _openTactical(c, 2);
+    }),
+    _Tool(Icons.visibility_outlined, 'Watch', (c) => _openTactical(c, 3)),
     if (TakFeature.on.value)
       _Tool(Icons.hub_outlined, 'TAK Server', (c) => _openTactical(c, 4)),
     if (TakFeature.on.value)
@@ -173,10 +210,9 @@ Future<void> showMapTools(
     }),
   ];
 
-  final hidden = team.hiddenTools;
   final shown = [
     for (final t in tools)
-      if (!hidden.contains(t.label)) t,
+      if (_toolShown(team, t)) t,
   ];
 
   return showModalBottomSheet<void>(
@@ -275,20 +311,19 @@ Future<void> _showCustomizeTools(BuildContext context, List<_Tool> tools) =>
       isScrollControlled: true,
       builder: (c) {
         final team = c.watch<TeamService>();
-        final hidden = team.hiddenTools;
         final on = [
           for (final t in tools)
-            if (!hidden.contains(t.label)) t,
+            if (_toolShown(team, t)) t,
         ];
         final off = [
           for (final t in tools)
-            if (hidden.contains(t.label)) t,
+            if (!_toolShown(team, t)) t,
         ];
         Widget row(_Tool t, bool shown) => CheckboxListTile(
           value: shown,
           secondary: Icon(t.icon, color: t.color),
           title: Text(t.label),
-          onChanged: (v) => unawaited(team.setToolHidden(t.label, v == false)),
+          onChanged: (v) => unawaited(team.setToolShown(t.label, v == true)),
         );
         return SafeArea(
           child: ConstrainedBox(
@@ -848,3 +883,72 @@ Future<void> showTeamTrackHistory(
     );
   },
 );
+
+Future<void> _quickPic(
+  BuildContext context,
+  TeamService team,
+  LatLng mapCenter,
+) async {
+  final voice = context.read<VoxVoiceService>();
+  final (lat, lon, mine) = _here(team, mapCenter);
+  final messenger = ScaffoldMessenger.of(context);
+  await showVoxImagePicker(
+    context,
+    recipientLabel: mine ? 'a pin at your position' : 'a pin at map centre',
+    sendLabel: 'Drop pin',
+    onSend: (image, _) async {
+      final env = voice.registerClip(voice.imageClip(image));
+      final now = DateTime.now();
+      await team.putMarker(
+        kind: MarkerKind.point,
+        lat: lat,
+        lon: lon,
+        label:
+            'Quick Pic ${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}',
+        attachment: TeamAttachment(
+          env.mode.wireId,
+          env.sessionId,
+          env.totalPackets,
+          env.durationSeconds,
+        ),
+      );
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Quick Pic pin shared with your team')),
+      );
+    },
+  );
+}
+
+Future<void> _quickVideo(
+  BuildContext context,
+  TeamService team,
+  LatLng mapCenter,
+) async {
+  final voice = context.read<VoxVoiceService>();
+  final (lat, lon, mine) = _here(team, mapCenter);
+  final messenger = ScaffoldMessenger.of(context);
+  await showVoxVideoPicker(
+    context,
+    recipientLabel: mine ? 'a pin at your position' : 'a pin at map centre',
+    onSend: (video, _) async {
+      final env = voice.registerClip(voice.videoClip(video));
+      final now = DateTime.now();
+      await team.putMarker(
+        kind: MarkerKind.point,
+        lat: lat,
+        lon: lon,
+        label:
+            'Quick Video ${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}',
+        attachment: TeamAttachment(
+          env.mode.wireId,
+          env.sessionId,
+          env.totalPackets,
+          env.durationSeconds,
+        ),
+      );
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Quick Video pin shared with your team')),
+      );
+    },
+  );
+}
