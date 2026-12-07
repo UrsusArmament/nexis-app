@@ -80,9 +80,9 @@ class MapPalette {
   static const router = Color(0xFF7C3AED);
   static const batteryLow = Color(0xFFEF4444);
   static const cluster = Color(0xFFF97316);
-  static const selected = Color(0xFF0EA5E9);
+  static const selected = Color(0xFFC8922A); // NEXIS: Ursus gold
   static const sensor = Color(0xFF0F766E);
-  static const shared = Color(0xFF0369A1);
+  static const shared = Color(0xFF8A6420);
   // Repeaters known to run MediaMesh (radio2): ring and badge on the map.
   static const mediaMesh = Color(0xFFD946EF);
 
@@ -106,7 +106,7 @@ class LosPalette {
   static const blocked = Color(0xFFEF4444);
   static const marginal = Color(0xFFF59E0B);
   static const clear = Color(0xFF22C55E);
-  static const selected = Color(0xFF0EA5E9);
+  static const selected = Color(0xFFC8922A);
   static const chartBackground = Color(0xFF0B1220);
   static const panelDark = Color(0xF00F172A);
   static const panelLight = Color(0xF5FFFFFF);

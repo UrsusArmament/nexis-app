@@ -8,6 +8,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 
 import '../../services/map_tile_cache_service.dart';
+import '../../theme/mesh_theme.dart' show MapPalette;
 import 'map_area.dart';
 import 'nexis_maps.dart';
 
@@ -99,8 +100,8 @@ class _NexisDownloadScreenState extends State<NexisDownloadScreen> {
                     polygons: [
                       Polygon(
                         points: _points,
-                        color: Colors.blue.withValues(alpha: 0.2),
-                        borderColor: Colors.blue,
+                        color: MapPalette.selected.withValues(alpha: 0.2),
+                        borderColor: MapPalette.selected,
                         borderStrokeWidth: 3,
                       ),
                     ],
@@ -112,7 +113,7 @@ class _NexisDownloadScreenState extends State<NexisDownloadScreen> {
                         point: p,
                         width: 14,
                         height: 14,
-                        child: const CircleAvatar(backgroundColor: Colors.blue),
+                        child: const CircleAvatar(backgroundColor: MapPalette.selected),
                       ),
                   ],
                 ),

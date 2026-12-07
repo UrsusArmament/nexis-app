@@ -140,6 +140,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   static const _kCoordFormat = 'team_coord_format';
   static const _kRecordTrack = 'team_record_track';
   static const _kShowTracks = 'team_show_tracks';
+  static const _kHiddenTools = 'team_hidden_tools';
   static const _kMyTrack = 'team_my_track_v1';
   static const _kTrackKeep = 'team_track_keep_min';
 
@@ -271,6 +272,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
       _coordFormat = CoordFormat.fromIndex(p.getInt(_kCoordFormat) ?? 0);
       _recordTrack = p.getBool(_kRecordTrack) ?? true;
       _showTracks = p.getBool(_kShowTracks) ?? true;
+      _hiddenTools = (p.getStringList(_kHiddenTools) ?? const <String>[]).toSet();
       _routingServer = p.getString(_kRoutingServer) ?? '';
       _voice = p.getBool(_kRoadVoice) ?? true;
       _trackKeep = Duration(
@@ -447,6 +449,17 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
     _recordTrack = v;
     notifyListeners();
     await _save((p) => p.setBool(_kRecordTrack, v));
+  }
+
+  /// NEXIS: Tools the user has taken off the map's Tools sheet, by name.
+  Set<String> _hiddenTools = {};
+  Set<String> get hiddenTools => Set.unmodifiable(_hiddenTools);
+
+  Future<void> setToolHidden(String tool, bool hidden) async {
+    hidden ? _hiddenTools.add(tool) : _hiddenTools.remove(tool);
+    notifyListeners();
+    final list = _hiddenTools.toList();
+    await _save((p) => p.setStringList(_kHiddenTools, list));
   }
 
   Future<void> setShowTracks(bool v) async {

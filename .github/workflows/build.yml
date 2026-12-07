@@ -181,7 +181,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: NexisMesh-1.0.${{ github.run_number }}-android
+          name: nexis-mesh-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
 
@@ -332,7 +332,7 @@ jobs:
           Get-ChildItem dist
       - uses: actions/upload-artifact@v4
         with:
-          name: NexisMesh-1.0.${{ github.run_number }}-desktop-windows
+          name: desktop-windows
           path: dist/*
           retention-days: 30
 
@@ -705,8 +705,8 @@ jobs:
         run: |
           set -e
           mkdir -p dist
-          cp artifacts/NexisMesh-*-android/app-release.apk dist/nexis-mesh.apk
-          for d in artifacts/*desktop-* artifacts/ios; do [ -d "$d" ] && cp "$d"/* dist/; done
+          cp artifacts/nexis-mesh-apk/app-release.apk dist/nexis-mesh.apk
+          for d in artifacts/desktop-* artifacts/ios; do [ -d "$d" ] && cp "$d"/* dist/; done
           ls -la dist
           build=$((1000 + GITHUB_RUN_NUMBER))
           version="$(sed -n 's/^version:[[:space:]]*\([^+[:space:]]*\).*/\1/p' pubspec.yaml)-tak"
@@ -861,3 +861,40 @@ jobs:
             [ -n "$old" ] && gh release delete-asset previous-builds "$old" -y 2>/dev/null || true
           done < archive/drop.txt
           gh release upload previous-builds archive/builds.json --clobber
+
+  # NEXIS: on the nexis branch, a release per build with one plainly named file
+  # per platform (no zips), so downloads don't depend on the Actions page. The
+  # publish job above stays for main only.
+  release:
+    if: always() && github.ref == 'refs/heads/nexis' && needs.android.result == 'success' && needs.smoke.result == 'success'
+    needs: [android, smoke, windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          V="1.0.${{ github.run_number }}"
+          mkdir -p dist
+          cp artifacts/nexis-mesh-apk/app-release.apk "dist/NexisMesh-$V-android.apk"
+          for f in artifacts/desktop-windows/nexis-mesh-windows-setup.exe; do
+            [ -f "$f" ] && cp "$f" "dist/NexisMesh-$V-windows-setup.exe"
+          done
+          for f in artifacts/desktop-windows/nexis-mesh-windows-x64.zip; do
+            [ -f "$f" ] && cp "$f" "dist/NexisMesh-$V-windows-portable.zip"
+          done
+          for f in artifacts/desktop-linux/nexis-mesh-linux-x86_64.AppImage; do
+            [ -f "$f" ] && cp "$f" "dist/NexisMesh-$V-linux-x86_64.AppImage"
+          done
+          ls -la dist
+          {
+            echo "NEXIS Mesh $V, commit ${GITHUB_SHA::7}."
+            echo
+            echo "Unsigned builds: on Windows choose More info, then Run anyway."
+          } > notes.md
+          gh release create "nexis-$V" dist/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "NEXIS Mesh $V" --notes-file notes.md --latest

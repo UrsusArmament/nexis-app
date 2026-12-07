@@ -173,6 +173,12 @@ Future<void> showMapTools(
     }),
   ];
 
+  final hidden = team.hiddenTools;
+  final shown = [
+    for (final t in tools)
+      if (!hidden.contains(t.label)) t,
+  ];
+
   return showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
@@ -207,7 +213,7 @@ Future<void> showMapTools(
                   mainAxisSpacing: 8,
                   crossAxisSpacing: 8,
                   children: [
-                    for (final t in tools)
+                    for (final t in shown)
                       _ToolTile(
                         tool: t,
                         dimmed: t.needsTeam && !team.enabled,
@@ -227,6 +233,28 @@ Future<void> showMapTools(
                           t.run(context);
                         },
                       ),
+                    _ToolTile(
+                      tool: _Tool(Icons.tune, 'Add/Remove', (_) {}),
+                      dimmed: false,
+                      onTap: () async {
+                        Navigator.pop(sheet);
+                        await _showCustomizeTools(context, tools);
+                        // Back to the grid, now with the new choice.
+                        if (context.mounted) {
+                          unawaited(
+                            showMapTools(
+                              context,
+                              onChat: onChat,
+                              onDraw: onDraw,
+                              onMeasure: onMeasure,
+                              onGoTo: onGoTo,
+                              mapCenter: mapCenter,
+                              mapArea: mapArea,
+                            ),
+                          );
+                        }
+                      },
+                    ),
                   ],
                 ),
               ],
@@ -237,6 +265,55 @@ Future<void> showMapTools(
     },
   );
 }
+
+/// NEXIS: choose which tools the Tools sheet shows. Shown ones are listed
+/// first, the rest below.
+Future<void> _showCustomizeTools(BuildContext context, List<_Tool> tools) =>
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (c) {
+        final team = c.watch<TeamService>();
+        final hidden = team.hiddenTools;
+        final on = [
+          for (final t in tools)
+            if (!hidden.contains(t.label)) t,
+        ];
+        final off = [
+          for (final t in tools)
+            if (hidden.contains(t.label)) t,
+        ];
+        Widget row(_Tool t, bool shown) => CheckboxListTile(
+          value: shown,
+          secondary: Icon(t.icon, color: t.color),
+          title: Text(t.label),
+          onChanged: (v) => unawaited(team.setToolHidden(t.label, v == false)),
+        );
+        return SafeArea(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(c).size.height * 0.85,
+            ),
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                const ListTile(
+                  title: Text('Add or remove tools'),
+                  subtitle: Text('Ticked tools show on the Tools sheet.'),
+                ),
+                for (final t in on) row(t, true),
+                if (off.isNotEmpty) ...[
+                  const Divider(),
+                  const ListTile(dense: true, title: Text('Not shown')),
+                  for (final t in off) row(t, false),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
 
 Future<ShapeKind?> _pickFenceShape(
   BuildContext context,
