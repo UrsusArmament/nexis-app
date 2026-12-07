@@ -47,3 +47,40 @@ Future<void> nexisCheckPublicLocation(BuildContext context) async {
   );
   if (off == true) await nexisHideLocation(connector);
 }
+
+/// Turns location adverts on.
+Future<void> nexisShowLocation(MeshCoreConnector c) => c.setTelemetryModeBase(
+  c.telemetryModeBase,
+  c.telemetryModeLoc,
+  c.telemetryModeEnv,
+  1,
+  c.multiAcks,
+);
+
+/// Asks before turning location adverts on. True to go ahead.
+Future<bool> nexisConfirmShowLocation(BuildContext context) async {
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      icon: const Icon(Icons.warning_amber, color: Colors.orange),
+      title: const Text('Broadcast your location publicly?'),
+      content: const Text(
+        'By turning this setting on, all MeshCore radios in range can see '
+        'where you are, not just your team. The team key does not hide '
+        'it.\n\n'
+        'Your team gets your position without this.',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(c, false),
+          child: const Text('Cancel'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(c, true),
+          child: const Text('Broadcast anyway'),
+        ),
+      ],
+    ),
+  );
+  return ok == true;
+}

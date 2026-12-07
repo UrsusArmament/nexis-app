@@ -19,6 +19,7 @@ import '../nexis/location_warning.dart';
 import '../nexis/wipe.dart';
 import '../screens/map_screen.dart';
 import '../theme/mesh_theme.dart' show MapPalette;
+import '../widgets/connect_sheet.dart' show showConnectSheet;
 import '../utils/route_transitions.dart';
 import 'tak/atak_plugin_bridge.dart';
 import 'tak/tak_service.dart';
@@ -1659,10 +1660,25 @@ class _SetupTabState extends State<_SetupTab> {
     text: context.read<TeamService>().callsignSetting,
   );
 
+  late final TextEditingController _radioName = TextEditingController(
+    text: context.read<MeshCoreConnector>().selfName ?? '',
+  );
+
   @override
   void dispose() {
     _callsign.dispose();
+    _radioName.dispose();
     super.dispose();
+  }
+
+  /// NEXIS: renames the radio (its advertised name).
+  Future<void> _applyRadioName() async {
+    final c = context.read<MeshCoreConnector>();
+    final name = _radioName.text.trim();
+    if (!c.isConnected || name.isEmpty || name == c.selfName) return;
+    await c.setNodeName(name);
+    await c.refreshDeviceInfo();
+    if (mounted) _say('Radio name updated.');
   }
 
   void _say(String text) => ScaffoldMessenger.of(
@@ -1723,11 +1739,98 @@ class _SetupTabState extends State<_SetupTab> {
   Future<void> _createTeam() async {
     if (!await _readyForTeam() || !mounted) return;
     if (!await showTeamKeyDialog(context, create: true) || !mounted) return;
-    // The creator hands out the QR code or key before moving on.
-    await showTeamSetupShare(context);
-    if (!mounted) return;
     await nexisCheckPublicLocation(context);
     if (mounted) widget.onTeamReady();
+  }
+
+  /// NEXIS: the position switches depend on each other. Team mode off or
+  /// sharing off turns off radio-only, the radio's GPS and the public
+  /// broadcast. Radio-only on turns on sharing and the radio's GPS. The
+  /// radio's GPS off turns off radio-only and the public broadcast.
+  Future<void> _stopPosition() async {
+    final team = context.read<TeamService>();
+    final radio = context.read<MeshCoreConnector>();
+    if (team.radioGpsOnly) await team.setRadioGpsOnly(false);
+    if (nexisLocationPublic(radio)) await nexisHideLocation(radio);
+    if (radio.currentCustomVars?['gps'] == '1') {
+      await radio.setCustomVar('gps:0');
+    }
+  }
+
+  Future<void> _setTeamMode(bool v) async {
+    await context.read<TeamService>().configure(enabled: v);
+    if (!v) await _stopPosition();
+  }
+
+  Future<void> _setShare(bool v) async {
+    await context.read<TeamService>().configure(sharePosition: v);
+    if (!v) await _stopPosition();
+  }
+
+  Future<void> _setRadioOnly(bool v) async {
+    final team = context.read<TeamService>();
+    final radio = context.read<MeshCoreConnector>();
+    if (v && !team.sharePosition) await team.configure(sharePosition: true);
+    await team.setRadioGpsOnly(v);
+    if (v && radio.currentCustomVars?['gps'] == '0') {
+      await radio.setCustomVar('gps:1');
+    }
+  }
+
+  Future<void> _setRadioGps(bool v) async {
+    final team = context.read<TeamService>();
+    final radio = context.read<MeshCoreConnector>();
+    await radio.setCustomVar(v ? 'gps:1' : 'gps:0');
+    if (v) return;
+    if (team.radioGpsOnly) await team.setRadioGpsOnly(false);
+    if (nexisLocationPublic(radio)) await nexisHideLocation(radio);
+  }
+
+  Future<void> _setPublicLocation(bool v) async {
+    final radio = context.read<MeshCoreConnector>();
+    if (!v) return nexisHideLocation(radio);
+    if (!await nexisConfirmShowLocation(context)) return;
+    await nexisShowLocation(radio);
+  }
+
+  /// NEXIS: which radio, connected or not, with a Connect or Disconnect button.
+  Widget _radioCard(BuildContext context, MeshCoreConnector radio) {
+    final busy =
+        radio.state == MeshCoreConnectionState.connecting ||
+        radio.state == MeshCoreConnectionState.scanning ||
+        radio.state == MeshCoreConnectionState.disconnecting;
+    final on = radio.isConnected;
+    final battery = radio.batteryPercent;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: ListTile(
+        leading: Icon(
+          on ? Icons.radio : Icons.portable_wifi_off,
+          color: on ? Colors.green : Theme.of(context).colorScheme.error,
+        ),
+        title: Text(on ? radio.deviceDisplayName : 'No radio connected'),
+        subtitle: Text(
+          busy
+              ? 'Working…'
+              : on
+              ? 'Connected${battery != null ? ' · battery $battery%' : ''}'
+              : 'Connect your radio to use team mode.',
+        ),
+        trailing: on
+            ? OutlinedButton(
+                onPressed: busy
+                    ? null
+                    : () => unawaited(radio.disconnect(manual: true)),
+                child: const Text('Disconnect'),
+              )
+            : FilledButton(
+                onPressed: busy
+                    ? null
+                    : () => unawaited(showConnectSheet(context)),
+                child: const Text('Connect'),
+              ),
+      ),
+    );
   }
 
   Widget _section(
@@ -1777,9 +1880,17 @@ class _SetupTabState extends State<_SetupTab> {
     final team = context.watch<TeamService>();
     final channels = team.candidateChannels;
     final current = team.teamChannel;
+    final radio = context.watch<MeshCoreConnector>();
+    final radioHasGps = radio.currentCustomVars?.containsKey('gps') ?? false;
+    final radioGpsOn = radio.currentCustomVars?['gps'] == '1';
+    final canPosition = team.enabled && team.sharePosition;
+    if (_radioName.text.isEmpty && (radio.selfName ?? '').isNotEmpty) {
+      _radioName.text = radio.selfName!;
+    }
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
+        _radioCard(context, radio),
         _section(context, 1, 'You', done: team.callsignSetting.isNotEmpty, [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -1798,6 +1909,23 @@ class _SetupTabState extends State<_SetupTab> {
                   unawaited(team.configure(callsign: _callsign.text));
                 }
               },
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            child: TextField(
+              controller: _radioName,
+              enabled: context.watch<MeshCoreConnector>().isConnected,
+              maxLength: 31,
+              decoration: InputDecoration(
+                labelText: 'Radio name',
+                helperText: context.watch<MeshCoreConnector>().isConnected
+                    ? null
+                    : 'Greyed out: no radio connected.',
+                border: const OutlineInputBorder(),
+              ),
+              onSubmitted: (_) => unawaited(_applyRadioName()),
+              onTapOutside: (_) => unawaited(_applyRadioName()),
             ),
           ),
           ExpansionTile(
@@ -1881,7 +2009,18 @@ class _SetupTabState extends State<_SetupTab> {
               title: Text('No team yet'),
               subtitle: Text('Join your team or create a new one.'),
             )
-          else
+          else if (current != null)
+            ListTile(
+              leading: const Icon(Icons.verified_user, color: Colors.green),
+              title: const Text('Team ID active'),
+              subtitle: Text(current.name),
+              trailing: OutlinedButton.icon(
+                icon: const Icon(Icons.qr_code_2),
+                label: Text(context.l10n.teamSetup_share),
+                onPressed: () => unawaited(showTeamSetupShare(context)),
+              ),
+            ),
+          if (channels.length > 1 || (channels.isNotEmpty && current == null))
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: DropdownButtonFormField<int>(
@@ -1922,13 +2061,6 @@ class _SetupTabState extends State<_SetupTab> {
                   label: const Text('Create team'),
                   onPressed: () => unawaited(_createTeam()),
                 ),
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.qr_code_2),
-                  label: Text(context.l10n.teamSetup_share),
-                  onPressed: current == null
-                      ? null
-                      : () => unawaited(showTeamSetupShare(context)),
-                ),
               ],
             ),
           ),
@@ -1937,7 +2069,9 @@ class _SetupTabState extends State<_SetupTab> {
           SwitchListTile(
             title: const Text('Team mode'),
             subtitle: Text(
-              team.enabled
+              current == null && !team.enabled
+                  ? 'Greyed out: join or create a team first.'
+                  : team.enabled
                   ? (team.inactiveReason ??
                         'On. Your team sees you on the map.')
                   : 'Share your position, pins, reports and alerts with the team.',
@@ -1945,38 +2079,84 @@ class _SetupTabState extends State<_SetupTab> {
             value: team.enabled,
             onChanged: current == null && !team.enabled
                 ? null
-                : (v) => unawaited(team.configure(enabled: v)),
+                : (v) => unawaited(_setTeamMode(v)),
           ),
           SwitchListTile(
             title: const Text('Share my position'),
             subtitle: Text(
-              team.gpsProblem ??
-                  (team.radioGpsOnly
-                      ? 'Radio GPS. About every 90 s while moving, every 10 min '
-                            'when still.'
-                      : 'Phone GPS (radio GPS as a fallback). About every 90 s '
-                            'while moving, every 10 min when still, and at once '
-                            'on a sharp turn.'),
+              !team.enabled
+                  ? 'Greyed out: turn on Team mode first.'
+                  : team.gpsProblem ??
+                        (team.radioGpsOnly
+                            ? 'Radio GPS. About every 90 s while moving, '
+                                  'every 10 min when still.'
+                            : 'Phone GPS (radio GPS as a fallback). About '
+                                  'every 90 s while moving, every 10 min when '
+                                  'still, and at once on a sharp turn.'),
             ),
             value: team.sharePosition,
-            onChanged: (v) => unawaited(team.configure(sharePosition: v)),
+            onChanged: team.enabled ? (v) => unawaited(_setShare(v)) : null,
           ),
           SwitchListTile(
             title: const Text('Radio GPS only'),
             subtitle: Text(
-              team.radioGpsOnly && team.fix == null
+              !canPosition
+                  ? 'Greyed out: turn on Share my position first.'
+                  : team.radioGpsOnly && team.fix == null
                   ? 'No position from the radio yet.'
-                  : 'Never use this device\'s GPS. The radio updates about once '
-                        'a minute.',
+                  : 'Never use this device\'s GPS. The radio updates about '
+                        'once a minute.',
             ),
             value: team.radioGpsOnly,
-            onChanged: (v) => unawaited(team.setRadioGpsOnly(v)),
+            onChanged: canPosition ? (v) => unawaited(_setRadioOnly(v)) : null,
+          ),
+          SwitchListTile(
+            title: const Text('Radio GPS on'),
+            subtitle: Text(
+              !canPosition
+                  ? 'Greyed out: turn on Share my position first.'
+                  : !radio.isConnected
+                  ? 'Greyed out: no radio connected.'
+                  : !radioHasGps
+                  ? 'Greyed out: this radio did not report a GPS setting. It '
+                        'may have no GPS module, or its firmware does not '
+                        'support it.'
+                  : 'Powers the GPS module in the radio. Needs open sky and '
+                        'a few minutes for the first fix.',
+            ),
+            value: radioGpsOn,
+            onChanged: canPosition && radio.isConnected && radioHasGps
+                ? (v) => unawaited(_setRadioGps(v))
+                : null,
+          ),
+          SwitchListTile(
+            title: const Text('Broadcast location publicly'),
+            subtitle: Text(
+              !canPosition
+                  ? 'Greyed out: turn on Share my position first.'
+                  : !radio.isConnected
+                  ? 'Greyed out: no radio connected.'
+                  : !radioGpsOn
+                  ? 'Greyed out: turn on Radio GPS first.'
+                  : 'WARNING: by turning this setting on, all MeshCore radios '
+                        'in range can see where you are, not just your team. '
+                        'Your team gets your position without this.',
+              style: canPosition && radio.isConnected && radioGpsOn
+                  ? TextStyle(color: Theme.of(context).colorScheme.error)
+                  : null,
+            ),
+            value: nexisLocationPublic(radio),
+            onChanged: canPosition && radio.isConnected && radioGpsOn
+                ? (v) => unawaited(_setPublicLocation(v))
+                : null,
           ),
           ListTile(
             leading: const Icon(Icons.replay),
             title: const Text('Resend my pins and drawings'),
-            subtitle: const Text(
-              'For teammates who joined after you dropped them.',
+            subtitle: Text(
+              team.active
+                  ? 'For teammates who joined after you dropped them.'
+                  : 'Greyed out: ${team.inactiveReason ?? 'turn on Team mode first.'}',
             ),
             onTap: team.active
                 ? () async {
