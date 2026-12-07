@@ -337,6 +337,8 @@ jobs:
           retention-days: 30
 
   macos:
+    # NEXIS: not built for now (no Apple release yet, and Mac runners are scarce).
+    if: false
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
@@ -436,6 +438,8 @@ jobs:
           retention-days: 30
 
   ios:
+    # NEXIS: not built for now (no Apple release yet, and Mac runners are scarce).
+    if: false
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
