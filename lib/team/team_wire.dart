@@ -802,8 +802,8 @@ class TeamBeaconPolicy {
 
   const TeamBeaconPolicy({
     this.minInterval = const Duration(seconds: 30),
-    this.movingInterval = const Duration(seconds: 90),
-    this.stillInterval = const Duration(minutes: 10),
+    this.movingInterval = const Duration(seconds: 60),
+    this.stillInterval = const Duration(minutes: 2),
     this.movingSpeedMps = 0.8,
     this.turnDegrees = 35,
     this.distanceMeters = 75,

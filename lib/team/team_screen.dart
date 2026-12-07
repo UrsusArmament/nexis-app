@@ -18,9 +18,9 @@ import '../nexis/team_key_dialog.dart';
 import '../nexis/location_warning.dart';
 import '../nexis/wipe.dart';
 import '../screens/map_screen.dart';
+import '../utils/route_transitions.dart';
 import '../theme/mesh_theme.dart' show MapPalette;
 import '../widgets/connect_sheet.dart' show showConnectSheet;
-import '../utils/route_transitions.dart';
 import 'tak/atak_plugin_bridge.dart';
 import 'tak/tak_service.dart';
 import 'drone_detector.dart';
@@ -58,9 +58,8 @@ class TeamScreen extends StatelessWidget {
     this.fromMap = false,
   });
 
-  /// To the map once a team is set up: back to the map this was opened from,
-  /// or (opened from Contacts
-  /// or Channels) that home screen switched to the map, as the
+  /// To the map: back to the map this was opened from, or (opened from
+  /// Contacts or Channels) that home screen switched to the map, as the
   /// bottom bar's Map does.
   void _openMap(BuildContext context) {
     final nav = Navigator.of(context);
@@ -149,7 +148,7 @@ class TeamScreen extends StatelessWidget {
               WatchTab(focusKey: watchFocusKey),
               Builder(
                 builder: (context) =>
-                    _SetupTab(onTeamReady: () => _openMap(context)),
+                    _SetupTab(onDone: () => _openMap(context)),
               ),
             ],
           ),
@@ -205,7 +204,7 @@ class _Onboarding extends StatelessWidget {
         step(
           Icons.my_location,
           'Turn on team mode',
-          'Your position goes out about every 90 s while moving.',
+          'Your position goes out about every 60 s while moving.',
         ),
         const SizedBox(height: 16),
         FilledButton.icon(
@@ -1649,8 +1648,8 @@ class _ReportsTabState extends State<_ReportsTab> {
 // ------------------------------------------------------------------- setup
 
 class _SetupTab extends StatefulWidget {
-  final VoidCallback onTeamReady;
-  const _SetupTab({required this.onTeamReady});
+  final VoidCallback onDone;
+  const _SetupTab({required this.onDone});
   @override
   State<_SetupTab> createState() => _SetupTabState();
 }
@@ -1733,14 +1732,14 @@ class _SetupTabState extends State<_SetupTab> {
         : await showTeamKeyDialog(context, create: false);
     if (!done || !mounted) return;
     await nexisCheckPublicLocation(context);
-    if (mounted) widget.onTeamReady();
+    if (mounted) _say('Team ready. Check Go live below, then open the map.');
   }
 
   Future<void> _createTeam() async {
     if (!await _readyForTeam() || !mounted) return;
     if (!await showTeamKeyDialog(context, create: true) || !mounted) return;
     await nexisCheckPublicLocation(context);
-    if (mounted) widget.onTeamReady();
+    if (mounted) _say('Team ready. Check Go live below, then open the map.');
   }
 
   /// NEXIS: the position switches depend on each other. Team mode off or
@@ -1773,7 +1772,7 @@ class _SetupTabState extends State<_SetupTab> {
     if (v && !team.sharePosition) await team.configure(sharePosition: true);
     await team.setRadioGpsOnly(v);
     if (v && radio.currentCustomVars?['gps'] == '0') {
-      await radio.setCustomVar('gps:1');
+      await _setRadioGps(true);
     }
   }
 
@@ -1781,7 +1780,12 @@ class _SetupTabState extends State<_SetupTab> {
     final team = context.read<TeamService>();
     final radio = context.read<MeshCoreConnector>();
     await radio.setCustomVar(v ? 'gps:1' : 'gps:0');
-    if (v) return;
+    if (v) {
+      // NEXIS: the radio reads its GPS every 60 s unless set shorter.
+      final cur = int.tryParse(radio.currentCustomVars?['gps_interval'] ?? '');
+      if (cur == null || cur > 60) await radio.setCustomVar('gps_interval:60');
+      return;
+    }
     if (team.radioGpsOnly) await team.setRadioGpsOnly(false);
     if (nexisLocationPublic(radio)) await nexisHideLocation(radio);
   }
@@ -2088,10 +2092,10 @@ class _SetupTabState extends State<_SetupTab> {
                   ? 'Greyed out: turn on Team mode first.'
                   : team.gpsProblem ??
                         (team.radioGpsOnly
-                            ? 'Radio GPS. About every 90 s while moving, '
-                                  'every 10 min when still.'
+                            ? 'Radio GPS. About every 60 s while moving, '
+                                  'every 2 min when still.'
                             : 'Phone GPS (radio GPS as a fallback). About '
-                                  'every 90 s while moving, every 10 min when '
+                                  'every 60 s while moving, every 2 min when '
                                   'still, and at once on a sharp turn.'),
             ),
             value: team.sharePosition,
@@ -2177,6 +2181,18 @@ class _SetupTabState extends State<_SetupTab> {
           const Card(
             child: Padding(padding: EdgeInsets.all(12), child: _TakSettings()),
           ),
+        // NEXIS: settings save as they change; this carries on to the map.
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: FilledButton.icon(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+            ),
+            icon: const Icon(Icons.map),
+            label: const Text('Save and open map'),
+            onPressed: widget.onDone,
+          ),
+        ),
         // NEXIS: removes keys and all data, after two warnings.
         Padding(
           padding: const EdgeInsets.only(top: 12),

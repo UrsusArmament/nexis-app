@@ -269,10 +269,10 @@ void main() {
       );
       expect(send(10, v: 3, turn: 90), isFalse); // under the minimum
       expect(send(40, v: 3, turn: 90), isTrue); // sharp turn
-      expect(send(100, v: 3), isTrue); // moving
-      expect(send(100), isFalse); // still
+      expect(send(70, v: 3), isTrue); // moving
+      expect(send(100), isFalse); // still, not due
       expect(send(50, m: 200), isTrue); // moved far
-      expect(send(601), isTrue); // still, but due
+      expect(send(121), isTrue); // still, but due
     });
   });
 

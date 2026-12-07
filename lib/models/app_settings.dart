@@ -377,7 +377,7 @@ class AppSettings {
     this.notifyOnNewAdvert = true,
     this.notifyAdvertAlerts = false,
     this.autoSendZeroHopAdvertOnGpsUpdate = false,
-    this.gpsIntervalSeconds = 900,
+    this.gpsIntervalSeconds = 60,
     this.autoRouteRotationEnabled = true,
     this.maxRouteWeight = defaultMaxRouteWeight,
     this.initialRouteWeight = defaultInitialRouteWeight,
@@ -677,7 +677,7 @@ class AppSettings {
       autoSendZeroHopAdvertOnGpsUpdate:
           json['auto_send_zero_hop_advert_on_gps_update'] as bool? ?? false,
       gpsIntervalSeconds:
-          (json['gps_interval_seconds'] as num?)?.toInt() ?? 900,
+          (json['gps_interval_seconds'] as num?)?.toInt() ?? 60,
       autoRouteRotationEnabled:
           json['auto_route_rotation_enabled'] as bool? ?? true,
       maxRouteWeight:

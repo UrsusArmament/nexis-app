@@ -286,7 +286,7 @@ class _NexisStatusPanelState extends State<NexisStatusPanel> {
                   row(
                     count > 0,
                     'Teammates',
-                    '$live live, $count heard in the last hour',
+                    '$live live, $count heard in the last 20 min',
                   ),
                   if (nexisLocationPublic(connector)) ...[
                     row(false, 'YOUR radio', 'location is public'),

@@ -7,8 +7,8 @@ How teammates get onto the Team list and map, and stay there. It works the same 
 Each member sends a position beacon on the team channel:
 
 - when they first join, or change their callsign, role, colour or status;
-- while moving: every 90 seconds, at turns, or after 75 m;
-- while still: every 10 minutes.
+- while moving: every 60 seconds, at turns, or after 75 m;
+- while still: every 2 minutes.
 
 A phone uses its own GPS. A phone that isn't moving gets no new GPS fixes, so its last fix keeps standing for its position for up to 30 minutes, and the app asks for a fresh fix every 5 minutes. Before, a still phone counted as having no position after 2 minutes. If its radio had no position either, the phone stopped beaconing, and teammates saw it go stale and then disappear.
 
@@ -16,7 +16,7 @@ A phone uses its own GPS. A phone that isn't moving gets no new GPS fixes, so it
 
 A member with no GPS fix and no location set still beacons, so they're on the Team list. A standalone without GPS or a set location used to send nothing, so it didn't show at all, though its SOS still came through. That beacon is the same message with latitude and longitude both `0x7FFFFFFF`, which is out of range on purpose: app versions and standalones from before this reject it, as they always did.
 
-- It's sent when joining or changing callsign, role, colour or status, then every 10 minutes, or every minute while an alert is up.
+- It's sent when joining or changing callsign, role, colour or status, then every 2 minutes, or every minute while an alert is up.
 - In the list the member shows **no position** instead of a range. Their sheet has no coordinates, Bloodhound or Map.
 - They aren't drawn on the map, and don't count for the nearest teammate or a message's reach map.
 - If they had a position before, it stays (their last known), and everything else (battery, status, SOS) updates.
@@ -38,8 +38,8 @@ Older app versions and standalones ignore the extra bytes.
 
 | | Last beacon |
 | --- | --- |
-| Live | under 25 minutes ago (two missed still beacons) |
-| Stale | under an hour ago |
+| Live | under 6 minutes ago (three missed still beacons) |
+| Stale | under 20 minutes ago |
 | Lost | older |
 
 On the team list, stale teammates are greyed out. Lost ones move to a collapsed **Not heard lately (N)** section at the bottom, and they're off the map and AR until their next beacon puts them back. Wadamesh TAK standalones list them the same way, and already left lost teammates off the map.

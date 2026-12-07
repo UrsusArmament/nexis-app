@@ -46,8 +46,8 @@ class TeamMember {
   Duration get age => DateTime.now().difference(heard);
 
   /// ATAK-style freshness: live, stale, or lost. A member who isn't moving
-  /// beacons every 10 minutes, so live covers two of those going missing
-  /// (a busy mesh loses some) and stale an hour.
+  /// beacons every 2 minutes, so live covers three of those going missing
+  /// (a busy mesh loses some) and stale 20 minutes.
   TeamFreshness get freshness => age < teamLiveFor
       ? TeamFreshness.live
       : age < teamStaleFor
@@ -59,8 +59,8 @@ enum TeamFreshness { live, stale, lost }
 
 /// How long a teammate counts as live, then stale, after their last beacon
 /// (Wadamesh TAK's TeamCore uses the same).
-const Duration teamLiveFor = Duration(minutes: 25);
-const Duration teamStaleFor = Duration(minutes: 60);
+const Duration teamLiveFor = Duration(minutes: 6);
+const Duration teamStaleFor = Duration(minutes: 20);
 
 /// Where this phone's position comes from right now.
 enum TeamFixSource { none, phone, radio, atak }
@@ -732,7 +732,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   ];
 
   /// Teammates to draw on the map and in AR: [members] heard within the last
-  /// hour. A lost one ([TeamFreshness.lost]) comes back with its next beacon;
+  /// 20 minutes. A lost one ([TeamFreshness.lost]) comes back with its next beacon;
   /// the team list keeps it under "Not heard lately".
   List<TeamMember> get mapMembers => [
     for (final m in members)
