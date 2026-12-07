@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../theme/mesh_theme.dart' show MeshPalette;
+
 /// The NEXIS Mesh mark at the top left of every main tab: the bear head with
 /// "NEXIS Mesh by Ursus Works", on two lines where the screen is narrow.
 class NexisBrand extends StatelessWidget {
@@ -19,7 +21,21 @@ class NexisBrand extends StatelessWidget {
       'NEXIS Mesh',
       style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800),
     );
-    const maker = Text('by Ursus Works', style: TextStyle(fontSize: 11));
+    final maker = Text.rich(
+      TextSpan(
+        text: 'by Ursus ',
+        children: [
+          TextSpan(
+            text: 'Works',
+            style: TextStyle(
+              color: MeshPalette.blue,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+      style: const TextStyle(fontSize: 11),
+    );
     return Semantics(
       label: 'NEXIS Mesh by Ursus Works',
       excludeSemantics: true,
@@ -36,10 +52,10 @@ class NexisBrand extends StatelessWidget {
                 child: DefaultTextStyle.merge(
                   style: TextStyle(color: color, height: 1.15),
                   child: wide
-                      ? const Row(
-                          children: [name, SizedBox(width: 4), maker],
+                      ? Row(
+                          children: [name, const SizedBox(width: 4), maker],
                         )
-                      : const Column(
+                      : Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [name, maker],

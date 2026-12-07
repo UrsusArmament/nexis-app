@@ -11,6 +11,7 @@ void main() {
     int teammates = 3,
     bool myLocationPublic = false,
     List<String> publicTeammates = const [],
+    Duration? radioGpsQuiet,
   }) => nexisStatus(
     connected: connected,
     teamSetUp: teamSetUp,
@@ -20,6 +21,7 @@ void main() {
     teammates: teammates,
     myLocationPublic: myLocationPublic,
     publicTeammates: publicTeammates,
+    radioGpsQuiet: radioGpsQuiet,
   );
 
   test('red, yellow or green, with the first thing that is wrong', () {
@@ -30,6 +32,10 @@ void main() {
     expect(status(firmwareOk: false), (red, 'Update radio'));
     expect(status(sharing: false, hasPosition: false), (yellow, 'Not sharing'));
     expect(status(hasPosition: false), (yellow, 'No GPS'));
+    expect(status(radioGpsQuiet: const Duration(minutes: 7)), (
+      yellow,
+      'Radio GPS silent 7 min',
+    ));
     expect(status(teammates: 0), (yellow, 'No teammates heard'));
     expect(status(myLocationPublic: true), (yellow, 'Your location is public'));
     expect(status(publicTeammates: ['Bravo']), (

@@ -25,6 +25,7 @@ enum NexisStatusLevel { ok, warning, error }
   required int teammates,
   bool myLocationPublic = false,
   List<String> publicTeammates = const [],
+  Duration? radioGpsQuiet,
 }) {
   if (!connected) return (NexisStatusLevel.error, 'No radio');
   if (!teamSetUp) return (NexisStatusLevel.error, 'No team');
@@ -33,6 +34,12 @@ enum NexisStatusLevel { ok, warning, error }
     return (NexisStatusLevel.warning, 'Your location is public');
   }
   if (!sharing) return (NexisStatusLevel.warning, 'Not sharing');
+  if (radioGpsQuiet != null) {
+    return (
+      NexisStatusLevel.warning,
+      'Radio GPS silent ${radioGpsQuiet.inMinutes} min',
+    );
+  }
   if (!hasPosition) return (NexisStatusLevel.warning, 'No GPS');
   if (publicTeammates.isNotEmpty) {
     return (
@@ -82,6 +89,7 @@ List<String> _publicTeammates(TeamService team) => [
   teammates: _teammates(team),
   myLocationPublic: nexisLocationPublic(connector),
   publicTeammates: _publicTeammates(team),
+  radioGpsQuiet: team.radioGpsStalled ? team.radioGpsQuietFor : null,
 );
 
 /// Rebuilds on changes, and every few seconds since a GPS fix can go stale
@@ -268,9 +276,13 @@ class _NexisStatusPanelState extends State<NexisStatusPanel> {
                     critical: true,
                   ),
                   row(
-                    fix != null,
+                    fix != null && !team.radioGpsStalled,
                     'GPS',
-                    switch (fix?.source) {
+                    team.radioGpsStalled
+                        ? 'radio GPS has sent no new position for '
+                              '${team.radioGpsQuietFor!.inMinutes} min. Check '
+                              'the module, or get a clear view of the sky.'
+                        : switch (fix?.source) {
                       TeamFixSource.phone =>
                         'this device, ±${fix!.accuracy.round()} m',
                       TeamFixSource.radio => 'from the radio',

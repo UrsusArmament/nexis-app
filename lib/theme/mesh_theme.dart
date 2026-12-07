@@ -40,21 +40,23 @@ class MeshPalette {
   static const alertBg = Color(0x1FEF4444);
   static const alertLine = Color(0x66EF4444);
 
-  // Blue — primary map/app accent
-  static const blue = Color(0xFF0EA5E9);
-  static const blueDim = Color(0xFF0284C7);
-  static const blueBg = Color(0x290EA5E9);
-  static const blueLine = Color(0x800EA5E9);
+  // NEXIS: the Ursus gold (#C8922A) is the app and map accent. These keep
+  // their old "blue" names so every screen that used the blue follows.
+  static const blue = Color(0xFFC8922A);
+  static const blueDim = Color(0xFFA87820);
+  static const blueBg = Color(0x29C8922A);
+  static const blueLine = Color(0x80C8922A);
+  static const onAccent = Color(0xFF0A0A08);
 
   // Magenta
   static const magenta = Color(0xFFDE7FDB);
   static const magentaBg = Color(0x1CDE7FDB);
   static const magentaLine = Color(0x47DE7FDB);
 
-  // Me bubble (dusk blue)
-  static const me = Color(0xFF0C4A6E);
-  static const meBorder = Color(0xFF0369A1);
-  static const meInk = Color(0xFFF0F9FF);
+  // Me bubble (dark gold)
+  static const me = Color(0xFF4A3410);
+  static const meBorder = Color(0xFF8A6420);
+  static const meInk = Color(0xFFFBF3E2);
 
   // ── Light variant (used when user explicitly picks light theme)
   static const lightBg = Color(0xFFF4F6F8);
@@ -64,7 +66,7 @@ class MeshPalette {
   static const lightInk = Color(0xFF10161B);
   static const lightInk2 = Color(0xFF3C4853);
   static const lightInk3 = Color(0xFF69767F);
-  static const lightBlue = Color(0xFF2F6EA8);
+  static const lightBlue = Color(0xFF7A520A);
 }
 
 /// High-contrast semantic colors for UI rendered over variable map tiles.
@@ -164,12 +166,14 @@ const ColorFilter redLightFilter = ColorFilter.matrix(<double>[
 /// Radii used consistently across the app.
 class MeshRadii {
   MeshRadii._();
-  static const xs = 6.0;
-  static const sm = 10.0;
-  static const md = 14.0;
-  static const lg = 18.0;
-  static const xl = 24.0;
-  static const pill = 999.0;
+  // NEXIS: squared-off corners, like gear rather than a chat app. Buttons,
+  // chips, cards, sheets and message bubbles all take these.
+  static const xs = 2.0;
+  static const sm = 3.0;
+  static const md = 3.0;
+  static const lg = 4.0;
+  static const xl = 4.0;
+  static const pill = 3.0;
 }
 
 /// Map colors. The stock themes keep the map's own high-contrast palette;
@@ -271,8 +275,8 @@ class MeshTheme {
   static ThemeData dark() {
     const scheme = ColorScheme.dark(
       primary: MeshPalette.blue,
-      onPrimary: Colors.white,
-      primaryContainer: Color(0xFF075985),
+      onPrimary: MeshPalette.onAccent,
+      primaryContainer: Color(0xFF5A3F0C),
       onPrimaryContainer: Colors.white,
       secondary: MeshPalette.magenta,
       onSecondary: Colors.white,
@@ -315,8 +319,8 @@ class MeshTheme {
     const scheme = ColorScheme.light(
       primary: MeshPalette.lightBlue,
       onPrimary: Colors.white,
-      primaryContainer: Color(0xFFD3E4F5),
-      onPrimaryContainer: Color(0xFF12354F),
+      primaryContainer: Color(0xFFF3E3BF),
+      onPrimaryContainer: Color(0xFF3A2606),
       secondary: Color(0xFF8C4A8A),
       onSecondary: Colors.white,
       secondaryContainer: Color(0xFFEFD6EE),
@@ -458,11 +462,12 @@ class MeshTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
-          fontFamily: MeshFonts.sans,
-          fontFamilyFallback: MeshFonts.sansFallback,
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
-          letterSpacing: -0.2,
+          // NEXIS: monospace titles.
+          fontFamily: MeshFonts.mono,
+          fontFamilyFallback: MeshFonts.monoFallback,
+          fontSize: 17,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.4,
           color: scheme.onSurface,
         ),
         iconTheme: IconThemeData(color: scheme.onSurface),
@@ -786,11 +791,12 @@ class MeshTheme {
   /// to keep the "label" feel that section headers rely on.
   static TextStyle accentLabel({Color? color, double? fontSize}) {
     return TextStyle(
-      fontFamily: MeshFonts.sans,
-      fontFamilyFallback: MeshFonts.sansFallback,
+      // NEXIS: monospace section labels.
+      fontFamily: MeshFonts.mono,
+      fontFamilyFallback: MeshFonts.monoFallback,
       fontSize: fontSize ?? 11,
       fontWeight: FontWeight.w700,
-      letterSpacing: 0.6,
+      letterSpacing: 0.8,
       color: color,
     );
   }

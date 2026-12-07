@@ -6,6 +6,7 @@ import 'package:meshcore_open/widgets/elements_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../nexis/ble_pin.dart';
+import '../team/map_tools.dart' show showTeamTrackHistory;
 import '../services/companion_firmware_inspector.dart';
 import 'companion_update_screen.dart';
 
@@ -180,6 +181,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         builder: (_) => const MessageFilterSettingsScreen(),
                       ),
                     ),
+                  ),
+                  const Divider(height: 1, indent: 16),
+                  // NEXIS: the same sheet as Tools > Track History on the map.
+                  MeshNavTile(
+                    icon: Icons.timeline,
+                    title: 'Track history',
+                    subtitle: 'Record, show, and how long tracks are kept',
+                    onTap: () => showTeamTrackHistory(context),
                   ),
                 ],
               ),

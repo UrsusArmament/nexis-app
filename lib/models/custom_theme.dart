@@ -103,7 +103,7 @@ class CustomTheme {
       id: json['id'] as String? ?? '',
       name: (json['name'] as String? ?? '').trim(),
       background: parseHexColor(json['background']) ?? const Color(0xFF0B1220),
-      accent: parseHexColor(json['accent']) ?? const Color(0xFF0EA5E9),
+      accent: parseHexColor(json['accent']) ?? const Color(0xFFC8922A),
       icons: parseThemeIcons(json['icons']),
       chatBackground: ChatBackground.fromJson(json['chat_background']),
       chatBackgroundEverywhere: json['chat_background_everywhere'] == true,

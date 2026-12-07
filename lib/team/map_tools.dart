@@ -127,7 +127,7 @@ Future<void> showMapTools(
     }, needsTeam: true),
     _Tool(Icons.straighten, 'Range & Bearing', (_) => onMeasure()),
     _Tool(Icons.my_location, 'Go To', (c) => _showGoTo(c, team, onGoTo)),
-    _Tool(Icons.timeline, 'Track History', (c) => _showTrackHistory(c)),
+    _Tool(Icons.timeline, 'Track History', (c) => showTeamTrackHistory(c)),
     if (nexisDuplicateTools) ...[
       _Tool(
         Icons.download_for_offline_outlined,
@@ -652,7 +652,7 @@ String _duration(Duration d) => d.inHours > 0
     ? '${d.inHours} h ${d.inMinutes % 60} min'
     : '${d.inMinutes} min';
 
-Future<void> _showTrackHistory(
+Future<void> showTeamTrackHistory(
   BuildContext context,
 ) => showModalBottomSheet<void>(
   context: context,
@@ -686,6 +686,25 @@ Future<void> _showTrackHistory(
               title: const Text('Show tracks on the map'),
               value: team.showTracks,
               onChanged: (v) => team.setShowTracks(v),
+            ),
+            ListTile(
+              title: const Text('Keep tracks for'),
+              subtitle: const Text(
+                'Older points are dropped. A point is added every 30 m.',
+              ),
+              trailing: DropdownButton<Duration>(
+                value: team.trackKeep,
+                items: [
+                  for (final d in TeamService.trackKeepChoices)
+                    DropdownMenuItem(
+                      value: d,
+                      child: Text(d.inHours == 1 ? '1 hour' : '${d.inHours} hours'),
+                    ),
+                ],
+                onChanged: (d) {
+                  if (d != null) unawaited(team.setTrackKeep(d));
+                },
+              ),
             ),
             const Divider(),
             ListTile(

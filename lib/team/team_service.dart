@@ -141,6 +141,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   static const _kRecordTrack = 'team_record_track';
   static const _kShowTracks = 'team_show_tracks';
   static const _kMyTrack = 'team_my_track_v1';
+  static const _kTrackKeep = 'team_track_keep_min';
 
   bool _enabled = false;
   int? _channelIndex;
@@ -272,7 +273,11 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
       _showTracks = p.getBool(_kShowTracks) ?? true;
       _routingServer = p.getString(_kRoutingServer) ?? '';
       _voice = p.getBool(_kRoadVoice) ?? true;
+      _trackKeep = Duration(
+        minutes: (p.getInt(_kTrackKeep) ?? 240).clamp(30, 1440),
+      );
       _myTrack.addAll(decodeTeamTrack(p.getString(_kMyTrack) ?? ''));
+      _pruneMyTrack();
       _loadMembers(p);
       _hidden.addAll(p.getStringList(_kHidden) ?? const <String>[]);
       for (final b64 in p.getStringList(_kMarkers) ?? const <String>[]) {
@@ -399,9 +404,44 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   bool get showTracks => _showTracks;
 
   /// This phone's recorded track, oldest first.
-  List<(double, double, DateTime)> get myTrack => List.unmodifiable(_myTrack);
+  List<(double, double, DateTime)> get myTrack {
+    _pruneMyTrack();
+    return List.unmodifiable(_myTrack);
+  }
 
-  static const int _myTrackMax = 5000;
+  /// Safety limit; the time window below normally ends a track first.
+  static const int _myTrackMax = 2000;
+
+  /// A point is drawn only once the position has moved this far.
+  static const double trackMinMoveMeters = 30;
+
+  /// How long track points are kept before the oldest are dropped.
+  Duration _trackKeep = const Duration(hours: 4);
+  Duration get trackKeep => _trackKeep;
+
+  static const List<Duration> trackKeepChoices = [
+    Duration(hours: 1),
+    Duration(hours: 2),
+    Duration(hours: 4),
+    Duration(hours: 8),
+    Duration(hours: 12),
+    Duration(hours: 24),
+  ];
+
+  void _pruneMyTrack() {
+    final cutoff = DateTime.now().subtract(_trackKeep);
+    _myTrack.removeWhere((p) => p.$3.isBefore(cutoff));
+    while (_myTrack.length > _myTrackMax) {
+      _myTrack.removeAt(0);
+    }
+  }
+
+  Future<void> setTrackKeep(Duration d) async {
+    _trackKeep = d;
+    _pruneMyTrack();
+    notifyListeners();
+    await _save((p) => p.setInt(_kTrackKeep, d.inMinutes));
+  }
 
   Future<void> setRecordTrack(bool v) async {
     _recordTrack = v;
@@ -442,11 +482,11 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
     final last = _myTrack.isEmpty ? null : _myTrack.last;
     if (last != null &&
         teamDistanceMeters(last.$1, last.$2, f.lat, f.lon) <
-            max(10.0, f.accuracy)) {
+            max(trackMinMoveMeters, f.accuracy)) {
       return;
     }
     _myTrack.add((f.lat, f.lon, f.time));
-    if (_myTrack.length > _myTrackMax) _myTrack.removeAt(0);
+    _pruneMyTrack();
     _trackDirty = true;
     if (DateTime.now().difference(_trackSaved) > const Duration(seconds: 30)) {
       _trackSaved = DateTime.now();
@@ -653,7 +693,8 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
       );
     }
     final lat = _connector.selfLatitude, lon = _connector.selfLongitude;
-    if (lat != null && lon != null && (lat != 0 || lon != 0)) {
+    if (lat != null && lon != null && (lat != 0 || lon != 0) &&
+        !radioGpsStalled) {
       return TeamFix(
         lat: lat,
         lon: lon,
@@ -746,7 +787,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
 
   TeamMember? memberByKey(String key4) => _members[key4];
 
-  static const int _trailMax = 300;
+  static const int _trailMax = 1500;
 
   void _onPosition(TeamPosition p) {
     _noteHeard(p);
@@ -770,8 +811,11 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
     }
     final trail = [...?prev?.trail];
     if (trail.isEmpty ||
-        teamDistanceMeters(trail.last.$1, trail.last.$2, p.lat, p.lon) > 3) {
+        teamDistanceMeters(trail.last.$1, trail.last.$2, p.lat, p.lon) >
+            trackMinMoveMeters) {
       trail.add((p.lat, p.lon, DateTime.now()));
+      final cutoff = DateTime.now().subtract(_trackKeep);
+      trail.removeWhere((t) => t.$3.isBefore(cutoff));
       if (trail.length > _trailMax) trail.removeAt(0);
     }
     _members[p.senderKey4] = TeamMember(
@@ -1198,7 +1242,46 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   int? _chatSeenCount;
   int? _chatSeenChannel;
 
+  // NEXIS: the radio's position as last seen, and when it last changed. A
+  // radio GPS that is on keeps moving by a metre or so even when still, so a
+  // position that stays exactly the same means the module has stopped.
+  double? _radioLat, _radioLon;
+  DateTime? _radioPosAt;
+
+  /// How long a radio with its GPS on may go without a new position before
+  /// Status says so and the position stops being beaconed as current.
+  static const Duration radioGpsQuietLimit = Duration(minutes: 5);
+
+  /// How long the radio's GPS has gone without a new position, or null when
+  /// its GPS is off, the radio isn't connected, or nothing has been seen yet.
+  Duration? get radioGpsQuietFor {
+    if (!_connector.isConnected) return null;
+    if (_connector.currentCustomVars?['gps'] != '1') return null;
+    final at = _radioPosAt;
+    return at == null ? null : DateTime.now().difference(at);
+  }
+
+  /// The radio has its GPS on but has sent no new position for too long.
+  bool get radioGpsStalled {
+    final q = radioGpsQuietFor;
+    return q != null && q >= radioGpsQuietLimit;
+  }
+
+  void _watchRadioPosition() {
+    if (!_connector.isConnected) {
+      _radioLat = _radioLon = _radioPosAt = null;
+      return;
+    }
+    final lat = _connector.selfLatitude, lon = _connector.selfLongitude;
+    if (_radioPosAt == null || lat != _radioLat || lon != _radioLon) {
+      _radioLat = lat;
+      _radioLon = lon;
+      _radioPosAt = DateTime.now();
+    }
+  }
+
   void _onConnectorChanged() {
+    _watchRadioPosition();
     // Channel list or connection changed: refresh UI that depends on it.
     _watchTeamChat();
     notifyListeners();

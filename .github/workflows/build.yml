@@ -181,7 +181,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: nexis-mesh-apk
+          name: NexisMesh-1.0.${{ github.run_number }}-android
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
 
@@ -332,7 +332,7 @@ jobs:
           Get-ChildItem dist
       - uses: actions/upload-artifact@v4
         with:
-          name: desktop-windows
+          name: NexisMesh-1.0.${{ github.run_number }}-desktop-windows
           path: dist/*
           retention-days: 30
 
@@ -701,8 +701,8 @@ jobs:
         run: |
           set -e
           mkdir -p dist
-          cp artifacts/nexis-mesh-apk/app-release.apk dist/nexis-mesh.apk
-          for d in artifacts/desktop-* artifacts/ios; do [ -d "$d" ] && cp "$d"/* dist/; done
+          cp artifacts/NexisMesh-*-android/app-release.apk dist/nexis-mesh.apk
+          for d in artifacts/*desktop-* artifacts/ios; do [ -d "$d" ] && cp "$d"/* dist/; done
           ls -la dist
           build=$((1000 + GITHUB_RUN_NUMBER))
           version="$(sed -n 's/^version:[[:space:]]*\([^+[:space:]]*\).*/\1/p' pubspec.yaml)-tak"

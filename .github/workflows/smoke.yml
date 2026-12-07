@@ -7,7 +7,7 @@ name: Android smoke test
 # settings read). build.yml publishes only when this passes.
 #
 # Called from build.yml with the APK it just built (artifact
-# nexis-mesh-apk), or from deps-update.yml with build: true for a branch.
+# NexisMesh-1.0.N-android), or from deps-update.yml with build: true for a branch.
 
 on:
   workflow_call:
@@ -40,7 +40,8 @@ jobs:
       - if: ${{ !inputs.build }}
         uses: actions/download-artifact@v4
         with:
-          name: nexis-mesh-apk
+          pattern: NexisMesh-*-android
+          merge-multiple: true
           path: apk
       - if: ${{ inputs.build }}
         uses: actions/setup-java@v4
