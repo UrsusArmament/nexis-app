@@ -177,6 +177,12 @@ class ReviewScript {
   // One stored message, for the tests that need a channel with history.
   static const List<ReviewChannelLine> seedChannelMessages = [
     ReviewChannelLine(
+      channelIndex: 0,
+      sender: 'Maya',
+      text: 'Good morning mesh! Anyone on the air?',
+      agoSecs: 5400,
+    ),
+    ReviewChannelLine(
       channelIndex: 1,
       sender: 'Jordan',
       text: 'Planning to leave the trailhead at 8 on Saturday.',
