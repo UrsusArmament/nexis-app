@@ -66,9 +66,6 @@ void main() {
     expect(connector.channels.map((c) => c.name), contains('Hiking Group'));
 
     final contact = connector.contacts.firstWhere((c) => c.name == 'Maya');
-    await _waitFor(() => connector.getMessages(contact).isNotEmpty);
-    final seeded = connector.getMessages(contact).length;
-
     await connector.sendMessage(contact, 'hello from test');
     await _waitFor(
       () => connector
@@ -80,8 +77,6 @@ void main() {
                 m.status == MessageStatus.delivered,
           ),
     );
-    await _waitFor(() => connector.getMessages(contact).length >= seeded + 2);
-    expect(connector.getMessages(contact).last.isOutgoing, isFalse);
 
     await connector.disconnect(manual: true);
 

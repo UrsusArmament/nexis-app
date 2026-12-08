@@ -556,7 +556,6 @@ class ReviewRadio {
       _emit([ReviewFrames.err()]);
       return;
     }
-    final channelIndex = frame[2];
     _emit([ReviewFrames.ok()]);
   }
 
