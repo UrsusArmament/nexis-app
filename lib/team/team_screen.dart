@@ -14,6 +14,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
+import '../models/channel.dart' show Channel;
 import '../nexis/team_key_dialog.dart';
 import '../nexis/location_warning.dart';
 import '../nexis/wipe.dart';
