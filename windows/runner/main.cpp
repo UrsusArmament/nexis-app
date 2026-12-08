@@ -32,7 +32,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   // Release 1.0.N, where N is the build run. CI numbers those from 1000.
   int build = FLUTTER_VERSION_BUILD;
   if (build > 1000) build -= 1000;
-  const std::wstring title = L"NEXIS Mesh - 1.0." + std::to_wstring(build);
+  const std::wstring title = L"NEXIS Mesh\u2122 - 1.0." + std::to_wstring(build);
   if (!window.Create(title, origin, size)) {
     return EXIT_FAILURE;
   }

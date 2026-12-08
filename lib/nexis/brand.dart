@@ -18,7 +18,7 @@ class NexisBrand extends StatelessWidget {
     final wide = MediaQuery.sizeOf(context).width >= _wideFrom;
     final color = Theme.of(context).colorScheme.onSurface;
     const name = Text(
-      'NEXIS Mesh',
+      'NEXIS Mesh\u2122',
       style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800),
     );
     final maker = Text.rich(
@@ -32,6 +32,7 @@ class NexisBrand extends StatelessWidget {
               fontWeight: FontWeight.w700,
             ),
           ),
+          const TextSpan(text: '\u2122'),
         ],
       ),
       style: const TextStyle(fontSize: 11),

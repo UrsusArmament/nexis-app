@@ -19,7 +19,7 @@ class _NexisIntroState extends State<NexisIntro>
     with SingleTickerProviderStateMixin {
   static const _length = Duration(milliseconds: 4800);
   static const _gold = Color(0xFFC8922A);
-  static const _title = 'NEXIS MESH';
+  static const _title = 'NEXIS MESH\u2122';
 
   late final AnimationController _controller = AnimationController(
     vsync: this,
@@ -121,6 +121,7 @@ class _NexisIntroState extends State<NexisIntro>
                               text: 'WORKS',
                               style: TextStyle(color: _gold),
                             ),
+                            TextSpan(text: '\u2122'),
                           ],
                         ),
                         style: _style(textSize, Colors.white),
