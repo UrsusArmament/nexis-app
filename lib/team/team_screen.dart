@@ -1735,6 +1735,62 @@ class _SetupTabState extends State<_SetupTab> {
     if (mounted) _say('Team ready. Check Go live below, then open the map.');
   }
 
+  Future<void> _removeTeam() async {
+    final team = context.read<TeamService>();
+    final radio = context.read<MeshCoreConnector>();
+    final picked = await showModalBottomSheet<Channel>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheet) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const ListTile(
+              title: Text('Remove a team'),
+              subtitle: Text('Deletes its key from the radio and this app.'),
+            ),
+            for (final c in team.candidateChannels)
+              ListTile(
+                leading: const Icon(Icons.delete_outline),
+                title: Text(c.name),
+                onTap: () => Navigator.of(sheet).pop(c),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (d) => AlertDialog(
+        title: Text('Remove ${picked.name}?'),
+        content: const Text(
+          'The team key and the chat history for this team are deleted from '
+          'the radio and this app. Your teammates keep their own copy. To '
+          'rejoin you need the key again.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(d).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(d).pop(true),
+            child: const Text('Remove'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final wasCurrent = team.teamChannel?.index == picked.index;
+    if (wasCurrent) {
+      await team.configure(enabled: false);
+      await _stopPosition();
+    }
+    await radio.deleteChannel(picked.index);
+    if (mounted) _say('${picked.name} removed.');
+  }
+
   Future<void> _createTeam() async {
     if (!await _readyForTeam() || !mounted) return;
     if (!await showTeamKeyDialog(context, create: true) || !mounted) return;
@@ -2065,6 +2121,12 @@ class _SetupTabState extends State<_SetupTab> {
                   label: const Text('Create team'),
                   onPressed: () => unawaited(_createTeam()),
                 ),
+                if (channels.isNotEmpty)
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.delete_outline),
+                    label: const Text('Remove team'),
+                    onPressed: () => unawaited(_removeTeam()),
+                  ),
               ],
             ),
           ),
