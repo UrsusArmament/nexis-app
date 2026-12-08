@@ -935,14 +935,14 @@ class _SelfDot extends StatelessWidget {
             child: const Icon(
               Icons.navigation,
               size: 34,
-              color: Color(0x992196F3),
+              color: Color(0x99C8922A),
             ),
           ),
         Container(
           width: 16,
           height: 16,
           decoration: BoxDecoration(
-            color: const Color(0xFF2196F3),
+            color: const Color(0xFFC8922A),
             shape: BoxShape.circle,
             border: Border.all(color: sos ? Colors.red : color, width: 3),
           ),

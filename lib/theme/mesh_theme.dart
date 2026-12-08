@@ -87,11 +87,11 @@ class MapPalette {
   static const mediaMesh = Color(0xFFD946EF);
 
   static const panelLight = Color(0xF0FFFFFF);
-  static const panelDark = Color(0xF50B1220);
+  static const panelDark = Color(0xF50A0A0B);
   static const textPrimary = Color(0xFFF8FAFC);
-  static const textSecondary = Color(0xFFCBD5E1);
-  static const textMuted = Color(0xFF94A3B8);
-  static const border = Color(0x5264758B);
+  static const textSecondary = Color(0xFFD8DBDF);
+  static const textMuted = Color(0xFFAEB3BA);
+  static const border = Color(0x526B7077);
   static const markerOutline = Colors.white;
   static const markerShadow = Color(0xB3000000);
 }
@@ -108,11 +108,11 @@ class LosPalette {
   static const clear = Color(0xFF22C55E);
   static const selected = Color(0xFFC8922A);
   static const chartBackground = Color(0xFF0A0A0B);
-  static const panelDark = Color(0xF00F172A);
+  static const panelDark = Color(0xF0101112);
   static const panelLight = Color(0xF5FFFFFF);
   static const text = Color(0xFFF8FAFC);
-  static const textMuted = Color(0xFFCBD5E1);
-  static const border = Color(0x5264758B);
+  static const textMuted = Color(0xFFD8DBDF);
+  static const border = Color(0x526B7077);
   static const shadow = Color(0x99000000);
 }
 

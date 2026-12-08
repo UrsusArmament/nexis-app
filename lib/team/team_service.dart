@@ -151,7 +151,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   Channel? _lastTeamChannel; // kept while the radio's channel list reloads
   String _callsign = '';
   int _roleId = 0;
-  TeamColor _color = TeamColor.cyan;
+  TeamColor _color = TeamColor.orange;
   bool _sharePosition = true;
   bool _radioGpsOnly = false;
   TeamStatus _status = TeamStatus.none;
@@ -265,7 +265,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
         final d = TeamRoleDef.tryParse(base64Decode(b64));
         if (d != null) _roleDefs[d.roleId] = d;
       }
-      _color = TeamColor.fromIndex(p.getInt(_kColor) ?? 0);
+      _color = TeamColor.fromIndex(p.getInt(_kColor) ?? TeamColor.orange.index);
       _sharePosition = p.getBool(_kShare) ?? true;
       _radioGpsOnly = p.getBool(_kRadioGpsOnly) ?? false;
       _status = TeamStatus.fromIndex(p.getInt(_kStatus) ?? 0);
