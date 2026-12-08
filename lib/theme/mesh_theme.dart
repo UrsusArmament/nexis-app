@@ -8,22 +8,22 @@ class MeshPalette {
   MeshPalette._();
 
   // Surfaces shared with the map overlays and navigation.
-  static const bg = Color(0xFF0B1220);
-  static const bg1 = Color(0xFF0F172A);
-  static const bg2 = Color(0xFF162033);
-  static const bg3 = Color(0xFF1E293B);
-  static const bg4 = Color(0xFF334155);
+  static const bg = Color(0xFF0A0A0B);
+  static const bg1 = Color(0xFF101112);
+  static const bg2 = Color(0xFF1A1C1F);
+  static const bg3 = Color(0xFF24272B);
+  static const bg4 = Color(0xFF383D42);
 
   // Lines — lifted for clearer element separation on the near-black surface
-  static const line = Color(0xFF2A3850);
-  static const line2 = Color(0xFF3B4A61);
-  static const line3 = Color(0xFF546376);
+  static const line = Color(0xFF2A2E32);
+  static const line2 = Color(0xFF3B4046);
+  static const line3 = Color(0xFF575E66);
 
   // Ink — muted tones brightened for readable secondary/tertiary text in dark
   static const ink = Color(0xFFF8FAFC);
-  static const ink2 = Color(0xFFD5DEE9);
-  static const ink3 = Color(0xFFAAB6C6);
-  static const ink4 = Color(0xFF828FA3);
+  static const ink2 = Color(0xFFD8DBDF);
+  static const ink3 = Color(0xFFAEB3BA);
+  static const ink4 = Color(0xFF868C94);
 
   // Signal-quality green (used only for SNR coloring, not UI chrome)
   static const signal = Color(0xFF22C55E);
@@ -107,7 +107,7 @@ class LosPalette {
   static const marginal = Color(0xFFF59E0B);
   static const clear = Color(0xFF22C55E);
   static const selected = Color(0xFFC8922A);
-  static const chartBackground = Color(0xFF0B1220);
+  static const chartBackground = Color(0xFF0A0A0B);
   static const panelDark = Color(0xF00F172A);
   static const panelLight = Color(0xF5FFFFFF);
   static const text = Color(0xFFF8FAFC);
@@ -283,7 +283,7 @@ class MeshTheme {
       secondaryContainer: Color(0xFF331A33),
       onSecondaryContainer: Colors.white,
       tertiary: MeshPalette.warn,
-      onTertiary: Color(0xFF0B1220),
+      onTertiary: Color(0xFF0A0A0B),
       tertiaryContainer: Color(0xFF78350F),
       onTertiaryContainer: Colors.white,
       error: MeshPalette.alert,

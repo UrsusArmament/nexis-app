@@ -16,7 +16,7 @@ import '../widgets/mesh_ui.dart';
 
 /// Background choices offered as one-tap swatches: dark first, then light.
 const List<Color> kThemeBackgroundSwatches = [
-  Color(0xFF0B1220),
+  Color(0xFF0A0A0B),
   Color(0xFF000000),
   Color(0xFF161616),
   Color(0xFF0E1A13),
