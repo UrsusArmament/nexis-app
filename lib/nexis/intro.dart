@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 /// Plays the logo animation on launch, then shows [child]. A tap skips it.
 ///
 /// The orange bear and "Ursus Works" come up first. The bear changes to the
-/// dark one and "NEXIS Mesh" is typed where the maker's name was.
+/// dark one and "NEXIS MESH" is typed out below the maker's name.
 class NexisIntro extends StatefulWidget {
   const NexisIntro({super.key, required this.child});
 
@@ -67,10 +67,14 @@ class _NexisIntroState extends State<NexisIntro>
           builder: (context, _) {
             final appear = Curves.easeOut.transform(_span(0.0, 0.14));
             final makerIn = Curves.easeOut.transform(_span(0.10, 0.22));
-            final swap = Curves.easeInOut.transform(_span(0.44, 0.58));
-            final typed = _span(0.60, 0.88);
+            final swap = Curves.easeInOut.transform(_span(0.34, 0.48));
+            final typed = _span(0.52, 0.84);
             final leave = Curves.easeIn.transform(_span(0.93, 1.0));
             final count = (typed * _title.length).round();
+            // The block cursor blinks from when the bear changes.
+            final cursorOn = swap > 0.3 &&
+                _controller.value < 0.93 &&
+                (_controller.value * _length.inMilliseconds ~/ 400).isEven;
             return Opacity(
               opacity: 1 - leave,
               child: Center(
@@ -107,44 +111,43 @@ class _NexisIntroState extends State<NexisIntro>
                       ),
                     ),
                     SizedBox(height: logoSize * 0.14),
-                    SizedBox(
-                      height: textSize * 1.6,
-                      child: Stack(
-                        alignment: Alignment.center,
+                    Opacity(
+                      opacity: makerIn,
+                      child: Text.rich(
+                        const TextSpan(
+                          text: 'URSUS ',
+                          children: [
+                            TextSpan(
+                              text: 'WORKS',
+                              style: TextStyle(color: _gold),
+                            ),
+                          ],
+                        ),
+                        style: _style(textSize, Colors.white),
+                      ),
+                    ),
+                    SizedBox(height: textSize * 0.7),
+                    // The unseen rest holds the width, so the text grows to
+                    // the right without shifting.
+                    Text.rich(
+                      TextSpan(
+                        text: _title.substring(0, count),
                         children: [
-                          Opacity(
-                            opacity: makerIn * (1 - _span(0.44, 0.52)),
-                            child: Text.rich(
-                              const TextSpan(
-                                text: 'URSUS ',
-                                children: [
-                                  TextSpan(
-                                    text: 'WORKS',
-                                    style: TextStyle(color: _gold),
-                                  ),
-                                ],
-                              ),
-                              style: _style(textSize, Colors.white),
+                          TextSpan(
+                            text: '\u2588',
+                            style: TextStyle(
+                              color: cursorOn
+                                  ? Colors.white
+                                  : Colors.transparent,
                             ),
                           ),
-                          // The unseen rest holds the width, so the text
-                          // grows to the right without shifting.
-                          Text.rich(
-                            TextSpan(
-                              text: _title.substring(0, count),
-                              children: [
-                                TextSpan(
-                                  text: _title.substring(count),
-                                  style: const TextStyle(
-                                    color: Colors.transparent,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            style: _style(textSize, Colors.white),
+                          TextSpan(
+                            text: _title.substring(count),
+                            style: const TextStyle(color: Colors.transparent),
                           ),
                         ],
                       ),
+                      style: _style(textSize * 0.9, Colors.white),
                     ),
                   ],
                 ),
