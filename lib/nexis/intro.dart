@@ -1,8 +1,11 @@
-import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// Plays a short logo animation on launch, then shows [child]. A tap skips it.
+/// Plays the logo animation on launch, then shows [child]. A tap skips it.
+///
+/// The orange bear and "Ursus Works" come up first. The bear changes to the
+/// dark one and "NEXIS Mesh" is typed where the maker's name was.
 class NexisIntro extends StatefulWidget {
   const NexisIntro({super.key, required this.child});
 
@@ -14,8 +17,9 @@ class NexisIntro extends StatefulWidget {
 
 class _NexisIntroState extends State<NexisIntro>
     with SingleTickerProviderStateMixin {
-  static const _length = Duration(milliseconds: 2400);
+  static const _length = Duration(milliseconds: 4800);
   static const _gold = Color(0xFFC8922A);
+  static const _title = 'NEXIS MESH';
 
   late final AnimationController _controller = AnimationController(
     vsync: this,
@@ -39,19 +43,20 @@ class _NexisIntroState extends State<NexisIntro>
     super.dispose();
   }
 
-  // Fades in over [from]..[to] of the animation, as a share of its length.
-  Animation<double> _fade(double from, double to) => CurvedAnimation(
-    parent: _controller,
-    curve: Interval(from, to, curve: Curves.easeOut),
-  );
+  // 0 to 1 between [from] and [to], as a share of the whole animation.
+  double _span(double from, double to) =>
+      ((_controller.value - from) / (to - from)).clamp(0.0, 1.0);
 
   @override
   Widget build(BuildContext context) {
     if (_done) return widget.child;
-    final logo = _fade(0.0, 0.45);
-    final name = _fade(0.35, 0.65);
-    final maker = _fade(0.5, 0.8);
-    final leave = _fade(0.88, 1.0);
+    final screen = MediaQuery.sizeOf(context);
+    // About twice the old 140 px on a laptop, less on a phone, and capped
+    // so it does not take over a large monitor.
+    final logoSize = math
+        .min(screen.shortestSide * 0.32, screen.width * 0.55)
+        .clamp(120.0, 360.0);
+    final textSize = (logoSize * 0.11).clamp(14.0, 40.0);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _finish,
@@ -59,64 +64,104 @@ class _NexisIntroState extends State<NexisIntro>
         color: Colors.black,
         child: AnimatedBuilder(
           animation: _controller,
-          builder: (context, _) => Opacity(
-            opacity: 1 - leave.value,
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Opacity(
-                    opacity: logo.value,
-                    child: Transform.scale(
-                      scale: 0.85 + 0.15 * logo.value,
-                      child: Image.asset(
-                        'assets/icons/nexis_bear.png',
-                        width: 140,
-                        height: 140,
+          builder: (context, _) {
+            final appear = Curves.easeOut.transform(_span(0.0, 0.14));
+            final makerIn = Curves.easeOut.transform(_span(0.10, 0.22));
+            final swap = Curves.easeInOut.transform(_span(0.44, 0.58));
+            final typed = _span(0.60, 0.88);
+            final leave = Curves.easeIn.transform(_span(0.93, 1.0));
+            final count = (typed * _title.length).round();
+            return Opacity(
+              opacity: 1 - leave,
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Opacity(
+                      opacity: appear,
+                      child: Transform.scale(
+                        scale: 0.88 + 0.12 * appear,
+                        child: SizedBox(
+                          width: logoSize,
+                          height: logoSize,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Opacity(
+                                opacity: 1 - swap,
+                                child: Image.asset(
+                                  'assets/images/intro_logo_orange.png',
+                                  filterQuality: FilterQuality.high,
+                                ),
+                              ),
+                              Opacity(
+                                opacity: swap,
+                                child: Image.asset(
+                                  'assets/images/intro_logo_dark.png',
+                                  filterQuality: FilterQuality.high,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  Opacity(
-                    opacity: name.value,
-                    child: const Text(
-                      'NEXIS Mesh',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 26,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 4,
-                        decoration: TextDecoration.none,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Opacity(
-                    opacity: maker.value,
-                    child: const Text.rich(
-                      TextSpan(
-                        text: 'by Ursus ',
+                    SizedBox(height: logoSize * 0.14),
+                    SizedBox(
+                      height: textSize * 1.6,
+                      child: Stack(
+                        alignment: Alignment.center,
                         children: [
-                          TextSpan(
-                            text: 'Works',
-                            style: TextStyle(color: _gold),
+                          Opacity(
+                            opacity: makerIn * (1 - _span(0.44, 0.52)),
+                            child: Text.rich(
+                              const TextSpan(
+                                text: 'URSUS ',
+                                children: [
+                                  TextSpan(
+                                    text: 'WORKS',
+                                    style: TextStyle(color: _gold),
+                                  ),
+                                ],
+                              ),
+                              style: _style(textSize, Colors.white),
+                            ),
+                          ),
+                          // The unseen rest holds the width, so the text
+                          // grows to the right without shifting.
+                          Text.rich(
+                            TextSpan(
+                              text: _title.substring(0, count),
+                              children: [
+                                TextSpan(
+                                  text: _title.substring(count),
+                                  style: const TextStyle(
+                                    color: Colors.transparent,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            style: _style(textSize, Colors.white),
                           ),
                         ],
                       ),
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 14,
-                        letterSpacing: 2,
-                        decoration: TextDecoration.none,
-                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );
   }
+
+  TextStyle _style(double size, Color color) => TextStyle(
+    fontFamily: 'JetBrains Mono',
+    color: color,
+    fontSize: size,
+    fontWeight: FontWeight.w700,
+    letterSpacing: size * 0.22,
+    decoration: TextDecoration.none,
+  );
 }
