@@ -1,5 +1,6 @@
 import 'nexis/appearance.dart';
 import 'dart:async';
+import 'nexis/intro.dart';
 import 'nexis/start_screen.dart';
 import 'nexis/tak_feature.dart';
 import 'dart:ui' show PlatformDispatcher;
@@ -600,11 +601,13 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
 
   // Chosen once: the settings Consumer below rebuilds MaterialApp, and a new
   // home there would replace the route the user is on.
-  late final Widget _home = (PlatformInfo.isWeb && !PlatformInfo.isChrome)
-      ? const ChromeRequiredScreen()
-      : widget.connector.hasRadioData
-      ? const NexisStartScreen()
-      : const ScannerScreen();
+  late final Widget _home = NexisIntro(
+    child: (PlatformInfo.isWeb && !PlatformInfo.isChrome)
+        ? const ChromeRequiredScreen()
+        : widget.connector.hasRadioData
+        ? const NexisStartScreen()
+        : const ScannerScreen(),
+  );
 
   @override
   void initState() {

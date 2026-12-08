@@ -29,7 +29,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 720);
-  // NEXIS: release 1.0.N, where N is the build run. CI numbers those from 1000.
+  // Release 1.0.N, where N is the build run. CI numbers those from 1000.
   int build = FLUTTER_VERSION_BUILD;
   if (build > 1000) build -= 1000;
   const std::wstring title = L"NEXIS Mesh - 1.0." + std::to_wstring(build);
