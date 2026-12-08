@@ -183,7 +183,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                   ),
                   const Divider(height: 1, indent: 16),
-                  // NEXIS: the same sheet as Tools > Track History on the map.
+                  // The same sheet as Tools > Track History on the map.
                   MeshNavTile(
                     icon: Icons.timeline,
                     title: 'Track history',

@@ -12,7 +12,7 @@ import '../team/team_service.dart';
 import 'auto_connect.dart';
 import 'ble_pin.dart';
 
-/// NEXIS: the first screen once there is a radio. It is the map; until a team
+/// The first screen once there is a radio. It is the map; until a team
 /// channel and callsign have been chosen, team setup opens on top of it.
 class NexisStartScreen extends StatefulWidget {
   const NexisStartScreen({super.key});

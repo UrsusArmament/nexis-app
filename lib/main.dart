@@ -144,11 +144,6 @@ void main() async {
   );
   // Re-check the automatic holiday theme when the date changes.
   appSettingsService.startDateWatch();
-  // Undo a review-mode session the app was killed in before it could exit.
-  await _startupStep(
-    'endReviewModeSession',
-    () => endReviewModeSession(appSettingsService),
-  );
   final chatBackgroundService = ChatBackgroundService(appSettingsService);
   // Drop pictures left behind by removed backgrounds or abandoned edits.
   unawaited(chatBackgroundService.collectGarbage());

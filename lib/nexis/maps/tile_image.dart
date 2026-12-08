@@ -1,4 +1,4 @@
-// NEXIS: one map tile, from a saved map or live, whichever is preferred.
+// One map tile, from a saved map or live, whichever is preferred.
 
 import 'dart:ui' as ui;
 

@@ -898,7 +898,7 @@ class CachedNetworkTileProvider extends TileProvider {
       coordinates.y,
     );
     final url = getTileUrl(coordinates, options);
-    // NEXIS: with "prefer live", an imported pack is only the fallback.
+    // With "prefer live", an imported pack is only the fallback.
     if (packed != null && NexisMaps.instance.preferLive) {
       return NexisTileImage(
         layer: NexisMapLayer.street,

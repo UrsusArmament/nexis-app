@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../storage/prefs_manager.dart';
 
-/// NEXIS: the TAK connections (server, local ATAK, ATAK plugin) are off and
+/// The TAK connections (server, local ATAK, ATAK plugin) are off and
 /// out of sight until switched on in App settings.
 abstract final class TakFeature {
   static const _key = 'nexis_tak_features';

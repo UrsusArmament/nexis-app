@@ -1652,7 +1652,7 @@ class TeamMapOverlay extends StatelessWidget {
     // Spoken prompts speak the app's language.
     team.voiceWords = roadVoiceWordsOf(context);
     team.voiceLanguage = Localizations.localeOf(context).toLanguageTag();
-    // NEXIS: the coordinates sit at the bottom centre, clear of the map's
+    // The coordinates sit at the bottom centre, clear of the map's
     // control rail (left, from 96 px up) and its buttons (right): in the SOS
     // row when there's room, else just above it. Team status is in the map's
     // Status button.
@@ -2033,7 +2033,7 @@ class _CoordPill extends StatelessWidget {
   );
 }
 
-/// NEXIS: asks before cancelling your own alert, from the red banner or the
+/// Asks before cancelling your own alert, from the red banner or the
 /// SOS button.
 Future<void> _confirmCancel(BuildContext context, TeamService team) async {
   final ok = await showDialog<bool>(

@@ -1,4 +1,4 @@
-// NEXIS: Street / Topo / Sat at the top left of the map.
+// Street / Topo / Sat at the top left of the map.
 
 import 'dart:async';
 

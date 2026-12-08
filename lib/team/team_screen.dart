@@ -84,7 +84,7 @@ class TeamScreen extends StatelessWidget {
         .length;
     return DefaultTabController(
       length: 5,
-      // NEXIS: no Map tab here; Back leaves this screen.
+      // No Map tab here; Back leaves this screen.
       initialIndex: initialTab ?? (team.enabled ? 0 : 4),
       child: Builder(
         builder: (context) => Scaffold(
@@ -1670,7 +1670,7 @@ class _SetupTabState extends State<_SetupTab> {
     super.dispose();
   }
 
-  /// NEXIS: renames the radio (its advertised name).
+  /// Renames the radio (its advertised name).
   Future<void> _applyRadioName() async {
     final c = context.read<MeshCoreConnector>();
     final name = _radioName.text.trim();
@@ -1684,7 +1684,7 @@ class _SetupTabState extends State<_SetupTab> {
     context,
   ).showSnackBar(SnackBar(content: Text(text)));
 
-  /// NEXIS: the callsign comes first, then joining or creating a team.
+  /// The callsign comes first, then joining or creating a team.
   Future<bool> _readyForTeam() async {
     final team = context.read<TeamService>();
     final callsign = _callsign.text.trim();
@@ -1742,7 +1742,7 @@ class _SetupTabState extends State<_SetupTab> {
     if (mounted) _say('Team ready. Check Go live below, then open the map.');
   }
 
-  /// NEXIS: the position switches depend on each other. Team mode off or
+  /// The position switches depend on each other. Team mode off or
   /// sharing off turns off radio-only, the radio's GPS and the public
   /// broadcast. Radio-only on turns on sharing and the radio's GPS. The
   /// radio's GPS off turns off radio-only and the public broadcast.
@@ -1781,7 +1781,7 @@ class _SetupTabState extends State<_SetupTab> {
     final radio = context.read<MeshCoreConnector>();
     await radio.setCustomVar(v ? 'gps:1' : 'gps:0');
     if (v) {
-      // NEXIS: the radio reads its GPS every 60 s unless set shorter.
+      // The radio reads its GPS every 60 s unless set shorter.
       final cur = int.tryParse(radio.currentCustomVars?['gps_interval'] ?? '');
       if (cur == null || cur > 60) await radio.setCustomVar('gps_interval:60');
       return;
@@ -1797,7 +1797,7 @@ class _SetupTabState extends State<_SetupTab> {
     await nexisShowLocation(radio);
   }
 
-  /// NEXIS: which radio, connected or not, with a Connect or Disconnect button.
+  /// Which radio, connected or not, with a Connect or Disconnect button.
   Widget _radioCard(BuildContext context, MeshCoreConnector radio) {
     final busy =
         radio.state == MeshCoreConnectionState.connecting ||
@@ -2039,7 +2039,7 @@ class _SetupTabState extends State<_SetupTab> {
                 ],
                 onChanged: (i) {
                   final c = channels.firstWhere((c) => c.index == i);
-                  // NEXIS: the first channel pick also turns team mode on.
+                  // The first channel pick also turns team mode on.
                   unawaited(
                     team.configure(
                       channel: c,
@@ -2181,7 +2181,7 @@ class _SetupTabState extends State<_SetupTab> {
           const Card(
             child: Padding(padding: EdgeInsets.all(12), child: _TakSettings()),
           ),
-        // NEXIS: settings save as they change; this carries on to the map.
+        // Settings save as they change; this carries on to the map.
         Padding(
           padding: const EdgeInsets.only(top: 4),
           child: FilledButton.icon(
@@ -2193,7 +2193,7 @@ class _SetupTabState extends State<_SetupTab> {
             onPressed: widget.onDone,
           ),
         ),
-        // NEXIS: removes keys and all data, after two warnings.
+        // Removes keys and all data, after two warnings.
         Padding(
           padding: const EdgeInsets.only(top: 12),
           child: OutlinedButton.icon(

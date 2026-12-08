@@ -1,4 +1,4 @@
-// NEXIS: layers, saved areas and which tiles an area needs. Pure Dart.
+// Layers, saved areas and which tiles an area needs. Pure Dart.
 
 import 'dart:math' as math;
 

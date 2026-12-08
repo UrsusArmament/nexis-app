@@ -17,7 +17,7 @@ The Connect button and the overflow menu's **Connect** entry (it replaces **Disc
 - **Choose a radio.** Opens the scanner (Bluetooth, USB or TCP). For a USB radio, or on web, it opens the USB screen.
 - **Stop reconnecting.** Shown while an automatic reconnect is pending.
 
-After a connection made from the scanner, USB, TCP or review mode, the app shows Channels as its only screen. Reconnecting from the sheet keeps you on the screen you were on.
+After a connection made from the scanner, USB or TCP, the app shows Channels as its only screen. Reconnecting from the sheet keeps you on the screen you were on.
 
 **Disconnect** asks for confirmation and then leaves you on the same screen, offline. The app no longer returns to the scanner when a radio disconnects.
 
@@ -39,7 +39,7 @@ Routing overrides in the routing sheet can still be chosen offline; they are sav
 ## Notes
 
 - Notification taps open the saved chat even while offline.
-- Only one radio is remembered: the last one that completed a connection. Review mode never replaces it, and the remembered radio's data is shown again when a review session ends.
+- Only one radio is remembered: the last one that completed a connection.
 - Connecting to a different radio replaces the shown data with that radio's.
 - The remembered radio is stored in the app-wide preference `last_radio`.
 - USB radios cannot be reconnected from the sheet; use **Choose a radio**.

@@ -1,4 +1,4 @@
-// NEXIS: the saved maps list, and the "prefer live" switch.
+// The saved maps list, and the "prefer live" switch.
 
 import 'dart:async';
 

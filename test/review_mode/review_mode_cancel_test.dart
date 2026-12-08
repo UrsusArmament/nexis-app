@@ -28,8 +28,7 @@ void main() {
       retryService: retryService,
       pathHistoryService: PathHistoryService(StorageService()),
     );
-    ReviewRadio? created;
-    connector.reviewRadioFactoryForTest = () => created = ReviewRadio(
+    connector.reviewRadioFactoryForTest = () => ReviewRadio(
       scheduledMessageInterval: const Duration(milliseconds: 50),
     );
 
@@ -46,9 +45,6 @@ void main() {
       ),
       isEmpty,
     );
-    // Whether or not the radio was created, nothing keeps it running.
-    created?.sendTestMessage();
-    await Future<void>.delayed(const Duration(milliseconds: 200));
     expect(connector.isConnected, isFalse);
   });
 }

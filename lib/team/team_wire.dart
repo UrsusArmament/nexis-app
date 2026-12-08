@@ -52,7 +52,7 @@
 // An alert's flag 0x04 does the same for its repeats: [nonce u8] after the
 // note.
 //
-// NEXIS: after the beacon number, an optional [nexis u8]; bit 0x01 = the
+// After the beacon number, an optional [nexis u8]; bit 0x01 = the
 // sender's radio puts its location in public adverts. Sent only when set, so
 // other beacons are unchanged. Older readers ignore it.
 //
@@ -96,7 +96,7 @@ const int teamMaxPayload = 163;
 
 const int teamMaxCallsignBytes = 20;
 
-/// NEXIS: how long a callsign typed on this device may be. The wire field
+/// How long a callsign typed on this device may be. The wire field
 /// stays [teamMaxCallsignBytes], so others' longer names still arrive whole.
 const int nexisMaxCallsignLength = 10;
 
@@ -412,7 +412,7 @@ class TeamPosition {
   /// The beacon number (flag 0x80), which makes each beacon's bytes new.
   final int? seq;
 
-  /// NEXIS: the sender's radio puts its location in public adverts. Only
+  /// The sender's radio puts its location in public adverts. Only
   /// carried on a beacon with a [seq].
   final bool publicLocation;
 

@@ -11,7 +11,6 @@ import '../models/message.dart';
 import '../services/notification_service.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/main_navigation.dart';
-import '../review_mode/review_mode_banner.dart';
 import '../vox/voice_wire.dart';
 import '../widgets/app_bar.dart';
 import '../widgets/empty_state.dart';
@@ -220,7 +219,6 @@ class _DmsScreenState extends State<DmsScreen> {
         ),
         body: Column(
           children: [
-            const ReviewModeBanner(),
             Expanded(
               child: children.isEmpty
                   ? EmptyState(

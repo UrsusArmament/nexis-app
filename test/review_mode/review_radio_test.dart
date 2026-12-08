@@ -175,41 +175,7 @@ void main() {
     await h.close();
   });
 
-  test('seed history drains through SYNC_NEXT_MESSAGE', () async {
-    final h = _Harness(ReviewRadio());
-    final direct = <ParsedContactText>[];
-    final channel = <ChannelMessage>[];
-    for (var i = 0; i < 20; i++) {
-      final f = (await h.request(buildSyncNextMessageFrame())).single;
-      if (f[0] == respCodeNoMoreMessages) break;
-      if (f[0] == respCodeContactMsgRecvV3) {
-        direct.add(parseContactMessageText(f)!);
-      } else {
-        expect(f[0], respCodeChannelMsgRecvV3);
-        channel.add(ChannelMessage.fromFrame(f)!);
-      }
-    }
-    expect(direct, hasLength(3));
-    expect(channel, hasLength(4));
-    expect(direct.first.text, contains('ridge'));
-    expect(
-      direct.first.senderPrefix,
-      hexToPubKey(ReviewScript.contacts[0].publicKeyHex).sublist(0, 6),
-    );
-    expect(channel.map((m) => m.channelIndex).toSet(), {0, 1, 2});
-    expect(
-      channel.any(
-        (m) => m.senderName == 'Jordan' && m.text.contains('trailhead'),
-      ),
-      isTrue,
-    );
-
-    final again = (await h.request(buildSyncNextMessageFrame())).single;
-    expect(again[0], respCodeNoMoreMessages);
-    await h.close();
-  });
-
-  test('direct send yields SENT, SEND_CONFIRMED and a queued reply', () async {
+  test('direct send yields SENT and SEND_CONFIRMED', () async {
     final h = _Harness(_fastRadio());
     final contact = ReviewScript.contacts[0];
     final key = hexToPubKey(contact.publicKeyHex);
@@ -238,19 +204,6 @@ void main() {
     final confirmed = BufferReader(h.frames.first)..skipBytes(1);
     expect(confirmed.readUInt32LE(), ackHash);
 
-    await h.settle(const Duration(milliseconds: 300));
-    expect(h.frames.last[0], pushCodeMsgWaiting);
-
-    // Drain the seed history; the reply is the last queued message.
-    Uint8List? last;
-    for (var i = 0; i < 20; i++) {
-      final f = (await h.request(buildSyncNextMessageFrame())).single;
-      if (f[0] == respCodeNoMoreMessages) break;
-      last = f;
-    }
-    final reply = parseContactMessageText(last!)!;
-    expect(reply.senderPrefix, key.sublist(0, 6));
-    expect(ReviewScript.directReplies, contains(reply.text));
     await h.close();
   });
 
@@ -292,27 +245,13 @@ void main() {
     await h.close();
   });
 
-  test('channel send yields OK then a channel reply', () async {
+  test('channel send is answered with OK', () async {
     final h = _Harness(_fastRadio());
     final ok = await h.request(
       buildSendChannelTextMsgFrame(1, 'Review Radio: hi all'),
     );
     expect(ok.single[0], respCodeOk);
 
-    h.frames.clear();
-    await h.settle(const Duration(milliseconds: 300));
-    expect(h.frames.single[0], pushCodeMsgWaiting);
-
-    ChannelMessage? reply;
-    for (var i = 0; i < 20; i++) {
-      final f = (await h.request(buildSyncNextMessageFrame())).single;
-      if (f[0] == respCodeNoMoreMessages) break;
-      if (f[0] == respCodeChannelMsgRecvV3) reply = ChannelMessage.fromFrame(f);
-    }
-    expect(reply, isNotNull);
-    expect(reply!.channelIndex, 1);
-    expect(ReviewScript.channelMembers[1], contains(reply.senderName));
-    expect(ReviewScript.channelReplies, contains(reply.text));
     await h.close();
   });
 
@@ -356,55 +295,11 @@ void main() {
     await h.close();
   });
 
-  test(
-    'sendTestMessage queues alternating direct and channel messages',
-    () async {
-      final h = _Harness(ReviewRadio());
-      // Drain seed history first.
-      for (var i = 0; i < 20; i++) {
-        final f = (await h.request(buildSyncNextMessageFrame())).single;
-        if (f[0] == respCodeNoMoreMessages) break;
-      }
-
-      h.frames.clear();
-      h.radio.sendTestMessage();
-      h.radio.sendTestMessage();
-      await h.settle();
-      expect(h.frames.map((f) => f[0]), [
-        pushCodeMsgWaiting,
-        pushCodeMsgWaiting,
-      ]);
-
-      final first = (await h.request(buildSyncNextMessageFrame())).single;
-      final second = (await h.request(buildSyncNextMessageFrame())).single;
-      expect(first[0], respCodeContactMsgRecvV3);
-      expect(second[0], respCodeChannelMsgRecvV3);
-      expect(parseContactMessageText(first), isNotNull);
-      expect(ChannelMessage.fromFrame(second), isNotNull);
-      expect(
-        (await h.request(buildSyncNextMessageFrame())).single[0],
-        respCodeNoMoreMessages,
-      );
-      await h.close();
-    },
-  );
-
-  test('scheduled timer emits MSG_WAITING after start', () async {
-    final h = _Harness(_fastRadio());
-    await h.settle(const Duration(milliseconds: 150));
-    expect(h.frames, isEmpty);
-    h.radio.start();
-    await h.settle(const Duration(milliseconds: 150));
-    expect(h.frames.where((f) => f[0] == pushCodeMsgWaiting), isNotEmpty);
-    await h.close();
-  });
-
   test('dispose cancels timers, closes the stream and is idempotent', () async {
     final radio = _fastRadio();
     final frames = <Uint8List>[];
     var done = false;
     radio.frames.listen(frames.add, onDone: () => done = true);
-    radio.start();
     radio.handle(buildSendChannelTextMsgFrame(0, 'x: y'));
     radio.handle(
       buildSendTextMsgFrame(
@@ -418,7 +313,6 @@ void main() {
     expect(frames, isEmpty);
     expect(done, isTrue);
     radio.handle(buildAppStartFrame());
-    radio.sendTestMessage();
     await Future<void>.delayed(_tick);
     expect(frames, isEmpty);
   });

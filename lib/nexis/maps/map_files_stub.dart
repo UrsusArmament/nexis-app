@@ -1,4 +1,4 @@
-// NEXIS: no saved areas on the web.
+// No saved areas on the web.
 
 import 'dart:typed_data';
 

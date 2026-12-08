@@ -1,4 +1,4 @@
-// NEXIS: create a team (its key is always randomly generated), or join one by
+// Create a team (its key is always randomly generated), or join one by
 // typing its key.
 
 import 'dart:async';

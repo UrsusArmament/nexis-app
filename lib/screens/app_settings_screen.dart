@@ -231,7 +231,7 @@ class AppSettingsScreen extends StatelessWidget {
               const SizedBox(height: 10),
               SegmentedButton<String>(
                 segments: [
-                  // NEXIS: always dark, so Dark is the only stock choice.
+                  // Always dark, so Dark is the only stock choice.
                   if (!nexisAlwaysDark) ...[
                     ButtonSegment(
                       value: 'system',

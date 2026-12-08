@@ -85,7 +85,7 @@ Settings (push from any main screen)
         └─ [Offline Map Cache] → push → MapCacheScreen
 ```
 
-A connection made from the scanner, USB, TCP or review mode replaces the whole stack with ChannelsScreen (`navigateToMainAfterConnect`). Leaving the scanner cancels only a Bluetooth connection it started; a pending automatic reconnect is left alone.
+A connection made from the scanner, USB or TCP replaces the whole stack with ChannelsScreen (`navigateToMainAfterConnect`). Leaving the scanner cancels only a Bluetooth connection it started; a pending automatic reconnect is left alone.
 
 ## Additional settings destinations
 

@@ -165,7 +165,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   TeamColor get color => _color;
   bool get sharePosition => _sharePosition;
 
-  /// NEXIS: your position comes only from the radio's GPS, never the phone's
+  /// Your position comes only from the radio's GPS, never the phone's
   /// (or ATAK's on this phone).
   bool get radioGpsOnly => _radioGpsOnly;
   TeamStatus get status => _status;
@@ -323,7 +323,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
     } catch (_) {}
   }
 
-  /// NEXIS: a team channel and a callsign have been chosen.
+  /// A team channel and a callsign have been chosen.
   static bool isSetUp(SharedPreferences p) =>
       p.getInt(_kChannelIdx) != null &&
       (p.getString(_kCallsign) ?? '').isNotEmpty;
@@ -455,7 +455,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
     await _save((p) => p.setBool(_kRecordTrack, v));
   }
 
-  /// NEXIS: the user's choices on the map's Tools sheet, tool name to shown.
+  /// The user's choices on the map's Tools sheet, tool name to shown.
   /// A tool with no choice keeps its default.
   Map<String, bool> _toolChoices = {};
   Map<String, bool> get toolChoices => Map.unmodifiable(_toolChoices);
@@ -1260,7 +1260,7 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   int? _chatSeenCount;
   int? _chatSeenChannel;
 
-  // NEXIS: the radio's position as last seen, and when it last changed. A
+  // The radio's position as last seen, and when it last changed. A
   // radio GPS that is on keeps moving by a metre or so even when still, so a
   // position that stays exactly the same means the module has stopped.
   double? _radioLat, _radioLon;

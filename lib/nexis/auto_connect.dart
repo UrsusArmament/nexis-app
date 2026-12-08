@@ -1,4 +1,4 @@
-// NEXIS: when the app opens, connect to the last radio used.
+// When the app opens, connect to the last radio used.
 
 import 'dart:async';
 

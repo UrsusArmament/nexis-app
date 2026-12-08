@@ -21,7 +21,7 @@ class LastRadio {
   final String? tcpHost;
   final int? tcpPort;
 
-  /// NEXIS: the serial port the radio was last on.
+  /// The serial port the radio was last on.
   final String? usbPort;
   final DateTime savedAt;
 

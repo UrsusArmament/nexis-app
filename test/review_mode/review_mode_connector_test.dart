@@ -31,7 +31,7 @@ void main() {
     await PrefsManager.initialize();
   });
 
-  test('connectReview syncs, auto-replies, and disconnect cleans up', () async {
+  test('connectReview syncs and disconnect cleans up', () async {
     final connector = MeshCoreConnector();
     addTearDown(connector.dispose);
     final retryService = MessageRetryService();
@@ -95,9 +95,5 @@ void main() {
     expect(PrefsManager.instance.getString('unrelated_key'), 'keep');
     expect(PrefsManager.instance.getString('contacts'), '[]');
 
-    // Frames after teardown must not resurrect anything.
-    connector.sendReviewTestMessage();
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-    expect(connector.isReviewMode, isFalse);
   });
 }

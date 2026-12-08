@@ -1,4 +1,4 @@
-// NEXIS: saved map tiles as files in the app's own folder.
+// Saved map tiles as files in the app's own folder.
 
 import 'dart:io';
 import 'dart:typed_data';

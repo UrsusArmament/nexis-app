@@ -44,7 +44,6 @@ import '../helpers/snack_bar_builder.dart';
 import 'add_contact_screen.dart';
 import 'chat_screen.dart';
 import 'discovery_screen.dart';
-import '../review_mode/review_mode_banner.dart';
 import 'contact_photo_screen.dart';
 import 'repeater_hub_screen.dart';
 import '../services/contact_photos.dart';
@@ -475,7 +474,6 @@ class _ContactsScreenState extends State<ContactsScreen> {
         ),
         body: Column(
           children: [
-            const ReviewModeBanner(),
             Expanded(child: _buildContactsBody(context, connector)),
           ],
         ),

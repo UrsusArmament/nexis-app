@@ -1,4 +1,4 @@
-// NEXIS: delete the app's own files, then close the app.
+// Delete the app's own files, then close the app.
 
 import 'dart:io';
 

@@ -19,10 +19,10 @@ class AppBarTitle extends StatelessWidget {
   final bool showBatteryIndicator;
   final bool subtitle;
 
-  /// NEXIS: lead the title with the team callsign, in bold.
+  /// Lead the title with the team callsign, in bold.
   final bool showCallsign;
 
-  /// NEXIS: centre the title, as on the main tabs.
+  /// Centre the title, as on the main tabs.
   final bool centered;
   const AppBarTitle(
     this.title, {

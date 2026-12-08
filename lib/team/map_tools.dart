@@ -48,7 +48,7 @@ class _Tool {
   });
 }
 
-/// NEXIS: tools off until the user adds them (the rest of the Tools sheet is
+/// Tools off until the user adds them (the rest of the Tools sheet is
 /// the starting set).
 const Set<String> _toolsOffByDefault = {
   'Chat',
@@ -302,7 +302,7 @@ Future<void> showMapTools(
   );
 }
 
-/// NEXIS: choose which tools the Tools sheet shows. Shown ones are listed
+/// Choose which tools the Tools sheet shows. Shown ones are listed
 /// first, the rest below.
 Future<void> _showCustomizeTools(BuildContext context, List<_Tool> tools) =>
     showModalBottomSheet<void>(

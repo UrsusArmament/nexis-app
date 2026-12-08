@@ -457,7 +457,7 @@ void main() {
         await tester.tap(find.byIcon(Icons.more_vert));
         await _pumpSettleFrames(tester);
 
-        // NEXIS: the trace tools are in Settings.
+        // The trace tools are in Settings.
         expect(_openMenuEntries(tester), [
           _l10n.map_lineOfSight,
           '---',

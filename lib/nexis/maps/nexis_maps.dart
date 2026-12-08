@@ -1,4 +1,4 @@
-// NEXIS: the chosen map layer, saved areas and downloading them.
+// The chosen map layer, saved areas and downloading them.
 
 import 'dart:async';
 import 'dart:convert';

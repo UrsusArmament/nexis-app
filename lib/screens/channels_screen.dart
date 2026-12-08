@@ -45,7 +45,6 @@ import 'channel_chat_screen.dart';
 import '../utils/channel_qr.dart';
 import 'channel_qr_scanner_screen.dart';
 import 'community_qr_scanner_screen.dart';
-import '../review_mode/review_mode_banner.dart';
 import '../vox/voice_wire.dart';
 
 class ChannelsScreen extends StatefulWidget {
@@ -166,7 +165,6 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
         ),
         body: Column(
           children: [
-            const ReviewModeBanner(),
             Expanded(
               child: RefreshIndicator(
                 onRefresh: () async {

@@ -1,4 +1,4 @@
-/// NEXIS Mesh: the app is always dark and the map always light. Red light and
+/// The app is always dark and the map always light. Red light and
 /// a custom theme, both picked on purpose, still apply.
 const bool nexisAlwaysDark = true;
 const bool nexisLightMap = true;

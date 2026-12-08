@@ -84,7 +84,7 @@ class MapScreen extends StatefulWidget {
   /// for a Bloodhound target), so the map opens showing both.
   final LatLng? focusAlso;
 
-  /// NEXIS: open with the path trace builder (from Settings).
+  /// Open with the path trace builder (from Settings).
   final bool startPathTrace;
 
   const MapScreen({
@@ -240,7 +240,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
   String _searchQuery = '';
-  bool _searchOpen = false; // NEXIS: a magnifier until tapped
+  bool _searchOpen = false; // A magnifier until tapped
   List<_GuessedLocation> _cachedGuessedLocations = [];
   int? _guessedLocationsCacheKey;
   static const Duration _guessMaxAge = Duration(days: 7);
@@ -1241,7 +1241,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                       },
                     ),
                     children: [
-                      // NEXIS: Street, Topo or Sat (the buttons top left).
+                      // Street, Topo or Sat (the buttons top left).
                       ListenableBuilder(
                         listenable: NexisMaps.instance,
                         builder: (context, _) =>

@@ -1,4 +1,4 @@
-// NEXIS: pick an area (the screen, or points tapped on the map) and save it.
+// Pick an area (the screen, or points tapped on the map) and save it.
 
 import 'dart:async';
 

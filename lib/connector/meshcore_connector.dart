@@ -1215,12 +1215,12 @@ class MeshCoreConnector extends ChangeNotifier {
 
   int? get firmwareVerCode => _firmwareVerCode;
 
-  /// NEXIS: the radio's stored Bluetooth PIN (0 until one has been set), or
+  /// The radio's stored Bluetooth PIN (0 until one has been set), or
   /// null before its device info arrives.
   int? get blePin => _blePin;
   int? _blePin;
 
-  /// NEXIS: stores a new Bluetooth PIN; the radio uses it after a restart.
+  /// Stores a new Bluetooth PIN; the radio uses it after a restart.
   /// Throws if the radio refuses it or does not answer.
   Future<void> setBlePin(int pin) async {
     await _sendFrameAndWaitForCommandAck(buildSetDevicePinFrame(pin));
@@ -6589,9 +6589,6 @@ class MeshCoreConnector extends ChangeNotifier {
       }
 
       await syncTime();
-      if (!isCancelled() && isConnected) {
-        radio.start();
-      }
     } catch (error) {
       if (isCancelled()) {
         _appDebugLogService?.info(
@@ -6611,11 +6608,6 @@ class MeshCoreConnector extends ChangeNotifier {
 
   @visibleForTesting
   ReviewRadio Function()? reviewRadioFactoryForTest;
-
-  void sendReviewTestMessage() {
-    if (!isReviewMode) return;
-    _reviewRadio?.sendTestMessage();
-  }
 
   @visibleForTesting
   void handleFrameForTest(List<int> data) => _handleFrame(data);

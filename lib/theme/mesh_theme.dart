@@ -40,7 +40,7 @@ class MeshPalette {
   static const alertBg = Color(0x1FEF4444);
   static const alertLine = Color(0x66EF4444);
 
-  // NEXIS: the Ursus gold (#C8922A) is the app and map accent. These keep
+  // The Ursus gold (#C8922A) is the app and map accent. These keep
   // their old "blue" names so every screen that used the blue follows.
   static const blue = Color(0xFFC8922A);
   static const blueDim = Color(0xFFA87820);
@@ -80,7 +80,7 @@ class MapPalette {
   static const router = Color(0xFF7C3AED);
   static const batteryLow = Color(0xFFEF4444);
   static const cluster = Color(0xFFF97316);
-  static const selected = Color(0xFFC8922A); // NEXIS: Ursus gold
+  static const selected = Color(0xFFC8922A); // Ursus gold
   static const sensor = Color(0xFF0F766E);
   static const shared = Color(0xFF8A6420);
   // Repeaters known to run MediaMesh (radio2): ring and badge on the map.
@@ -166,7 +166,7 @@ const ColorFilter redLightFilter = ColorFilter.matrix(<double>[
 /// Radii used consistently across the app.
 class MeshRadii {
   MeshRadii._();
-  // NEXIS: squared-off corners, like gear rather than a chat app. Buttons,
+  // Squared-off corners, like gear rather than a chat app. Buttons,
   // chips, cards, sheets and message bubbles all take these.
   static const xs = 2.0;
   static const sm = 3.0;
@@ -462,7 +462,7 @@ class MeshTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
-          // NEXIS: monospace titles.
+          // Monospace titles.
           fontFamily: MeshFonts.mono,
           fontFamilyFallback: MeshFonts.monoFallback,
           fontSize: 17,
@@ -791,7 +791,7 @@ class MeshTheme {
   /// to keep the "label" feel that section headers rely on.
   static TextStyle accentLabel({Color? color, double? fontSize}) {
     return TextStyle(
-      // NEXIS: monospace section labels.
+      // Monospace section labels.
       fontFamily: MeshFonts.mono,
       fontFamilyFallback: MeshFonts.monoFallback,
       fontSize: fontSize ?? 11,

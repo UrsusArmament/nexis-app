@@ -1,4 +1,4 @@
-// NEXIS: changing the radio's Bluetooth PIN. A radio without a screen ships
+// Changing the radio's Bluetooth PIN. A radio without a screen ships
 // with 123456, and whoever can pair with a radio can read its team key.
 // A new PIN stops casual attempts, not someone with Bluetooth attack tools.
 

@@ -17,7 +17,7 @@ const int appReleaseBuild = int.fromEnvironment('APP_BUILD');
 const String appReleaseDate = String.fromEnvironment('APP_BUILD_DATE');
 const String appReleaseCommit = String.fromEnvironment('APP_COMMIT');
 
-/// NEXIS: the release number, 1.0.N for CI build run N (numbered from 1000),
+/// The release number, 1.0.N for CI build run N (numbered from 1000),
 /// matching the Windows window title. Empty in a local build.
 String nexisRelease() => appReleaseBuild > 1000
     ? '1.0.${appReleaseBuild - 1000}'

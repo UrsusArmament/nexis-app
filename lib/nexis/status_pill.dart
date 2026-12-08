@@ -1,4 +1,4 @@
-// NEXIS: the "Status" button at the top right of the map - green, orange or
+// The "Status" button at the top right of the map - green, orange or
 // red for whether this radio is working for the team; tap for the reasons.
 
 import 'dart:async';

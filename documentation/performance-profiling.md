@@ -53,7 +53,7 @@ preferences, and the next launch that opens the database merges them in.
 
 Chat history is indexed by entry, allowing older pages to be read without loading
 the whole conversation. Backups include native database histories and restore
-them into the selected radio's scope. Review-mode cleanup also covers the database.
+them into the selected radio's scope.
 For a manual full application-data copy, keep the history database alongside the
 application's other support files; copying the preferences file alone no longer
 includes native message or route histories.

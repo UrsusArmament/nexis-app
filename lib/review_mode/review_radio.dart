@@ -48,13 +48,7 @@ class ReviewRadio {
   final Uint8List _selfKey = hexToPubKey(selfPublicKeyHex);
 
   Timer? _flushTimer;
-  Timer? _scheduledTimer;
   bool _disposed = false;
-  bool _nextScheduledIsDirect = true;
-  int _directPoolIndex = 0;
-  int _channelPoolIndex = 0;
-  int _directReplyIndex = 0;
-  int _channelReplyIndex = 0;
 
   String _name = ReviewScript.selfName;
   int _latitudeE6 = ReviewScript.selfLatitudeE6;
@@ -127,51 +121,6 @@ class ReviewRadio {
       if (c.name == sender && c.path.isNotEmpty) return c.path;
     }
     return null;
-  }
-
-  /// Starts the scheduled incoming-message timer.
-  void start() {
-    if (_disposed || _scheduledTimer != null) return;
-    _scheduledTimer = Timer.periodic(scheduledMessageInterval, (_) {
-      _enqueueScheduledMessage();
-    });
-  }
-
-  /// Immediately queues one incoming message and pushes MSG_WAITING.
-  void sendTestMessage() {
-    if (_disposed) return;
-    _enqueueScheduledMessage();
-  }
-
-  void _enqueueScheduledMessage() {
-    if (_disposed) return;
-    final now = _nowSecs;
-    if (_nextScheduledIsDirect) {
-      final pool = ReviewScript.incomingDirectPool;
-      final line = pool[_directPoolIndex++ % pool.length];
-      _messageQueue.add(
-        ReviewFrames.contactMessage(
-          senderPublicKey: _contacts[line.contactIndex].publicKey,
-          text: line.text,
-          timestampSecs: now,
-          pathLen: ReviewScript.contacts[line.contactIndex].hopCount,
-        ),
-      );
-    } else {
-      final pool = ReviewScript.incomingChannelPool;
-      final line = pool[_channelPoolIndex++ % pool.length];
-      _messageQueue.add(
-        ReviewFrames.channelMessage(
-          channelIndex: line.channelIndex,
-          sender: line.sender,
-          message: line.text,
-          timestampSecs: now,
-          path: _pathForSender(line.sender),
-        ),
-      );
-    }
-    _nextScheduledIsDirect = !_nextScheduledIsDirect;
-    _emit([ReviewFrames.msgWaiting()]);
   }
 
   /// Frame app to radio. Responses are emitted asynchronously.
@@ -524,21 +473,6 @@ class ReviewRadio {
     _later(ackDelay, () {
       _emit([ReviewFrames.sendConfirmed(ackHash: ackHash, tripTimeMs: tripMs)]);
     });
-
-    if (contact.type == advTypeChat || contact.type == advTypeRoom) {
-      _later(ackDelay + replyDelay, () {
-        final replies = ReviewScript.directReplies;
-        _messageQueue.add(
-          ReviewFrames.contactMessage(
-            senderPublicKey: contact.publicKey,
-            text: replies[_directReplyIndex++ % replies.length],
-            timestampSecs: _nowSecs,
-            pathLen: contact.path.length,
-          ),
-        );
-        _emit([ReviewFrames.msgWaiting()]);
-      });
-    }
   }
 
   /// Pushes [frame] to the app as if the radio had sent it.
@@ -624,28 +558,6 @@ class ReviewRadio {
     }
     final channelIndex = frame[2];
     _emit([ReviewFrames.ok()]);
-
-    final members = ReviewScript.channelMembers[channelIndex];
-    if (members == null ||
-        members.isEmpty ||
-        !_channels.containsKey(channelIndex)) {
-      return;
-    }
-    _later(replyDelay, () {
-      final replies = ReviewScript.channelReplies;
-      final index = _channelReplyIndex++;
-      final sender = members[index % members.length];
-      _messageQueue.add(
-        ReviewFrames.channelMessage(
-          channelIndex: channelIndex,
-          sender: sender,
-          message: replies[index % replies.length],
-          timestampSecs: _nowSecs,
-          path: _pathForSender(sender),
-        ),
-      );
-      _emit([ReviewFrames.msgWaiting()]);
-    });
   }
 
   _Contact? _contactByPrefix(List<int> prefix) {
@@ -701,8 +613,6 @@ class ReviewRadio {
   void dispose() {
     if (_disposed) return;
     _disposed = true;
-    _scheduledTimer?.cancel();
-    _scheduledTimer = null;
     _flushTimer?.cancel();
     _flushTimer = null;
     for (final t in _timers) {

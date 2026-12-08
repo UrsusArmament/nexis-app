@@ -1,4 +1,4 @@
-// NEXIS: a radio set to put its location in adverts shows where it is to
+// A radio set to put its location in adverts shows where it is to
 // anyone listening, whatever the team key. Warn, and offer to turn it off.
 
 import 'package:flutter/material.dart';
