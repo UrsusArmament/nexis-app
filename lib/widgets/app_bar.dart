@@ -135,9 +135,11 @@ class AppBarTitle extends StatelessWidget {
               reconnecting
                   ? _ReconnectingChip(compact: availableWidth < 220)
                   : ConnectButton(iconOnly: availableWidth < 220),
-            if (connected && indicators) ...[
+            // Too tight on a narrow header; the battery and signal readings
+            // already show the radio is connected there.
+            if (connected && indicators && availableWidth >= 340) ...[
               if (showIndicators) const SizedBox(width: 6),
-              _ConnectedChip(compact: availableWidth < 220),
+              _ConnectedChip(compact: availableWidth < 480),
             ],
             trailing ?? const SizedBox.shrink(),
           ],
