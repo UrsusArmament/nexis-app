@@ -1788,6 +1788,7 @@ class _SetupTabState extends State<_SetupTab> {
       await team.configure(enabled: false);
       await _stopPosition();
     }
+    await team.forgetTeam(picked.index);
     await radio.deleteChannel(picked.index);
     if (mounted) _say('${picked.name} removed.');
   }
@@ -2106,6 +2107,44 @@ class _SetupTabState extends State<_SetupTab> {
                 },
               ),
             ),
+          if (channels.length > 1)
+            for (final c in channels)
+              ListTile(
+                dense: true,
+                leading: PopupMenuButton<TeamColor>(
+                  tooltip: 'Team color',
+                  onSelected: (v) => unawaited(team.setTeamColor(c.index, v)),
+                  itemBuilder: (_) => [
+                    for (final tc in TeamColor.values)
+                      PopupMenuItem(
+                        value: tc,
+                        child: Row(
+                          children: [
+                            Icon(Icons.circle, color: Color(tc.argb), size: 18),
+                            const SizedBox(width: 10),
+                            Text(tc.label),
+                          ],
+                        ),
+                      ),
+                  ],
+                  child: Icon(
+                    Icons.circle,
+                    color: Color(team.teamColorFor(c.index).argb),
+                  ),
+                ),
+                title: Text(c.name),
+                subtitle: Text(
+                  c.index == current?.index
+                      ? 'Active team, always shown'
+                      : 'Show this team on the map',
+                ),
+                trailing: Switch(
+                  value: team.isTeamShown(c.index),
+                  onChanged: c.index == current?.index
+                      ? null
+                      : (v) => unawaited(team.setTeamShown(c.index, v)),
+                ),
+              ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: Wrap(

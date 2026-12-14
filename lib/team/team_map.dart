@@ -398,7 +398,20 @@ class TeamMapLayer extends StatelessWidget {
       for (final r in team.reports) _reportMarker(context, r),
       for (final c in team.casevacs) _casevacMarker(context, c),
       for (final m in team.markers) _pinMarker(context, team, m),
-      for (final m in team.mapMembers) _memberMarker(context, m),
+      for (final m in team.mapMembers)
+        _memberMarker(
+          context,
+          m,
+          ring: team.showingOtherTeams && team.teamChannel != null
+              ? Color(team.teamColorFor(team.teamChannel!.index).argb)
+              : null,
+        ),
+      for (final m in team.otherMapMembers)
+        _memberMarker(
+          context,
+          m,
+          ring: Color(team.teamColorFor(m.channelIndex!).argb),
+        ),
       for (final a in team.activeAlerts)
         if (a.lat != null && a.lon != null)
           Marker(
@@ -589,7 +602,7 @@ class TeamMapLayer extends StatelessWidget {
     );
   }
 
-  Marker _memberMarker(BuildContext context, TeamMember m) {
+  Marker _memberMarker(BuildContext context, TeamMember m, {Color? ring}) {
     final p = m.position;
     final color = Color(p.color.argb);
     final fade = switch (m.freshness) {
@@ -627,22 +640,34 @@ class TeamMapLayer extends StatelessWidget {
                         ),
                       ),
                     Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: p.sosActive ? Colors.red : Colors.black87,
-                          width: p.sosActive ? 3 : 2,
+                      padding: ring == null ? null : const EdgeInsets.all(2),
+                      decoration: ring == null
+                          ? null
+                          : BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(color: ring, width: 3),
+                            ),
+                      child: Container(
+                        width: 28,
+                        height: 28,
+                        decoration: BoxDecoration(
+                          color: color,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: p.sosActive ? Colors.red : Colors.black87,
+                            width: p.sosActive ? 3 : 2,
+                          ),
                         ),
-                      ),
-                      child: Icon(
-                        teamRoleIconFor(context.read<TeamService>(), p.roleId),
-                        size: 16,
-                        color: color.computeLuminance() > 0.5
-                            ? Colors.black
-                            : Colors.white,
+                        child: Icon(
+                          teamRoleIconFor(
+                            context.read<TeamService>(),
+                            p.roleId,
+                          ),
+                          size: 16,
+                          color: color.computeLuminance() > 0.5
+                              ? Colors.black
+                              : Colors.white,
+                        ),
                       ),
                     ),
                   ],

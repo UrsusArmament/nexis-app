@@ -33,11 +33,16 @@ class TeamMember {
   final DateTime heard;
   final List<(double, double, DateTime)> trail;
 
+  /// The channel slot of another team this member was heard on. Null for
+  /// members of the active team.
+  final int? channelIndex;
+
   const TeamMember({
     required this.key4,
     required this.position,
     required this.heard,
     this.trail = const [],
+    this.channelIndex,
   });
 
   String get callsign =>
@@ -143,6 +148,8 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   static const _kToolChoices = 'team_tool_choices';
   static const _kMyTrack = 'team_my_track_v1';
   static const _kTrackKeep = 'team_track_keep_min';
+  static const _kShownTeams = 'team_shown_channels';
+  static const _kTeamColors = 'team_ring_colors';
 
   bool _enabled = false;
   int? _channelIndex;
@@ -266,6 +273,16 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
         if (d != null) _roleDefs[d.roleId] = d;
       }
       _color = TeamColor.fromIndex(p.getInt(_kColor) ?? TeamColor.orange.index);
+      _shownTeams = {
+        for (final v in p.getStringList(_kShownTeams) ?? const <String>[])
+          if (int.tryParse(v) != null) int.parse(v),
+      };
+      for (final v in p.getStringList(_kTeamColors) ?? const <String>[]) {
+        final parts = v.split(':');
+        final ch = parts.length == 2 ? int.tryParse(parts[0]) : null;
+        final ci = parts.length == 2 ? int.tryParse(parts[1]) : null;
+        if (ch != null && ci != null) _teamColors[ch] = ci;
+      }
       _sharePosition = p.getBool(_kShare) ?? true;
       _radioGpsOnly = p.getBool(_kRadioGpsOnly) ?? false;
       _status = TeamStatus.fromIndex(p.getInt(_kStatus) ?? 0);
@@ -803,7 +820,8 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   List<TeamMember> get allMembers =>
       _members.values.toList()..sort((a, b) => b.heard.compareTo(a.heard));
 
-  TeamMember? memberByKey(String key4) => _members[key4];
+  TeamMember? memberByKey(String key4) =>
+      _members[key4] ?? _otherMembers[key4];
 
   static const int _trailMax = 1500;
 
@@ -2521,12 +2539,116 @@ class TeamService extends ChangeNotifier implements TeamCompatHost {
   int get otherChannelPackets => _otherChannelPackets;
   int? get otherChannel => _otherChannel;
 
+  // ---------------------------------------------------- other teams
+
+  /// Channel slots of other teams whose members are shown on the map.
+  Set<int> _shownTeams = {};
+  final Map<int, int> _teamColors = {};
+  final Map<String, TeamMember> _otherMembers = {};
+
+  static const _ringDefaults = [
+    TeamColor.cyan,
+    TeamColor.yellow,
+    TeamColor.magenta,
+    TeamColor.green,
+    TeamColor.red,
+    TeamColor.purple,
+    TeamColor.blue,
+    TeamColor.orange,
+  ];
+
+  /// The colour that marks a team on the map.
+  TeamColor teamColorFor(int channelIndex) => TeamColor.fromIndex(
+    _teamColors[channelIndex] ??
+        _ringDefaults[channelIndex % _ringDefaults.length].index,
+  );
+
+  bool isTeamShown(int channelIndex) =>
+      channelIndex == teamChannel?.index || _shownTeams.contains(channelIndex);
+
+  /// True when members of another team are on the map, so markers need a
+  /// team colour to tell the teams apart.
+  bool get showingOtherTeams => _shownTeams.isNotEmpty;
+
+  /// Members of other shown teams who aren't also in the active team.
+  List<TeamMember> get otherMapMembers => [
+    for (final m in _otherMembers.values)
+      if (!_members.containsKey(m.key4) &&
+          m.freshness != TeamFreshness.lost &&
+          m.position.hasPosition)
+        m,
+  ];
+
+  Future<void> setTeamShown(int channelIndex, bool shown) async {
+    if (shown) {
+      _shownTeams.add(channelIndex);
+    } else {
+      _shownTeams.remove(channelIndex);
+      _otherMembers.removeWhere((_, m) => m.channelIndex == channelIndex);
+    }
+    notifyListeners();
+    await _save(
+      (p) => p.setStringList(_kShownTeams, [
+        for (final i in _shownTeams) '$i',
+      ]),
+    );
+  }
+
+  Future<void> setTeamColor(int channelIndex, TeamColor color) async {
+    _teamColors[channelIndex] = color.index;
+    notifyListeners();
+    await _save(
+      (p) => p.setStringList(_kTeamColors, [
+        for (final e in _teamColors.entries) '${e.key}:${e.value}',
+      ]),
+    );
+  }
+
+  /// Drops what is kept for a team that was removed from the radio.
+  Future<void> forgetTeam(int channelIndex) async {
+    _shownTeams.remove(channelIndex);
+    _teamColors.remove(channelIndex);
+    _otherMembers.removeWhere((_, m) => m.channelIndex == channelIndex);
+    notifyListeners();
+    await _save((p) {
+      p.setStringList(_kShownTeams, [for (final i in _shownTeams) '$i']);
+      p.setStringList(_kTeamColors, [
+        for (final e in _teamColors.entries) '${e.key}:${e.value}',
+      ]);
+    });
+  }
+
+  void _onOtherTeamPayload(Uint8List p, int channelIndex) {
+    final peek = teamPeek(p);
+    if (peek == null) return;
+    final (type, sender) = peek;
+    if (sender == selfKey4 || type != teamMsgPosition) return;
+    final pos = TeamPosition.tryParse(p);
+    if (pos == null) return;
+    final prev = _otherMembers[pos.senderKey4];
+    // A no-position beacon keeps the last known spot.
+    final kept = !pos.hasPosition && prev != null && prev.position.hasPosition
+        ? _withPosition(pos, prev.position)
+        : pos;
+    _otherMembers[pos.senderKey4] = TeamMember(
+      key4: pos.senderKey4,
+      position: kept,
+      heard: DateTime.now(),
+      channelIndex: channelIndex,
+    );
+    notifyListeners();
+  }
+
   void _onFrame(Uint8List frame) {
     if (frame.isEmpty || frame[0] != respCodeChannelDataRecv) return;
     final parsed = parseChannelDataFrame(frame);
     if (parsed == null || parsed.dataType != teamChannelDataType) return;
     final ch = teamChannel;
     if (ch == null || parsed.channelIndex != ch.index) {
+      if (_shownTeams.contains(parsed.channelIndex)) {
+        _onOtherTeamPayload(parsed.payload, parsed.channelIndex);
+        return;
+      }
       _otherChannelPackets++;
       _otherChannel = parsed.channelIndex;
       notifyListeners();
