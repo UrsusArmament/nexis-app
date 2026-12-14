@@ -227,7 +227,8 @@ PopupMenuItem<T> settingsMenuItem<T>(
 
 /// Trailing app-level section shared by the main views' overflow menus:
 /// an optional [PopupMenuDivider] (omitted when [hasPrecedingItems] is false)
-/// followed by [connectionMenuItem] and [settingsMenuItem].
+/// followed by [connectionMenuItem] (only while connected) and
+/// [settingsMenuItem].
 List<PopupMenuEntry<T>> mainOverflowTrailingItems<T>(
   BuildContext screenContext,
   BuildContext menuContext, {
@@ -235,7 +236,9 @@ List<PopupMenuEntry<T>> mainOverflowTrailingItems<T>(
 }) {
   return <PopupMenuEntry<T>>[
     if (hasPrecedingItems) const PopupMenuDivider(),
-    connectionMenuItem<T>(screenContext, menuContext),
+    // The app bar already has a Connect button while offline.
+    if (screenContext.read<MeshCoreConnector>().isConnected)
+      connectionMenuItem<T>(screenContext, menuContext),
     settingsMenuItem<T>(screenContext, menuContext),
   ];
 }

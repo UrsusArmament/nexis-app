@@ -7,6 +7,8 @@ import 'package:provider/provider.dart';
 import '../l10n/l10n.dart';
 import 'connect_sheet.dart';
 import 'media_mesh_nearby_icon.dart';
+import 'mesh_ui.dart';
+import '../utils/dialog_utils.dart';
 import '../nexis/appearance.dart';
 import 'radio_stats_entry.dart';
 import 'snr_indicator.dart';
@@ -133,10 +135,121 @@ class AppBarTitle extends StatelessWidget {
               reconnecting
                   ? _ReconnectingChip(compact: availableWidth < 220)
                   : ConnectButton(iconOnly: availableWidth < 220),
+            if (connected && indicators) ...[
+              if (showIndicators) const SizedBox(width: 6),
+              _ConnectedChip(compact: availableWidth < 220),
+            ],
             trailing ?? const SizedBox.shrink(),
           ],
         );
       },
+    );
+  }
+}
+
+/// Green status chip shown in place of the Connect button once a radio is
+/// connected.
+class _ConnectedChip extends StatelessWidget {
+  final bool compact;
+
+  const _ConnectedChip({required this.compact});
+
+  static const _green = Color(0xFF2E9E5B);
+
+  @override
+  Widget build(BuildContext context) {
+    final label = context.l10n.common_connected;
+    return Tooltip(
+      message: label,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(4),
+        onTap: () => _showDetails(context),
+        child: Container(
+        constraints: const BoxConstraints(minHeight: 36),
+        padding: EdgeInsets.symmetric(horizontal: compact ? 8 : 12),
+        decoration: BoxDecoration(
+          color: _green.withValues(alpha: 0.16),
+          border: Border.all(color: _green),
+          borderRadius: BorderRadius.circular(4),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.link, size: 18, color: _green),
+            if (!compact) ...[
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: _green,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+      ),
+    );
+  }
+
+  static String _transportName(MeshCoreConnector c) =>
+      switch (c.activeTransport) {
+        MeshCoreTransportType.usb => 'USB',
+        MeshCoreTransportType.tcp => 'TCP',
+        _ => 'Bluetooth',
+      };
+
+  // Shows the connected radio and offers to disconnect it.
+  void _showDetails(BuildContext screenContext) {
+    final connector = screenContext.read<MeshCoreConnector>();
+    final l10n = screenContext.l10n;
+    final name = connector.selfName?.trim();
+    final shown = (name != null && name.isNotEmpty)
+        ? name
+        : connector.deviceDisplayName;
+    showMeshSheet<void>(
+      screenContext,
+      builder: (sheet) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.link, color: _green),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      shown,
+                      style: Theme.of(sheet).textTheme.titleMedium,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '${l10n.common_connected} \u00b7 ${_transportName(connector)}',
+                style: Theme.of(sheet).textTheme.bodySmall?.copyWith(
+                  color: _green,
+                ),
+              ),
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.logout),
+                label: Text(l10n.common_disconnect),
+                onPressed: () {
+                  Navigator.of(sheet).pop();
+                  showDisconnectDialog(screenContext, connector);
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -232,7 +232,6 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.more_vert));
     await _settle(tester);
-    expect(find.text(_l10n.common_connect), findsWidgets);
     expect(find.text(_l10n.common_disconnect), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
@@ -256,7 +255,11 @@ void main() {
     expect(_menuItem(_l10n.contacts_floodAdvert).enabled, isFalse);
     expect(_menuItem(_l10n.contacts_zeroHopAdvert).enabled, isFalse);
     expect(_menuItem(_l10n.addContact_title).enabled, isFalse);
-    expect(_menuItem(_l10n.common_connect).enabled, isTrue);
+    // The app bar button covers Connect while offline.
+    expect(
+      find.widgetWithText(PopupMenuItem<Object?>, _l10n.common_connect),
+      findsNothing,
+    );
     await tester.pumpWidget(const SizedBox());
   });
 

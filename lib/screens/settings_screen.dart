@@ -100,253 +100,289 @@ class _SettingsScreenState extends State<SettingsScreen> {
             // A model being fetched in the background, with its progress.
             const ModelDownloadProgress(),
             // IDENTITY section
-            SectionHeader(l10n.settings_deviceInfo),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: _selectConnector(
-                (c) => (
-                  c.deviceDisplayName,
-                  c.isConnected,
-                  c.deviceIdLabel,
-                  c.batteryPercent,
-                  c.batteryMillivolts,
-                  c.manufacturerName,
-                  c.firmwareVersionString,
-                  c.selfName,
-                  c.selfPublicKey == null ? null : c.selfPublicKeyHex,
-                  c.contacts.length,
-                  c.channels.length,
+            _CollapsibleSection(
+              title: l10n.settings_deviceInfo,
+              children: [
+                MeshCard(
+                  padding: EdgeInsets.zero,
+                  child: _selectConnector(
+                    (c) => (
+                      c.deviceDisplayName,
+                      c.isConnected,
+                      c.deviceIdLabel,
+                      c.batteryPercent,
+                      c.batteryMillivolts,
+                      c.manufacturerName,
+                      c.firmwareVersionString,
+                      c.selfName,
+                      c.selfPublicKey == null ? null : c.selfPublicKeyHex,
+                      c.contacts.length,
+                      c.channels.length,
+                    ),
+                    _buildIdentityCardContent,
+                  ),
                 ),
-                _buildIdentityCardContent,
-              ),
-            ),
-            // Firmware update for the connected radio (ported from
-            // mikecarper/meshcore-open): Bluetooth DFU or Wi-Fi OTA.
-            const MeshCard(
-              padding: EdgeInsets.zero,
-              child: _CompanionUpdateTile(),
+                // Firmware update for the connected radio (ported from
+                // mikecarper/meshcore-open): Bluetooth DFU or Wi-Fi OTA.
+                const MeshCard(
+                  padding: EdgeInsets.zero,
+                  child: _CompanionUpdateTile(),
+                ),
+              ],
             ),
 
             // NODE section
-            SectionHeader(l10n.settings_nodeSettings),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: _selectConnector(
-                (c) => (
-                  c.isConnected,
-                  c.selfName,
-                  c.supportsCompanionRadioStats,
-                  c.firmwareVerCode,
-                  c.pathHashByteWidth,
+            _CollapsibleSection(
+              title: l10n.settings_nodeSettings,
+              children: [
+                MeshCard(
+                  padding: EdgeInsets.zero,
+                  child: _selectConnector(
+                    (c) => (
+                      c.isConnected,
+                      c.selfName,
+                      c.supportsCompanionRadioStats,
+                      c.firmwareVerCode,
+                      c.pathHashByteWidth,
+                    ),
+                    _buildNodeCardContent,
+                  ),
                 ),
-                _buildNodeCardContent,
-              ),
+              ],
             ),
 
             // LOCATION section
-            SectionHeader(l10n.settings_location),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: _selectConnector(
-                (c) => c.isConnected,
-                _buildLocationCardContent,
-              ),
+            _CollapsibleSection(
+              title: l10n.settings_location,
+              children: [
+                MeshCard(
+                  padding: EdgeInsets.zero,
+                  child: _selectConnector(
+                    (c) => c.isConnected,
+                    _buildLocationCardContent,
+                  ),
+                ),
+              ],
             ),
 
             // APP SETTINGS
-            SectionHeader(l10n.settings_appSettings),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  MeshNavTile(
-                    icon: Icons.settings_outlined,
-                    title: l10n.settings_appSettings,
-                    subtitle: l10n.settings_appSettingsSubtitle,
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const AppSettingsScreen(),
+            _CollapsibleSection(
+              title: l10n.settings_appSettings,
+              children: [
+                MeshCard(
+                  padding: EdgeInsets.zero,
+                  child: Column(
+                    children: [
+                      MeshNavTile(
+                        icon: Icons.settings_outlined,
+                        title: l10n.settings_appSettings,
+                        subtitle: l10n.settings_appSettingsSubtitle,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const AppSettingsScreen(),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  const Divider(height: 1, indent: 16),
-                  MeshNavTile(
-                    icon: Icons.filter_alt_outlined,
-                    title: l10n.messageFilter_title,
-                    subtitle: l10n.messageFilter_settingsSubtitle,
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const MessageFilterSettingsScreen(),
+                      const Divider(height: 1, indent: 16),
+                      MeshNavTile(
+                        icon: Icons.filter_alt_outlined,
+                        title: l10n.messageFilter_title,
+                        subtitle: l10n.messageFilter_settingsSubtitle,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const MessageFilterSettingsScreen(),
+                          ),
+                        ),
                       ),
-                    ),
+                      const Divider(height: 1, indent: 16),
+                      // The same sheet as Tools > Track History on the map.
+                      MeshNavTile(
+                        icon: Icons.timeline,
+                        title: 'Track history',
+                        subtitle: 'Record, show, and how long tracks are kept',
+                        onTap: () => showTeamTrackHistory(context),
+                      ),
+                    ],
                   ),
-                  const Divider(height: 1, indent: 16),
-                  // The same sheet as Tools > Track History on the map.
-                  MeshNavTile(
-                    icon: Icons.timeline,
-                    title: 'Track history',
-                    subtitle: 'Record, show, and how long tracks are kept',
-                    onTap: () => showTeamTrackHistory(context),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
 
             // ACTIONS section
-            SectionHeader(l10n.settings_actions),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: _selectConnector(
-                (c) => c.isConnected,
-                _buildActionsCardContent,
-              ),
+            _CollapsibleSection(
+              title: l10n.settings_actions,
+              children: [
+                MeshCard(
+                  padding: EdgeInsets.zero,
+                  child: _selectConnector(
+                    (c) => c.isConnected,
+                    _buildActionsCardContent,
+                  ),
+                ),
+              ],
             ),
 
             // IMPORT section: another app's or firmware's identity,
             // channels and contacts onto this radio.
-            SectionHeader(l10n.radioImport_title),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: _selectConnector(
-                (c) => c.isConnected,
-                (context, connector) => MeshNavTile(
-                  icon: Icons.upload_file_outlined,
-                  title: l10n.radioImport_tile,
-                  subtitle: l10n.radioImport_tileSubtitle,
-                  subtitleMaxLines: 4,
-                  onTap: connector.isConnected
-                      ? () => runRadioImport(context, connector)
-                      : null,
+            _CollapsibleSection(
+              title: l10n.radioImport_title,
+              children: [
+                MeshCard(
+                  padding: EdgeInsets.zero,
+                  child: _selectConnector(
+                    (c) => c.isConnected,
+                    (context, connector) => MeshNavTile(
+                      icon: Icons.upload_file_outlined,
+                      title: l10n.radioImport_tile,
+                      subtitle: l10n.radioImport_tileSubtitle,
+                      subtitleMaxLines: 4,
+                      onTap: connector.isConnected
+                          ? () => runRadioImport(context, connector)
+                          : null,
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
 
             // BACKUP AND EXPORT
-            SectionHeader(l10n.settings_export),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  MeshNavTile(
-                    icon: Icons.backup_outlined,
-                    title: l10n.backupRestore_title,
-                    subtitle: l10n.backupRestore_subtitle,
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const BackupRestoreScreen(),
+            _CollapsibleSection(
+              title: l10n.settings_export,
+              children: [
+                MeshCard(
+                  padding: EdgeInsets.zero,
+                  child: Column(
+                    children: [
+                      MeshNavTile(
+                        icon: Icons.backup_outlined,
+                        title: l10n.backupRestore_title,
+                        subtitle: l10n.backupRestore_subtitle,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const BackupRestoreScreen(),
+                          ),
+                        ),
                       ),
-                    ),
+                      const Divider(height: 1, indent: 16),
+                      MeshNavTile(
+                        icon: Icons.download_outlined,
+                        title: l10n.settings_export,
+                        subtitle: l10n.settings_exportSubtitle,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const ExportScreen()),
+                        ),
+                      ),
+                    ],
                   ),
-                  const Divider(height: 1, indent: 16),
-                  MeshNavTile(
-                    icon: Icons.download_outlined,
-                    title: l10n.settings_export,
-                    subtitle: l10n.settings_exportSubtitle,
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const ExportScreen()),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
 
             // DEBUG section
-            SectionHeader(l10n.settings_debug),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: _buildDebugCardContent(context),
+            _CollapsibleSection(
+              title: l10n.settings_debug,
+              children: [
+                MeshCard(
+                  padding: EdgeInsets.zero,
+                  child: _buildDebugCardContent(context),
+                ),
+              ],
             ),
 
             // ABOUT
-            SectionHeader(l10n.settings_about),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  if (AppUpdateService.instance.supported) ...[
-                    ListenableBuilder(
-                      listenable: AppUpdateService.instance,
-                      builder: (context, _) {
-                        final updates = AppUpdateService.instance;
-                        final latest = updates.latest;
-                        return MeshNavTile(
-                          icon: Icons.system_update,
-                          iconColor: updates.updateAvailable
-                              ? Theme.of(context).colorScheme.primary
-                              : null,
-                          trailing: UpdateDot(
-                            child: Icon(
-                              Icons.chevron_right,
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                          title: l10n.appUpdate_settingsTile,
-                          subtitle: updates.updateAvailable && latest != null
-                              ? l10n.appUpdate_available(
-                                  latest.version,
-                                  latest.build,
-                                )
-                              : updates.status == AppUpdateStatus.checking
-                              ? l10n.appUpdate_checking
-                              : latest != null
-                              ? l10n.appUpdate_upToDate
-                              : l10n.appUpdate_notChecked,
-                          onTap: () => showAppUpdateDialog(context),
-                        );
-                      },
-                    ),
-                    const Divider(height: 1, indent: 16),
-                  ],
-                  MeshNavTile(
-                    icon: Icons.info_outline,
-                    title: l10n.settings_about,
-                    subtitle: l10n.settings_aboutVersion(
-                      _appVersion.isEmpty
-                          ? l10n.common_loading
-                          : _appVersionWithBuild,
-                    ),
-                    showChevron: false,
-                    onTap: () => _showAbout(context),
-                  ),
-                  const Divider(height: 1, indent: 16),
-                  _selectConnector(
-                    (c) => (
-                      c.isConnected,
-                      c.firmwareVersionString,
-                      c.manufacturerName,
-                    ),
-                    (context, c) {
-                      final fw = c.isConnected
-                          ? FirmwareIdentity.fromVersionString(
-                              c.firmwareVersionString,
-                            )
-                          : null;
-                      return MeshNavTile(
-                        icon: Icons.memory,
-                        title: l10n.settings_aboutRadioFirmware,
-                        subtitle: !c.isConnected
-                            ? l10n.settings_aboutRadioNotConnected
-                            : fw == null
-                            ? l10n.common_loading
-                            : c.manufacturerName == null
-                            ? fw.label
-                            : l10n.settings_aboutRadioFirmwareOn(
-                                fw.label,
-                                c.manufacturerName!,
+            _CollapsibleSection(
+              title: l10n.settings_about,
+              children: [
+                MeshCard(
+                  padding: EdgeInsets.zero,
+                  child: Column(
+                    children: [
+                      if (AppUpdateService.instance.supported) ...[
+                        ListenableBuilder(
+                          listenable: AppUpdateService.instance,
+                          builder: (context, _) {
+                            final updates = AppUpdateService.instance;
+                            final latest = updates.latest;
+                            return MeshNavTile(
+                              icon: Icons.system_update,
+                              iconColor: updates.updateAvailable
+                                  ? Theme.of(context).colorScheme.primary
+                                  : null,
+                              trailing: UpdateDot(
+                                child: Icon(
+                                  Icons.chevron_right,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
+                                ),
                               ),
+                              title: l10n.appUpdate_settingsTile,
+                              subtitle: updates.updateAvailable && latest != null
+                                  ? l10n.appUpdate_available(
+                                      latest.version,
+                                      latest.build,
+                                    )
+                                  : updates.status == AppUpdateStatus.checking
+                                  ? l10n.appUpdate_checking
+                                  : latest != null
+                                  ? l10n.appUpdate_upToDate
+                                  : l10n.appUpdate_notChecked,
+                              onTap: () => showAppUpdateDialog(context),
+                            );
+                          },
+                        ),
+                        const Divider(height: 1, indent: 16),
+                      ],
+                      MeshNavTile(
+                        icon: Icons.info_outline,
+                        title: l10n.settings_about,
+                        subtitle: l10n.settings_aboutVersion(
+                          _appVersion.isEmpty
+                              ? l10n.common_loading
+                              : _appVersionWithBuild,
+                        ),
                         showChevron: false,
                         onTap: () => _showAbout(context),
-                      );
-                    },
+                      ),
+                      const Divider(height: 1, indent: 16),
+                      _selectConnector(
+                        (c) => (
+                          c.isConnected,
+                          c.firmwareVersionString,
+                          c.manufacturerName,
+                        ),
+                        (context, c) {
+                          final fw = c.isConnected
+                              ? FirmwareIdentity.fromVersionString(
+                                  c.firmwareVersionString,
+                                )
+                              : null;
+                          return MeshNavTile(
+                            icon: Icons.memory,
+                            title: l10n.settings_aboutRadioFirmware,
+                            subtitle: !c.isConnected
+                                ? l10n.settings_aboutRadioNotConnected
+                                : fw == null
+                                ? l10n.common_loading
+                                : c.manufacturerName == null
+                                ? fw.label
+                                : l10n.settings_aboutRadioFirmwareOn(
+                                    fw.label,
+                                    c.manufacturerName!,
+                                  ),
+                            showChevron: false,
+                            onTap: () => _showAbout(context),
+                          );
+                        },
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ],
         ),
@@ -1861,6 +1897,42 @@ class _CompanionUpdateTileState extends State<_CompanionUpdateTile> {
               : null,
         );
       },
+    );
+  }
+}
+
+/// A settings group that starts collapsed and opens when its header is tapped.
+class _CollapsibleSection extends StatefulWidget {
+  const _CollapsibleSection({required this.title, required this.children});
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  State<_CollapsibleSection> createState() => _CollapsibleSectionState();
+}
+
+class _CollapsibleSectionState extends State<_CollapsibleSection> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        InkWell(
+          onTap: () => setState(() => _open = !_open),
+          child: SectionHeader(
+            widget.title,
+            trailing: Icon(
+              _open ? Icons.expand_less : Icons.expand_more,
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+        if (_open) ...widget.children,
+      ],
     );
   }
 }
