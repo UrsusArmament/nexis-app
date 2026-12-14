@@ -298,11 +298,10 @@ void main() {
       await tester.tap(find.byType(PopupMenuButton<dynamic>));
       await _pumpSettleFrames(tester);
 
-      expect(entries, hasLength(3));
+      expect(entries, hasLength(2));
       expect(entries[0], isA<PopupMenuDivider>());
       expect(_openMenuEntries(tester), [
         '---',
-        _l10n.common_connect,
         _l10n.settings_title,
       ]);
 
@@ -354,9 +353,8 @@ void main() {
   group('Main screen overflow menus order and state', () {
     for (final connected in [true, false]) {
       final stateLabel = connected ? 'connected' : 'disconnected';
-      final connectionLabel = connected
-          ? _l10n.common_disconnect
-          : _l10n.common_connect;
+      // Offline, the app bar's Connect button replaces the menu entry.
+      final connectionLabel = connected ? _l10n.common_disconnect : null;
 
       testWidgets('Contacts overflow menu ($stateLabel)', (tester) async {
         final env = await _createEnv(tester, connected: connected);
@@ -382,7 +380,7 @@ void main() {
           _l10n.contacts_floodAdvert,
           _l10n.contacts_copyAdvertToClipboard,
           '---',
-          connectionLabel,
+          if (connectionLabel != null) connectionLabel,
           _l10n.settings_title,
         ]);
         expect(_menuItemByLabel(_l10n.addContact_title).enabled, connected);
@@ -399,7 +397,9 @@ void main() {
           _menuItemByLabel(_l10n.contacts_copyAdvertToClipboard).enabled,
           connected,
         );
-        expect(_menuItemByLabel(connectionLabel).enabled, isTrue);
+        if (connectionLabel != null) {
+          expect(_menuItemByLabel(connectionLabel).enabled, isTrue);
+        }
         expect(_menuItemByLabel(_l10n.settings_title).enabled, isTrue);
 
         await tester.pumpWidget(const SizedBox());
@@ -426,7 +426,7 @@ void main() {
           _l10n.bookmarks_title,
           _l10n.community_manageCommunities,
           '---',
-          connectionLabel,
+          if (connectionLabel != null) connectionLabel,
           _l10n.settings_title,
         ]);
         expect(_menuItemByLabel(_l10n.bookmarks_title).enabled, isTrue);
@@ -434,7 +434,9 @@ void main() {
           _menuItemByLabel(_l10n.community_manageCommunities).enabled,
           isTrue,
         );
-        expect(_menuItemByLabel(connectionLabel).enabled, isTrue);
+        if (connectionLabel != null) {
+          expect(_menuItemByLabel(connectionLabel).enabled, isTrue);
+        }
         expect(_menuItemByLabel(_l10n.settings_title).enabled, isTrue);
 
         await tester.pumpWidget(const SizedBox());
@@ -461,11 +463,13 @@ void main() {
         expect(_openMenuEntries(tester), [
           _l10n.map_lineOfSight,
           '---',
-          connectionLabel,
+          if (connectionLabel != null) connectionLabel,
           _l10n.settings_title,
         ]);
         expect(_menuItemByLabel(_l10n.map_lineOfSight).enabled, isTrue);
-        expect(_menuItemByLabel(connectionLabel).enabled, isTrue);
+        if (connectionLabel != null) {
+          expect(_menuItemByLabel(connectionLabel).enabled, isTrue);
+        }
         expect(_menuItemByLabel(_l10n.settings_title).enabled, isTrue);
 
         await tester.pumpWidget(const SizedBox());
